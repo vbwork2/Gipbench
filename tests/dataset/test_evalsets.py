@@ -40,6 +40,13 @@ def wav(sec, sr, ch=1, freq=440.0):
 
 def main():
     d = Path(tempfile.mkdtemp())
+    vimd_meta = {"text": "Xin chào", "speaker": "spk_11_0307", "session": None}
+    vimd_valid = EV.base_row("vimd_valid", "valid_1", "1", vimd_meta)
+    vimd_test = EV.base_row("vimd", "test_1", "1", vimd_meta)
+    check("ViMD validation preserves the test split's speaker IDs and records human review",
+          vimd_valid["speaker"] == vimd_test["speaker"] and vimd_valid["upstream_split"] == "valid"
+          and vimd_valid["label_source"] == "human:vimd" and vimd_valid["text_redistributable"] is False
+          and vimd_test["upstream_split"] == "test" and "label_source" not in vimd_test)
     # parquet giả: shard 0 có 2 câu 16 kHz mono (giữ byte), shard 1 có 1 câu 44.1 kHz stereo (resample) trùng tên file
     w16, w44 = wav(1.0, 16000), wav(2.0, 44100, ch=2)
     p0, p1 = d / "test-00000-of-00002.parquet", d / "test-00001-of-00002.parquet"

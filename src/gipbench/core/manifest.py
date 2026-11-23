@@ -24,7 +24,7 @@ def read_jsonl(path: str) -> List[Dict]:
                 raise SystemExit(f"{path}:{ln}: JSON lỗi: {e}")
             r["_line"] = ln
             if "audio" in r:
-                p = Path(r["audio"])
+                p = Path(r["audio"].replace("\\", "/"))
                 r["_audio_path"] = str(p if p.is_absolute() else base / p)
             rows.append(r)
     return rows

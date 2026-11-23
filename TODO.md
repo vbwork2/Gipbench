@@ -18,7 +18,7 @@ Cách dùng: làm **từ trên xuống**. Thứ tự các phần là thứ tự 
 
 - **2c xong, 2d xong (18/11), 2e công cụ xong (17/11):** pool v2 sạch, cổng ĐẠT 0 critical; 2d nghe 300 câu vss_cs: lỗi span 5.1% [3.4, 7.7], ĐẠT (nhưng 13.6% câu có từ Anh không tag); CS ở 4 domain mục tiêu chỉ còn 0.43 h, nên dev_v2 đang chờ nguồn mới (2e).
 
-- **Phần 3 có công cụ dựng dev độc lập (18/11)**. ViMedCSS validation sau lọc còn 73 câu y khoa, cần thêm nguồn CS ngoài y khoa và nguồn thuần Việt nói tự nhiên. **Phần 4 xong (18/11)**: đối chiếu checkpoint E3, CTC 200 bước, ma trận giải mã đủ (Gipformer + RNN LM không giúp C1).
+- **Phần 3 có dev VI độc lập (19/11)**. `dev/dev_v2_vi@1` từ ViMD validation có 1.691 câu / 9,06 h / 1.219 người nói. ViMedCSS validation sau lọc còn 73 câu y khoa, cần thêm nguồn CS ngoài y khoa. **Phần 4 xong (18/11)**: đối chiếu checkpoint E3, CTC 200 bước, ma trận giải mã đủ (Gipformer + RNN LM không giúp C1).
 
 - **Phần 3b dev tạm (19/11):** đã nghe 766 câu và phát hành dev tạm `@1` (CS 323 câu, VI 213 câu). Pool `vss_cs@v4` / `distill@v5` đã bỏ các video giữ lại.
 
@@ -152,6 +152,7 @@ Mục đích: không có test trong train, không có từ vựng bench trong kh
   - **VietPrism** ([arXiv 2609.30005](https://arxiv.org/abs/2609.30005), preprint ICASSP 2027): 993,4 h, 1 262 người nói đã xác minh, 8 388 video YouTube, CS 47,1% (472,7 h). **Chưa phát hành**: paper và trang abs không có link dữ liệu hay license, HF không có dataset nào tên VietPrism. Nhãn là **Gemini 2.5 Pro** (chỉ sửa tay timestamp ~2,4%), tức nhãn giả: dùng cho dev phải nghe kiểm như 2d. Chủ đề không theo 4 domain mục tiêu (Knowledge 38%, Real-estate 19,8%, Daily life 13,2%…); chưa có split chính thức. → 👤 Liên hệ tác giả (Minh Hoang, Thai Le) để hỏi bản phát hành, license và metadata id video / người nói.
   - **CanVEC** ([LREC 2020](https://aclanthology.org/2020.lrec-1.507), [GitHub](https://github.com/Bak3rLi/CanVEC)): 10 h, 45 người, nhãn người, có tên người nói + timestamp từng câu. Repo **chỉ có text mẫu**, audio phải xin qua Google Form, không có file LICENSE ("for research purposes"). Hội thoại đời thường ở Canberra (giọng Việt kiều), không chia domain: hợp làm lát kiểm "CS tự nhiên" nhỏ, không đủ ≥ 4 domain. → 👤 Điền form xin audio nếu muốn.
   - Corpus của bài KES 2026 (thẻ HF `rinhoooo/phowhisper-large-vien-cs-asr`): chưa tìm thấy dataset công khai.
+  - **`code_switch_OM`** ([Hugging Face](https://huggingface.co/datasets/nhatminh/code_switch_OM)) có 49,7 nghìn câu từ 793 video, có ID video và timestamp. Dataset card chưa nêu giấy phép hoặc ID người nói, nhãn chưa được nghe kiểm. Kiểm quyền sử dụng trước khi lấy mẫu, sau đó xác minh ID người nói và độ phủ `tech` / `edu` / `finance` / `pubadmin` trên mẫu nhỏ.
   - ⛔ Nếu không có nguồn nào đạt thì NO-GO Phần 3 → thu dữ liệu.
 
 ---
@@ -163,7 +164,9 @@ Mục đích: không có test trong train, không có từ vựng bench trong kh
 - [x] `make_dev_split.py --candidates ... --kind cs|vi --exclude-from <mọi pool train>`: tự thêm mọi bench khoá, loại theo `source_key` và các khoá critical của cổng, kiểm lại bằng `decontam.audit`. Lệnh ở [RUNBOOK mục 1](docs/RUNBOOK.md#dev-độc-lập).
 - [ ] `dev_v2_cs`: ViMedCSS validation sau khi loại video train / C0 / E0, cộng CS tự nhiên ngoài y khoa (từ 2e).
   - Đã lọc ViMedCSS validation qua 6 bench khoá và 11 pool train. Còn **73 câu / 0,15 h / 69 video**, chỉ domain y khoa và chưa có ID người nói thật. **0 critical** theo metadata, thiếu dữ liệu để phát hành `dev_v2_cs`.
-- [ ] `dev_v2_vi`: tiếng Việt **nói tự nhiên** có id người nói (không dùng VIVOS).
+- [x] `dev_v2_vi`: `dev/dev_v2_vi@1` có **1.691 câu / 9,06 h / 1.219 người nói** (19/11).
+  - Đã nhập 13 shard ViMD validation có SHA-256 khóa, đủ 1.900 câu / 10,26 h, giữ `speakerID` và nhãn đã được người sửa. Cổng đối chiếu sáu bench khóa và 12 pool E3/E4, báo 0 critical và 0 nhãn chưa duyệt. Dấu vân tay phát hiện và loại một đoạn validation trùng audio với ViMD test trong E0 v1.1. [Báo cáo dev VI](data/dev/dev_v2_vi.jsonl.report.json).
+  - Đã đối chiếu bổ sung đủ 2.481 audio từ `vss_cs@v4` và `distill@v5` sau khi sửa đọc đường dẫn tương đối kiểu Windows trong WSL. Kết quả 0 cặp khớp. [Báo cáo bổ sung](data/dev/dev_v2_vi_acoustic/acoustic_report.json). Lệnh dựng ở [RUNBOOK](docs/RUNBOOK.md#dev-độc-lập).
 - [x] `--release` ghi `flags: {independent: true, exclusion_sets: [...]}` cho manifest đủ ngưỡng và có audio. Đã kiểm bằng dữ liệu giả.
 - Xong khi:
   - [ ] gate báo 0 critical giữa dev_v2 và mọi pool / bench;

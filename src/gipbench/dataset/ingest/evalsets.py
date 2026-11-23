@@ -130,6 +130,26 @@ SPECS: Dict[str, Dict] = {
         "meta": {"gender": "speaker_sex", "age": "speaker_age", "scenario": "scenario_str", "massive_id": "id",
                  "is_validated": "is_validated", "residence": "speaker_country_of_residence"}, "domain": "voice_assistant"},
 }
+SPECS["vimd_valid"] = dict(
+    SPECS["vimd"], split="valid", expected=1900, domain="interview",
+    label_source="human:vimd", redistribute_text=False,
+    files=[(f"data/valid-{i:05d}-of-00013.parquet", sha) for i, sha in enumerate([
+        "a82f66020fed9d3c1cf15e77f14ed6e4c98bf8e8b55074a46e26ca6ea89473c5",
+        "b24e0660c8eee493c0afc68df35d50b05b49c979cb6b6b042fb0913480a0ebfc",
+        "e6293d38a2fe0679a1a45b1201b2b4cecdee8fad720176e047a36db1bbb02f1a",
+        "028b99d8aa6e210fccf985af671a911553b02bdde4d6b8b012ce69c01ef9a64b",
+        "7cabb4237084fe29f24f816a397f5e94d2ba01fbc911accdc28c9a8b638aaeed",
+        "43be5f6c38f06a32863dc6e31c41338566236b456d16a3fcf62967c79b610731",
+        "23a3d6efe0aecdcf94449ed33d08a78ab7a417bed17f8298f14f48f641714640",
+        "78228ff1cd31e7863edcb1b4f2e29304bfe4bc2fdd922df625a6368ae9497189",
+        "77c60c5005ad07ce2ab2149a8e2be26e62fa07b2be1f7765fd8dc17ab225bfc4",
+        "f3b08777e05cfbf58d4658f6524171c7cb12f6a1fc3dd07d3c13b639f1771499",
+        "252978071fcd49f8d202b8148b84fe21189c9bad733b100a007cc94fb8bec70c",
+        "b88c825bd722b75b931203be9168e6842f496d7280b07b44f1735afdbe63e9c3",
+        "88bef9c954fc952a097c839a7696d8feaa22b88b26d48c8d59247af80e0a014d",
+    ])],
+)
+
 # Trường lời thoại bị bỏ khỏi bản share khi bộ không cho phân phối lại (fetch lấy lại từ nguồn, cùng giá trị)
 TEXT_FIELDS = ("text_tagged", "text_orig", "text_norm_upstream")
 
@@ -290,6 +310,8 @@ def base_row(key: str, rid: str, up: str, meta: Dict) -> Dict:
            "source": meta.pop("session") or meta.get("sentence_id") or rid,
            "domain": spec.get("domain") or "general", "license": spec["license"],
            "annotation_status": "upstream_human"}
+    if spec.get("label_source"):
+        row["label_source"] = spec["label_source"]
     if spec.get("redistribute_text") is False:
         row["text_redistributable"] = False  # package bỏ lời thoại; fetch lấy lại từ nguồn
     row.update({k: v for k, v in meta.items() if v not in (None, "")})

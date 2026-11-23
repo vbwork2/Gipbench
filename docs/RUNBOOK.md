@@ -51,9 +51,27 @@ python -m gipbench.dataset.release.make_dev_split \
 Đọc `<out-dev>.report.json` để xem số câu, domain, người nói và phát hiện critical. ID video ViMedCSS chỉ được tính là
 đơn vị nguồn. Dev CS đạt khi có ít nhất 1.500 câu, 4 domain và 100 người nói. Dùng `--kind vi` với nguồn thuần Việt nói tự
 nhiên, ngưỡng ít nhất 1 giờ. Thêm `--release dev/dev_v2_cs@1` hoặc `--release dev/dev_v2_vi@1` để đăng ký release đủ điều
-kiện, có audio và kèm `flags.independent` / `flags.exclusion_sets`. Sau đó đối chiếu `ck4132` với model gốc trên dev_v2.
+kiện, có audio, `unverified_labels=0` và cờ `independent` / `exclusion_sets`. Sau đó đối chiếu `ck4132` với model gốc trên dev_v2.
 
-**Dev tạm (18/11, đang dùng cho `e4_x0`).** Chưa có nguồn đạt ngưỡng trên (TODO 2e), nên dev tạm được cắt theo video từ
+ViMD validation dùng ID người nói gốc và `label_source: human:vimd`. Importer kiểm SHA-256 của từng shard. Lệnh dựng dev VI
+trong WSL dùng danh sách pool E3 v1 và E4 hiện có. Cổng tự thêm sáu bench khóa, gồm ViMD test trong E0.
+
+```bash
+python -m gipbench.dataset.ingest.evalsets --sets vimd_valid
+python -m gipbench.dataset.release.make_dev_split --kind vi \
+  --candidates data/dl/evalsets/vimd_valid/rows.jsonl \
+  --exclude-from pool/vimedcss_train@full pool/vss_cs@e3_v1 pool/vivos_train@e3_v1 \
+    pool/cv_train@v1 pool/distill@e3_v1 pool/confusable_train@e3_v1 \
+    pool/vimedcss_train@v4 pool/vivos_train@v3 pool/vss_cs@v4 \
+    pool/cv_other@v3 pool/distill@v5 pool/confusable_train@v3 \
+  --workers 2 --out-dev data/dev/dev_v2_vi.jsonl --release dev/dev_v2_vi@1
+```
+
+Với nguồn CS mới, giữ ID người nói ổn định trong `speaker`, ID bản ghi hoặc video trong `source`, domain theo nội dung,
+và chỉ gắn `label_source: human:*` khi người nghe đã xác nhận `text_tagged`. Kiểm lại với dev khi thêm pool CS tự nhiên
+hoặc TTS cho E4.
+
+**Dev tạm (cắt ngày 18/11).** Trong lúc chờ đủ dữ liệu dev_v2 (TODO 2e), dev tạm được cắt theo video từ
 `vss_cs@v3` (CS) và `distill@v4` (VI). Pool train tương ứng đã bỏ các video này (`vss_cs@v4`, `distill@v5`). Nhãn giả
 phải qua người nghe. Dev tạm chỉ dùng cho smoke test / X0 / chọn checkpoint. Nó không đại diện 4 domain, đơn vị người nói
 là video, và **không được chấm checkpoint đã train trên `carved_from`** (E3, `ck4132`).
@@ -129,16 +147,24 @@ nguyên đường dẫn tương đối theo gốc repo. Không có audio bench t
 # máy local: đóng gói (chạy lại được, chỉ gói file mới / đổi), rồi chép thư mục gói vào thư mục Drive đồng bộ
 python scripts/colab/pack_ft_bundle.py --out D:/gipbench_ft_bundle [--refs dev/<dev_v2>@v1 catalog/train-v1]
 # Colab: sau khi mount Drive và clone repo vào /content/gipbench
-python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench_ft --dest /content/gipbench
+python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench/gipbench_ft --dest /content/gipbench
 ```
 
-Mở `scripts/colab/colab_ft.ipynb` trên Colab GPU. Đặt `BRANCH` trỏ tới nhánh chứa cấu hình X0 và cấp quyền đọc repo bằng
-Secret `GH_TOKEN`. Giữ `RUN_EXPERIMENT = False` để kiểm CUDA/k2, giải nén gói Drive và chạy dry-run.
-Notebook chép `configs/paths.colab.yaml` thành `configs/paths.yaml`: data ở local, checkpoint / kết quả trên Drive;
-ba Python dùng chung môi trường Colab (biến môi trường trỏ tới đường dẫn tuyệt đối của `python3`).
+Trên Drive `b.vinh2005`, đặt `gipbench_ft`, `gipbench_exp` và `gipbench_results` trong `My Drive/gipbench`.
+Chuyển các thư mục đã có vào đó để giữ dữ liệu và checkpoint cũ. Chia sẻ notebook và cấp **Viewer** cho `gipbench`,
+**Editor** riêng cho hai thư mục output. Mỗi tài khoản chạy thêm shortcut `gipbench` vào gốc **My Drive** của mình
+rồi mount Drive bằng tài khoản đó. File mới xuất hiện trong thư mục của `b.vinh2005` và tính vào dung lượng của người tạo file
+cho đến khi quyền sở hữu được chuyển.
+
+Mở `scripts/colab/colab_ft.ipynb` trên Colab GPU. Đặt `BRANCH` trỏ tới nhánh chứa cấu hình X0. Mỗi tài khoản cấp quyền đọc
+repo bằng Secret `GH_TOKEN` của mình. Giữ `RUN_EXPERIMENT = False` để kiểm quyền Drive, CUDA/k2, giải nén và chạy dry-run.
+Notebook chép `configs/paths.colab.yaml` thành `configs/paths.yaml` và đặt `GIPBENCH_EXP` / `GIPBENCH_RESULTS` tới thư mục
+dùng chung. Dữ liệu giải nén và file trung gian dùng đĩa Colab. Khi thiếu wheel k2 khớp torch Colab, notebook cài
+torch 2.14.0 + CUDA 12.6 cùng wheel k2 tương ứng trong môi trường Python riêng trên đĩa Colab. Các tiến trình con dùng đúng
+Python đã chọn sau khi kiểm tra import và chạy phép tính trên GPU.
 
 Gói ở `D:/gipbench_ft_bundle` có `bundle_index.json` và shard 000–009. Shard 008 chứa `pool/vivos_train@v3` cho X0,
-009 chứa hai release dev tạm. Chép index hiện hành và đủ các shard nó liệt kê lên Drive `My Drive/gipbench_ft`.
+009 chứa hai release dev tạm. Chép index hiện hành và đủ các shard nó liệt kê vào `gipbench/gipbench_ft`.
 Notebook kiểm danh sách file ngay sau khi mount Drive. Shard 006 chứa hai manifest bench v1.1 đã khoá
 và model ONNX INT8 cho baseline. Shard 007 chứa catalog train và file thuật ngữ đã chốt. Có thể chạy dry-run cục bộ trước
 khi tải gói lên.
@@ -149,7 +175,10 @@ python -m gipbench.model.run configs/model/experiments/e4_x0.yaml --stages 0-6 -
 ```
 
 Lệnh đầu in cả hai seed. Lượt thật chạy lần lượt với `SEED = 0` và `SEED = 1`. Mỗi seed có thư mục làm việc, checkpoint,
-kết quả dev và artifact riêng. Bật `RUN_EXPERIMENT` khi cell dry-run không còn báo đầu vào thiếu.
+kết quả dev và artifact riêng. Nếu chạy đồng thời, dùng cặp tên experiment và seed riêng cho mỗi runtime. Có thể đổi tên
+qua `EXPERIMENT_OVERRIDES = ["name=e4_x0_lr1e4_vi_run2"]`. Bật `RUN_EXPERIMENT` khi dry-run đã thấy đủ đầu vào.
+Khi checkpoint lớn nhất của experiment và seed đã đạt đúng `train.max_batches`, notebook chạy stage 5–6 với mức dự trù
+khoảng 1 GiB trên Drive cho export, chấm dev và artifact.
 X0 gốc không cần dev (`dev: null`, `select.rule: fixed_last`); catalog train và `reserved_terms_v1.txt` nằm ở shard 007.
 Notebook chạy cổng rò rỉ trước stage 1–6. Watchdog dùng `/content` và chừa 5 GiB.
 

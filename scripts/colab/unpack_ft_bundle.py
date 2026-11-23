@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Giải nén gói fine-tune (scripts/colab/pack_ft_bundle.py) vào bản clone repo, rồi kiểm từng file theo bundle_index.json.
 
-  python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench_ft --dest /content/gipbench [--verify sha]
+  python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench/gipbench_ft --dest /content/gipbench [--verify sha]
 
 Shard giải nén theo thứ tự tên (bản mới đè bản cũ). Chỉ nhận đường dẫn tương đối nằm trong --dest. Kiểm mặc định theo
 cỡ file (nhanh); --verify sha đọc lại toàn bộ (chậm hơn, dùng khi nghi Drive chép hỏng). Thoát 1 nếu có file sai / thiếu.

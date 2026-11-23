@@ -13,7 +13,7 @@ dev_v2, catalog/train-v1) vào shard mới đánh số tiếp. Giải nén theo 
   python scripts/colab/pack_ft_bundle.py --out <dir> --refs dev/dev_v2_cs@v1 catalog/train-v1   # thêm sau
   python scripts/colab/pack_ft_bundle.py --out <dir> --dry-run
 
-Trên Colab: python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench_ft --dest /content/gipbench
+Trên Colab: python scripts/colab/unpack_ft_bundle.py --bundle /content/drive/MyDrive/gipbench/gipbench_ft --dest /content/gipbench
 
 Không đóng gói audio của bench (chỉ manifest text: cổng rò rỉ của model.run cần text / nguồn / id của bench khoá).
 """

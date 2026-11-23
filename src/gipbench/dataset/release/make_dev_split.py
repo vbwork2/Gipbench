@@ -333,11 +333,11 @@ def build_independent(args):
     n_auto = sum(str(r.get("label_source") or "").startswith("auto:") for r in keep)
     if args.interim:
         # dev tạm cắt từ pool nhãn giả: mọi câu phải qua người nghe (holdout_dev apply), ngưỡng nới, cờ ghi rõ giới hạn
-        qualified = (len(keep) >= INTERIM_MIN_CS_ROWS if args.kind == "cs" else seconds >= INTERIM_MIN_VI_SECONDS) \
-            and not unverified
+        qualified = len(keep) >= INTERIM_MIN_CS_ROWS if args.kind == "cs" else seconds >= INTERIM_MIN_VI_SECONDS
     else:
         qualified = ((len(keep) >= 1500 and len(domains) >= 4 and len(speakers) >= 100)
                      if args.kind == "cs" else seconds >= 3600)
+    qualified = qualified and not unverified
     flags = {"independent": True, "exclusion_sets": [name for name, _ in refs]}
     if args.interim:
         flags.update(interim=True, representative=False, speaker_unit="video", carved_from=list(args.carved_from),
@@ -355,6 +355,8 @@ def build_independent(args):
     if any(v["critical"] for v in verification.values()):
         raise SystemExit(f"Critical overlap remains after filtering, see {report_path}")
     if args.release:
+        if unverified:
+            raise SystemExit(f"Development data has {len(unverified)} unverified labels, see {report_path}")
         if not qualified:
             raise SystemExit(f"Development data does not meet the release thresholds, see {report_path}")
         missing = [r["id"] for r in keep if not Path(r["_audio_path"]).is_file()]

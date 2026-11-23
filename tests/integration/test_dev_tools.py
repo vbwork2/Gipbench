@@ -86,7 +86,7 @@ def test_independent_dev_excludes_locked_and_training_videos():
                 row("from-train", "dev", "tech", "speaker-one", "youtube:bcdefghijkl", text="có <en>data</en> nhé"),
                 row("same-speaker", "dev", "tech", "speaker-two", "unrelated", cluster="shared"),
                 row("unknown", "dev", "tech", "unknown", "unknown"),
-                row("clean", "dev", "tech", "speaker-three", "third"),
+                row("clean", "dev", "tech", "speaker-three", "third", label_source="human:review"),
             ])
             out = t / "filtered" / "dev.jsonl"
             args = ["--candidates", str(t / "candidates.jsonl"), "--kind", "cs", "--exclude-from",
@@ -119,18 +119,33 @@ def test_independent_vi_release_carries_exclusions():
             ])
             train = t / "train.jsonl"
             jl(train, [row("train", "train", "edu", "train-speaker", "train-source", text="lời huấn luyện")])
-            jl(t / "candidates.jsonl", [
-                row("clean", "source", "edu", "speaker-one", "first", dur=3600, text="chúng mình nói tiếng Việt"),
+            candidates = t / "candidates.jsonl"
+            rows = [
+                row("clean", "source", "edu", "speaker-one", "first", dur=3600, text="chúng mình nói tiếng Việt",
+                    audio=r"audio\clean.wav"),
                 row("read", "source", "read", "speaker-two", "second", text="xin chào"),
                 row("cs", "source", "edu", "speaker-three", "third"),
                 row("video", "source", "edu", "yt_abcdefghijk", "fourth", text="hôm nay trời đẹp"),
-            ])
+            ]
             wav = t / "audio" / "clean.wav"
             wav.parent.mkdir()
             wav.touch()
             out = t / "dev.jsonl"
-            assert quiet(mds.run, ["--candidates", str(t / "candidates.jsonl"), "--kind", "vi", "--exclude-from",
-                                  str(train), "--out-dev", str(out), "--release", dev]) == 0
+            args = ["--candidates", str(candidates), "--kind", "vi", "--exclude-from", str(train),
+                    "--out-dev", str(out), "--release", dev]
+            for label_source in (None, "auto:asr_agree"):
+                rows[0]["label_source"] = label_source
+                jl(candidates, rows)
+                try:
+                    quiet(mds.run, args)
+                except SystemExit as exc:
+                    assert "1 unverified labels" in str(exc)
+                else:
+                    raise AssertionError("A split with unverified labels was registered")
+                assert not release.release_dir(dev).exists()
+            rows[0]["label_source"] = "human:vimd"
+            jl(candidates, rows)
+            assert quiet(mds.run, args) == 0
             registered = release.resolve(dev)
             assert registered.meta["flags"] == {"independent": True, "exclusion_sets": [bench, str(train)]}
             assert [r["id"] for r in rd(registered.manifest)] == ["clean"]
