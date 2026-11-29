@@ -71,7 +71,11 @@ def make_row(key, spec, row, rg, index, out, max_seconds, seen, disk_reserve=3 *
         "id": audio_out.name, "split": "train", "train_only": True, "dataset": spec["dataset"],
         "audio": os.path.relpath(p, out).replace(os.sep, "/"), "duration": duration,
         "audio_sha256": sha256_file(p), "upstream_audio_sha256": sha, "audio_derivation": derivation,
-        "text_orig": text, "text_tagged": f"<en>{text}</en>" if category == "native_en" else text,
+        "text_orig": text,
+        "text_tagged": text,
+        "utterance_type": "en_only" if category in {"native_en", "accented_en", "en"} else (
+            "intra_sentence_cs" if "<en>" in text else "vi_only"
+        ),
         "source": str(source) if source is not None and source != "" else f"{key}:{upstream_id}",
         "speaker": f"{key}:{speaker}" if speaker is not None and str(speaker) not in ("", "-1") else None,
         "upstream_id": str(upstream_id), "upstream_revision": spec["revision"],

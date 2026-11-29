@@ -1,0 +1,123 @@
+# First genuine real intra-sentence CS conventional fine-tuning configuration (VE02_REAL_CS)
+# Prepared for Local RTX 3050 fallback (option B) — NOT launched yet pending remaining gates.
+# Preserves the 10.004h conventional_real_cs_local mixture strictly without TTS, distillation,
+# selective freezing, REA, or weight-space intervention.
+
+name: vietnote_ve02_real_cs
+scope: exploratory_only
+allow_generalization_claims: false
+launch_status: authorized_local_run
+family: vietnote_zipformer
+description: First controlled conventional full fine-tuning baseline on genuine 40% real intra-sentence CS + 20% natural VI conv + 40% VI read replay
+base_model: models/vietnote78
+base_checkpoint: models/vietnote78/pytorch/pretrained.pt
+bpe_model: models/vietnote78/bpe.model
+requires: [V00, V01, V02A, DATA_FOUNDATION]
+
+exclusions_verified:
+  no_tts: true
+  no_distillation: true
+  no_selective_freezing: true
+  no_rea: true
+  no_weight_space_intervention: true
+  no_native_en_audiobook_substitute: true
+  no_vietnote_self_labeled_datahive_en: true
+
+corpus:
+  mixture_dir: data/work/vietnote/corpus/mixtures/conventional_real_cs_local
+  total_unique_hours: 10.0039
+  total_utterances: 4841
+  cs_utterances: 1535
+  en_spans: 2415
+  unique_en_terms: 1095
+  sampling_proportions_actual:
+    real_intra_sentence_cs: 0.3999   # 4.0005h: vss_cs 1.9894h + vimedcss_cs 1.9847h + datahive_cs_verified 0.0264h
+    natural_vi_conversation: 0.2000  # 2.0011h: vietspeech 1.0834h + vivoice 0.7226h + datahive_vi 0.1952h
+    reliable_vi_read_replay: 0.4001  # 4.0023h: FLEURS vi_vn 3.3391h + CV27_other_curated 0.6632h
+    native_en_audiobook: 0.0000
+  legal_access_breakdown:
+    kaggle_cloud_eligible_hours: 4.2239   # DataHive + FLEURS + CV27 only (0.0264h real CS -> Kaggle NO-GO)
+    local_cleared_first_party_hours: 4.2239
+    local_research_card_pending_recording_rights_hours: 5.7801  # VSS CS + ViMedCSS CS + VietSpeech + viVoice
+    quarantined_or_blocked_hours: 0.0000  # code_switch_OM excluded; VietPrism remains pending_author_approval
+
+execution_environment:
+  primary_target: local_rtx3050_wsl
+  gpu: NVIDIA GeForce RTX 3050 Laptop GPU (4096 MiB)
+  python_env: /home/goose/.venvs/gipbench-ft/bin/python
+  verified_probe_report: data/work/vietnote/corpus/rtx3050_probe_report.json
+  measured_peak_vram_mb:
+    allocated: 2561.7
+    reserved: 3132.0
+  measured_throughput:
+    sec_per_step: 1.198
+    avg_batch_audio_sec: 39.01
+    estimated_steps_per_epoch: 923
+    estimated_minutes_per_epoch: 18.4
+    estimated_3epoch_wall_minutes: 55.2
+  safe_fp32_fallback:
+    use_fp16: false
+    max_duration: 32
+    measured_allocated_mb: 2175.2
+    measured_reserved_mb: 2932.0
+    estimated_minutes_per_epoch: 29.1
+
+train:
+  recipe: scripts/diagnostics/vietnote_logged_cli.py + data/work/vietnote/recipe/finetune.py
+  do_finetune: true
+  use_mux: false
+  world_size: 1
+  seed: 0
+  precision: fp16
+  use_fp16: true
+  gradient_accumulation: 1   # Upstream Icefall finetune.py steps optimizer every batch (not supported without rewrite)
+  optimizer: ScaledAdam
+  base_lr: 0.0005
+  base_lr_note: Conservative LR scaled down from V02A Arm B (0.0015 at max_duration=160) for ~39s batch duration
+  lr_scheduler: Eden
+  lr_batches: 100000
+  lr_epochs: 100
+  warm_step: 0               # Passed via vietnote_logged_cli.py --warm-step 0 (fixes VE01 warm_step=2000 simple_loss domination)
+  simple_loss_scale: 0.5
+  pruned_loss_scale: 1.0
+  max_duration: 48
+  bucketing_sampler: true
+  num_buckets: 8
+  drop_last: false
+  num_workers: 2
+  duration_filter:
+    min_utt_duration: 1.0
+    max_utt_duration: 32.0   # Retains all 4841/4841 cuts including 37 clips >20s (max 30.12s, 0.2579h)
+  augmentation:
+    on_the_fly_feats: true
+    perturb_speed: "PerturbSpeed(factors=[0.9, 1.1], p=2/3)"
+    enable_spec_aug: true
+    spec_aug_params:
+      time_warp_factor: 80
+      num_frame_masks: 10
+      features_mask_size: 27
+      num_feature_masks: 2
+      frames_mask_size: 100
+    enable_musan: false
+  num_epochs: 3
+  save_every_n: 999999       # End-of-epoch saves only to protect D: disk budget; WiSE-FT covers <1 ep trajectory
+  keep_last_k: 1
+  freeze_modules: ""
+  encoder_lr_scale: 1.0
+  wise_alphas: [0.25, 0.4, 0.5, 0.65, 0.75]
+
+checkpoint_selection:
+  vietnamese_retention_guardrail:
+    screen_set: dev_v2_vi_strat300
+    confirm_set: dev/dev_v2_vi@1
+    max_vi_wer_regression_pp: 0.30
+  cs_diagnostic_sets:
+    - dev/dev_interim_cs@1
+    - data/work/vietnote/corpus/eval/dev_diag_cs_source_disjoint.jsonl  # Use human-verified subset ONLY until pending 130 rows are reviewed
+    - data/work/vietnote/corpus/eval/dev_diag_datahive_conv_vi.jsonl
+  metrics_and_protocol:
+    score_en_only_separately_from_cs: true
+    primary_cs_metrics: [cs_wer, term_recall, cs_wer_sd, boundary_ins_rate]
+    vi_metrics: [vi_only_wer, wer, cer, duration_bands]
+    sherpa_onnx_modes: [offline_fp32, offline_int8, streaming_fp32, streaming_int8]
+  locked_benchmarks_policy: strict_zero_access_until_final_evaluation

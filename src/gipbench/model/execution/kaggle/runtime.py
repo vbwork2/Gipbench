@@ -222,7 +222,7 @@ def main(config):
     write_json(out / "environment.json", environment)
     if config["experiment"] == "synthetic":
         synthetic_probe(environment, out)
-    if config["experiment"] in {"icefall", "icefall-pilot", "icefall-memory", "tiny-diag", "diag-ft", "expl-ft"}:
+    if config["experiment"] in {"icefall", "icefall-pilot", "icefall-memory", "tiny-diag", "diag-ft", "expl-ft", "real-cs-ft"}:
         run_icefall_probe(config, environment, out)
     if config["experiment"] == "V02":
         with tempfile.TemporaryDirectory(prefix="vietnote-") as temporary:

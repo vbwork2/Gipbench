@@ -121,6 +121,10 @@ def run_icefall_probe(config, environment, out):
             env = dict(os.environ, PYTHONPATH=str(icefall), OMP_NUM_THREADS="1", LHOTSE_AUDIO_BACKEND="LibsndfileBackend")
             run_expl_ft(config, root, out, recipe, icefall, initial, env)
             return
+        if config["experiment"] == "real-cs-ft":
+            env = dict(os.environ, PYTHONPATH=str(icefall), OMP_NUM_THREADS="1", LHOTSE_AUDIO_BACKEND="LibsndfileBackend")
+            run_real_cs_ft(config, root, out, recipe, icefall, initial, env)
+            return
         pilot = None
         if config["experiment"] == "icefall-pilot":
             expected = config["pilot_payload_sha256"]

@@ -3,6 +3,7 @@
 import argparse
 import json
 import platform
+import re
 import sys
 from importlib.metadata import version
 from pathlib import Path
@@ -15,7 +16,6 @@ from gipbench.core.paths import REPO
 from gipbench.core.textnorm import Catalog
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vietnote_parity import decode  # noqa: E402
 
 
 def _band(seconds):
@@ -26,12 +26,62 @@ def _band(seconds):
     return ">20s"
 
 
+def classify_utterance(row: dict) -> str:
+    """Separate pure Vietnamese, genuine intra-sentence CS, and English-only utterances."""
+    ut = str(row.get("utterance_type") or "").strip().lower()
+    if ut in {"en_only", "intra_sentence_cs", "vi_only"}:
+        return ut
+    cat = str(row.get("language_category") or "").strip().lower()
+    if cat in {"native_en", "accented_en", "en"}:
+        return "en_only"
+    txt = row.get("text_tagged") or row.get("text") or ""
+    spans = re.findall(r"<en>([^<>]+)</en>", txt)
+    outside = re.sub(r"<en>[^<>]+</en>", "", txt)
+    if spans:
+        return "intra_sentence_cs" if any(c.isalpha() for c in outside) else "en_only"
+    return "vi_only"
+
+
+def _strip_en_tags_for_en_only(rows: list[dict]) -> list[dict]:
+    """Ensure English-only utterances are never scored as intra-sentence CS term spans."""
+    cleaned = []
+    for r in rows:
+        ut = classify_utterance(r)
+        nr = dict(r)
+        nr["utterance_type"] = ut
+        if ut == "en_only":
+            txt = nr.get("text_tagged") or nr.get("text") or ""
+            nr["text_tagged"] = re.sub(r"</?en>", "", txt)
+        cleaned.append(nr)
+    return cleaned
+
+
 def score_records(rows, records, catalog, profile):
     hyps = {r["id"]: r["hyp"] for r in records}
-    recs = score_rows(rows, hyps, catalog, profile, "text_tagged", "speaker", [])
+    sanitized = _strip_en_tags_for_en_only(rows)
+    recs = score_rows(sanitized, hyps, catalog, profile, "text_tagged", "speaker", [])
     overall = summarize(recs, 0, 0, with_ci=False)
     overall.update({k: sum(r[k] for r in recs) for k in ("S", "D", "I")})
-    row_by_id = {r["id"]: r for r in rows}
+    row_by_id = {r["id"]: r for r in sanitized}
+    rec_by_id = {r["id"]: r for r in recs}
+
+    by_utt_type = {}
+    for ut in ("vi_only", "intra_sentence_cs", "en_only"):
+        sub = [rec_by_id[r["id"]] for r in sanitized if r["utterance_type"] == ut]
+        if sub:
+            s = summarize(sub, 0, 0, with_ci=False)
+            s.update({k: sum(x[k] for x in sub) for k in ("S", "D", "I")})
+            if ut != "intra_sentence_cs":
+                s["cs_wer"] = None
+                s["term_recall"] = None
+                s["n_span"] = 0
+            by_utt_type[ut] = s
+    overall["by_utterance_type"] = by_utt_type
+    if "intra_sentence_cs" not in by_utt_type:
+        overall["cs_wer"] = None
+        overall["term_recall"] = None
+        overall["n_span"] = 0
+
     bands = {}
     for band in ("<10s", "10-20s", ">20s"):
         sub = [r for r in recs if _band(float(row_by_id[r["id"]]["duration"])) == band]
@@ -53,6 +103,8 @@ def score_records(rows, records, catalog, profile):
 
 
 def evaluate_model(label, model_dirs, datasets, out_dir, catalog, profile):
+    from vietnote_parity import decode
+
     out_dir.mkdir(parents=True, exist_ok=True)
     result = {}
     for ds_name, rows in datasets.items():

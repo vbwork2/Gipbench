@@ -29,6 +29,8 @@ CV_RELEASE = "pool/cv_other@v3"
 LIBRI_RELEASE = "pool/vietnote_librispeech_en@v2"
 DATAHIVE_HELD_OUT_CALLS = ("vi_000002", "vi_000004", "vi_000008")
 AUTHORIZED_LICENSE = "CC-BY-4.0 / CC0-1.0"
+NC_AUTHORIZED_LICENSE = "CC-BY-NC-4.0 (private non-commercial research with CC-BY-4.0 / CC0-1.0)"
+CLEARED_CLOUD_LICENSES = {"CC-BY-4.0", "CC0-1.0", "CC-BY-4.0 / CC0-1.0"}
 
 
 def fleurs_pilot():
@@ -138,13 +140,13 @@ def portable_name(name):
     return posix.as_posix()
 
 
-def check_approval(approval, spec):
+def check_approval(approval, spec, experiment="V02"):
     if not approval:
-        raise ValueError("V02 requires documented Kaggle transfer and training rights for the reviewed audio")
+        raise ValueError(f"{experiment} requires documented Kaggle transfer and training rights for the reviewed audio")
     approval = approval.resolve()
     record = json.loads(approval.read_text(encoding="utf-8"))
     evidence = approval.parent / record["evidence"]
-    if (record.get("experiment") != "V02" or record.get("train_manifest_sha256") != spec["train_manifest_sha256"]
+    if (record.get("experiment") != experiment or record.get("train_manifest_sha256") != spec["train_manifest_sha256"]
             or record.get("cloud_transfer_allowed") is not True or record.get("training_allowed") is not True
             or not record.get("license") or R.sha256(evidence) != record.get("evidence_sha256")):
         raise ValueError("The approval does not cover this exact training manifest and Kaggle transfer")
@@ -248,7 +250,7 @@ def _encode_flac_bytes(audio_path):
     return data, len(samples) / float(rate)
 
 
-def _common_diag_files(commit, include_logged_cli=False):
+def _common_diag_files(commit, include_logged_cli=False, include_diag_eval=False):
     raw = subprocess.check_output(["git", "archive", "--format=zip", commit, "src"], cwd=REPO)
     with ZipFile(io.BytesIO(raw)) as archive:
         files = {member.filename: archive.read(member) for member in archive.infolist() if not member.is_dir()}
@@ -262,6 +264,8 @@ def _common_diag_files(commit, include_logged_cli=False):
     scripts = ["vietnote_train_validation.py", "vietnote_torch_check.py"]
     if include_logged_cli:
         scripts.append("vietnote_logged_cli.py")
+    if include_diag_eval:
+        scripts.append("vietnote_diag_ft_eval.py")
     for name in scripts:
         rel = f"scripts/diagnostics/{name}"
         files[rel] = REPO / rel
@@ -517,5 +521,102 @@ def expl_ft_inputs(commit):
         "valid_gt20_rows": sum(1 for r in valid_portable if float(r["duration"]) > 20.0),
         "train_manifest_sha256": manifest_sha256(train_portable),
         "valid_manifest_sha256": manifest_sha256(valid_portable),
+        "members_manifest_sha256": hashlib.sha256(members).hexdigest(),
+    }
+
+
+def _row_cloud_cleared(row, allow_nc_research: bool) -> tuple[bool, bool]:
+    """Return (cleared, uses_nc_license) for a single manifest row."""
+    lic = str(row.get("license") or "").strip()
+    if row.get("kaggle_cloud_ok") is True and lic in CLEARED_CLOUD_LICENSES:
+        return True, False
+    if (allow_nc_research and row.get("dataset") == "l2_arctic:vietnamese_l1"
+            and lic == "CC-BY-NC-4.0" and row.get("local_train_ok") is True):
+        return True, True
+    # Valid rows from authorized_dev (FLEURS / CV27 / LibriSpeech) may omit kaggle_cloud_ok flag on legacy manifests.
+    ds = str(row.get("dataset") or "").lower()
+    if row.get("kaggle_cloud_ok") is not False and lic in {"", "CC-BY-4.0", "CC0-1.0"} and (
+        ds.startswith("fleurs") or ds.startswith("commonvoice") or ds.startswith("librispeech")
+    ):
+        return True, False
+    return False, False
+
+
+def real_cs_ft_inputs(commit, mixture_dir: Path, valid_manifest: Path, allow_nc_research: bool = False,
+                      approval: Path | None = None):
+    """Build a cloud-rights-gated Real-CS / L2-ARCTIC Kaggle bundle from a prepared mixture directory."""
+    mix_path = Path(mixture_dir)
+    train_manifest = mix_path / "train.jsonl" if mix_path.is_dir() else mix_path
+    if not train_manifest.is_file():
+        raise FileNotFoundError(f"Missing mixture train manifest: {train_manifest}")
+    valid_path = Path(valid_manifest)
+    if not valid_path.is_file():
+        raise FileNotFoundError(f"Missing validation manifest: {valid_path}")
+
+    train_rows = read_jsonl(str(train_manifest))
+    valid_rows = read_jsonl(str(valid_path))
+    if not train_rows or not valid_rows:
+        raise ValueError("real-cs-ft requires non-empty train and valid manifests")
+
+    train_ids = {r["id"] for r in train_rows}
+    valid_ids = {r["id"] for r in valid_rows}
+    train_sources = {str(r.get("source") or "") for r in train_rows if r.get("source")}
+    valid_sources = {str(r.get("source") or "") for r in valid_rows if r.get("source")}
+    train_shas = {r.get("audio_sha256") for r in train_rows if r.get("audio_sha256")}
+    valid_shas = {r.get("audio_sha256") for r in valid_rows if r.get("audio_sha256")}
+    if (train_ids & valid_ids) or (train_sources & valid_sources) or (train_shas & valid_shas):
+        raise ValueError("Source, ID, or audio_sha256 overlap between real-cs-ft train and valid splits")
+
+    unapproved = []
+    uses_nc = False
+    for row in [*train_rows, *valid_rows]:
+        cleared, row_nc = _row_cloud_cleared(row, allow_nc_research=allow_nc_research)
+        if not cleared:
+            unapproved.append(f"{row.get('id')} ({row.get('dataset')}, {row.get('license')})")
+        uses_nc = uses_nc or row_nc
+
+    files = _common_diag_files(commit, include_logged_cli=True, include_diag_eval=True)
+    train_portable = _portable_flac_rows(train_rows, files)
+    valid_portable = _portable_flac_rows(valid_rows, files)
+    train_digest = manifest_sha256(train_portable)
+    valid_digest = manifest_sha256(valid_portable)
+
+    approval_sha = None
+    if unapproved:
+        if not approval:
+            preview = ", ".join(unapproved[:5])
+            raise ValueError(
+                f"Refusing cloud transfer for {len(unapproved)} unapproved audio rows without --approval: {preview}"
+            )
+        approval_sha = check_approval(approval, {"train_manifest_sha256": train_digest}, experiment="real-cs-ft")
+
+    files["train.jsonl"] = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in train_portable).encode("utf-8")
+    files["valid.jsonl"] = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in valid_portable).encode("utf-8")
+    members = add_bundle_members(files)
+
+    source_hours = {}
+    category_hours = {}
+    for r in train_portable:
+        hrs = float(r["duration"]) / 3600.0
+        src_k = str(r.get("mix_source") or r.get("dataset") or "unknown")
+        cat_k = str(r.get("mix_category") or r.get("utterance_type") or "unknown")
+        source_hours[src_k] = round(source_hours.get(src_k, 0.0) + hrs, 4)
+        category_hours[cat_k] = round(category_hours.get(cat_k, 0.0) + hrs, 4)
+
+    license_label = "approved_custom" if unapproved else (NC_AUTHORIZED_LICENSE if uses_nc else AUTHORIZED_LICENSE)
+    return files, {
+        "license": license_label,
+        "all_rows_cloud_cleared": not unapproved,
+        "uses_nc_research": uses_nc,
+        "transfer_approval_sha256": approval_sha,
+        "source_hours": source_hours,
+        "category_hours": category_hours,
+        "train_rows": len(train_portable),
+        "train_hours": round(sum(float(r["duration"]) for r in train_portable) / 3600.0, 4),
+        "valid_rows": len(valid_portable),
+        "train_gt20_rows": sum(1 for r in train_portable if float(r["duration"]) > 20.0),
+        "valid_gt20_rows": sum(1 for r in valid_portable if float(r["duration"]) > 20.0),
+        "train_manifest_sha256": train_digest,
+        "valid_manifest_sha256": valid_digest,
         "members_manifest_sha256": hashlib.sha256(members).hexdigest(),
     }

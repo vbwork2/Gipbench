@@ -4,7 +4,9 @@ import io
 import os
 import shutil
 import tempfile
+import time
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -66,11 +68,20 @@ class ParquetRanges(io.RawIOBase):
         if self._token:
             headers["Authorization"] = f"Bearer {self._token}"
         request = Request(self.url, headers=headers)
-        with urlopen(request, timeout=90) as response:
-            if response.status != 206 or response.headers.get("Content-Range") != f"bytes {start}-{end}/{self.size}":
-                raise OSError("The server did not return the pinned byte range")
-            self.transferred += length
-            data = response.read(length + 1)
+        for attempt in range(4):
+            try:
+                with urlopen(request, timeout=90) as response:
+                    if response.status != 206 or response.headers.get("Content-Range") != f"bytes {start}-{end}/{self.size}":
+                        raise OSError("The server did not return the pinned byte range")
+                    self.transferred += length
+                    data = response.read(length + 1)
+                break
+            except (HTTPError, URLError, TimeoutError) as exc:
+                if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                    raise
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
         if len(data) != length:
             raise OSError(f"Short byte range at {start}")
         fd, temp = tempfile.mkstemp(dir=self.cache)

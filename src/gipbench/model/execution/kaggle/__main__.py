@@ -18,13 +18,14 @@ from gipbench.core.fileio import sha256_file
 from gipbench.core.manifest import manifest_sha256, read_jsonl
 from gipbench.core.paths import REPO, path
 from gipbench.model.execution.kaggle.bundle import (
-    AUTHORIZED_LICENSE, FLEURS_RELEASE, FLEURS_SHA256, TINY_SHA256, check_approval, diag_ft_inputs,
-    expl_ft_inputs, fleurs_memory_inputs, fleurs_pilot, portable_name, prepare_v02, tiny_diag_inputs, write_zip,
+    AUTHORIZED_LICENSE, FLEURS_RELEASE, FLEURS_SHA256, NC_AUTHORIZED_LICENSE, TINY_SHA256, check_approval,
+    diag_ft_inputs, expl_ft_inputs, fleurs_memory_inputs, fleurs_pilot, portable_name, prepare_v02,
+    real_cs_ft_inputs, tiny_diag_inputs, write_zip,
 )
 
-EXPERIMENTS = ("smoke", "synthetic", "icefall", "icefall-pilot", "icefall-memory", "tiny-diag", "diag-ft", "expl-ft", "V02")
+EXPERIMENTS = ("smoke", "synthetic", "icefall", "icefall-pilot", "icefall-memory", "tiny-diag", "diag-ft", "expl-ft", "real-cs-ft", "V02")
 FLEURS_EXPERIMENTS = {"icefall-pilot", "icefall-memory"}
-DIAG_EXPERIMENTS = {"tiny-diag", "diag-ft", "expl-ft"}
+DIAG_EXPERIMENTS = {"tiny-diag", "diag-ft", "expl-ft", "real-cs-ft"}
 PUBLIC_BUNDLE_EXPERIMENTS = FLEURS_EXPERIMENTS | DIAG_EXPERIMENTS
 ARM_LRS = {"A": 0.0045, "B": 0.0015}
 PILOT_EXPORT_REQUIREMENT = ("onnxruntime==1.32.0 "
@@ -172,6 +173,19 @@ def prepare(args):
         identity.extend(["arm", arm, ARM_LRS[arm]])
     if args.experiment == "diag-ft":
         identity.extend(["duration_policy", duration_policy])
+    if args.experiment == "real-cs-ft":
+        if not args.mixture_dir or not args.valid_manifest:
+            raise ValueError("real-cs-ft requires --mixture-dir and --valid-manifest")
+        identity.extend([
+            "base_lr", float(args.base_lr),
+            "warm_step", int(args.warm_step),
+            "freeze_modules", str(args.freeze_modules or ""),
+            "encoder_lr_scale", float(args.encoder_lr_scale),
+            "max_duration", int(args.max_duration),
+            "epochs", int(args.epochs),
+            "seed", int(args.seed),
+            "allow_nc_research", bool(args.allow_nc_research),
+        ])
     extra = ""
     pilot = None
     memory = None
@@ -200,6 +214,14 @@ def prepare(args):
                 diag_bundle = tiny_diag_inputs(commit)
             elif args.experiment == "diag-ft":
                 diag_bundle = diag_ft_inputs(commit)
+            elif args.experiment == "real-cs-ft":
+                diag_bundle = real_cs_ft_inputs(
+                    commit,
+                    args.mixture_dir,
+                    args.valid_manifest,
+                    allow_nc_research=bool(args.allow_nc_research),
+                    approval=args.approval,
+                )
             else:
                 diag_bundle = expl_ft_inputs(commit)
             identity.extend([sha256_file(runner), diag_bundle[1]["members_manifest_sha256"]])
@@ -226,6 +248,16 @@ def prepare(args):
             state["lr"] = ARM_LRS[arm]
         if args.experiment == "diag-ft":
             state["duration_policy"] = duration_policy
+        if args.experiment == "real-cs-ft":
+            state.update(
+                base_lr=float(args.base_lr),
+                warm_step=int(args.warm_step),
+                freeze_modules=str(args.freeze_modules or ""),
+                encoder_lr_scale=float(args.encoder_lr_scale),
+                max_duration=int(args.max_duration),
+                epochs=int(args.epochs),
+                seed=int(args.seed),
+            )
         if args.experiment == "V02" or args.experiment in PUBLIC_BUNDLE_EXPERIMENTS:
             dataset_dir = run / "dataset"
             dataset_dir.mkdir(exist_ok=True)
@@ -248,7 +280,7 @@ def prepare(args):
                 files, evidence = diag_bundle
                 write_zip(archive, files)
                 bundle = {**evidence, "sha256": sha256_file(archive), "bytes": archive.stat().st_size}
-                license_name = "CC-BY-4.0"
+                license_name = "other" if (evidence.get("uses_nc_research") or evidence.get("transfer_approval_sha256")) else "CC-BY-4.0"
             else:
                 bundle = prepare_v02(dataset_dir, commit, args.runtime)
                 license_name = "other"
@@ -269,6 +301,13 @@ def prepare(args):
                     "(DataHive VI conversations, Google FLEURS vi_vn, Mozilla Common Voice vi, OpenSLR LibriSpeech). "
                     "Audio converted to 16-bit mono 16 kHz FLAC."
                 )
+            elif args.experiment == "real-cs-ft":
+                dataset_metadata["description"] = (
+                    "Authorized private research speech bundle for VietNote real-cs-ft "
+                    "(DataHive CC-BY-4.0, Google FLEURS vi_vn CC-BY-4.0, Mozilla Common Voice vi CC0-1.0"
+                    + (", Texas A&M L2-ARCTIC Vietnamese-L1 CC-BY-NC-4.0" if bundle.get("uses_nc_research") else "")
+                    + "). Audio converted to 16-bit mono 16 kHz FLAC."
+                )
             elif args.experiment in DIAG_EXPERIMENTS:
                 dataset_metadata["description"] = (
                     "Authorized CC-BY-4.0 / CC0-1.0 speech subset from audited GipBench releases "
@@ -280,7 +319,9 @@ def prepare(args):
         notebook = run / "notebook"
         write_json(notebook / "kernel-metadata.json", notebook_metadata(state))
         config = {k: state[k] for k in ("run", "experiment", "commit", "internet", "bundle",
-                                        "pilot_payload_sha256", "arm", "lr", "duration_policy")
+                                        "pilot_payload_sha256", "arm", "lr", "duration_policy",
+                                        "base_lr", "warm_step", "freeze_modules", "encoder_lr_scale",
+                                        "max_duration", "epochs", "seed")
                   if k in state}
         if args.experiment == "icefall" or args.experiment in PUBLIC_BUNDLE_EXPERIMENTS:
             config["requirements"] = requirements.read_text(encoding="utf-8")
@@ -346,7 +387,12 @@ def ensure_dataset(run, state):
         if status.get("status") in {"failed", "error"}:
             raise KaggleError(f"Dataset creation failed for {dataset}")
         time.sleep(delay)
-        status = dataset_status(dataset)
+        try:
+            status = dataset_status(dataset)
+        except KaggleError as exc:
+            if not re.search(r"\b(403|404)\b", str(exc)):
+                raise
+            status = {}
     version = status.get("current_version_number")
     if status.get("status") != "ready" or not version:
         raise KaggleError("Kaggle dataset version is not ready")
@@ -377,6 +423,12 @@ def submit(run, state, args):
         elif state["experiment"] in FLEURS_EXPERIMENTS:
             if state["bundle"].get("license") != "CC-BY-4.0":
                 raise ValueError("No transfer policy for this dataset bundle")
+        elif state["experiment"] == "real-cs-ft":
+            if state["bundle"].get("transfer_approval_sha256") or args.approval:
+                state["transfer_approval_sha256"] = check_approval(args.approval, state["bundle"], experiment="real-cs-ft")
+            elif not (state["bundle"].get("all_rows_cloud_cleared") is True
+                      and state["bundle"].get("license") in {AUTHORIZED_LICENSE, NC_AUTHORIZED_LICENSE}):
+                raise ValueError("No transfer policy for this real-cs-ft bundle")
         elif state["experiment"] in DIAG_EXPERIMENTS:
             if state["bundle"].get("license") != AUTHORIZED_LICENSE:
                 raise ValueError("No transfer policy for this diagnostic bundle")
@@ -490,10 +542,12 @@ def verify_result(result, state):
                 or diag.get("train_manifest_sha256") != state["bundle"]["train_manifest_sha256"]
                 or diag.get("steps") != 489):
             raise ValueError("Invalid tiny-diag evidence")
-    if state["experiment"] in {"diag-ft", "expl-ft"}:
+    if state["experiment"] in {"diag-ft", "expl-ft", "real-cs-ft"}:
         report_name = f"{state['experiment']}.json"
         required = {report_name, "duration-filter.json", "selected.pt", "train.log",
                     "train.jsonl", "valid.jsonl", "runtime-packages.json", "requirements.txt"}
+        if state["experiment"] == "real-cs-ft":
+            required.add("adaptation-summary.json")
         if environment["gpu"] != "Tesla T4" or not required <= metadata["files"].keys():
             raise ValueError(f"Incomplete {state['experiment']} artifacts")
         diag = read_json(result / report_name)
@@ -567,6 +621,17 @@ def main():
             current.add_argument("--internet", action="store_true")
             current.add_argument("--arm", choices=("A", "B"))
             current.add_argument("--duration-policy", choices=("control_20s", "extended_45s"))
+            current.add_argument("--mixture-dir", type=Path)
+            current.add_argument("--valid-manifest", type=Path)
+            current.add_argument("--base-lr", type=float, default=0.0005)
+            current.add_argument("--warm-step", type=int, default=0)
+            current.add_argument("--freeze-modules", type=str, default="")
+            current.add_argument("--encoder-lr-scale", type=float, default=1.0)
+            current.add_argument("--max-duration", type=int, default=160)
+            current.add_argument("--epochs", type=int, default=3)
+            current.add_argument("--seed", type=int, default=0)
+            current.add_argument("--allow-nc-research", action="store_true")
+            current.add_argument("--approval", type=Path)
         else:
             current.add_argument("--approval", type=Path)
     for command in ("submit", "status", "logs", "sync", "watch"):
