@@ -112,6 +112,13 @@ class VieNeuLiteClient:
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
+    def voices(self) -> List[str]:
+        """Return available preset voice names from ``GET /v1/voices``."""
+        req = urllib.request.Request(f"{self.base_url}/v1/voices", method="GET")
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return list(data.get("voices") or [])
+
     def _request_audio(self, text: str, voice: str, seed: Optional[int]) -> bytes:
         payload: Dict[str, object] = {
             "input": text,

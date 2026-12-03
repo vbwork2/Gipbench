@@ -40,6 +40,13 @@ class _MockServer(http.server.BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+        elif self.path == "/v1/voices":
+            body = json.dumps({"voices": ["v1", "v2", "v3"]}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
         else:
             self.send_response(404)
             self.end_headers()
@@ -95,6 +102,7 @@ class TestVieNeuLite(unittest.TestCase):
             max_clip_frac=0.001,
         )
         self.assertEqual(client.health()["status"], "ok")
+        self.assertEqual(client.voices(), ["v1", "v2", "v3"])
         samples, sr, stats = client.synthesize_samples("xin chào mọi người", voice="v1", seed=42)
         self.assertEqual(sr, 48000)
         self.assertEqual(len(samples), int(1.2 * 48000))
