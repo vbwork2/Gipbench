@@ -112,10 +112,16 @@ def main():
     verify_file(quantizer, next(item for item in card["recipe_files"] if item["path"] == "scripts/quantize_int8.py"))
     helper = Path(__file__).with_name("vietnote_checkpoint_softmax.py")
     export_weights = checkpoint if pretrained else out / "model.pt"
-    # Relative paths also work when WSL invokes a Windows Python interpreter.
-    softmax = json.loads(subprocess.check_output([args.softmax_python, os.path.relpath(helper),
-                                                  os.path.relpath(checkpoint),
-                                                  *([] if pretrained else [os.path.relpath(export_weights)])], text=True))
+    # When WSL invokes a Windows Python interpreter, /mnt/<drive>/... becomes <DRIVE>:/...; other paths stay relative.
+    def for_softmax(p):
+        a = os.path.abspath(p)
+        parts = a.split("/")
+        if a.startswith("/mnt/") and len(parts) > 2 and len(parts[2]) == 1:
+            return f"{parts[2].upper()}:/" + "/".join(parts[3:])
+        return os.path.relpath(p)
+    softmax = json.loads(subprocess.check_output([args.softmax_python, for_softmax(helper),
+                                                  for_softmax(checkpoint),
+                                                  *([] if pretrained else [for_softmax(export_weights)])], text=True))
     raw = bytes.fromhex(softmax["fp32_le_hex"])
     if pretrained and hashlib.sha256(raw).hexdigest() != "b5508121a041cd7b60e1e8997df5c5df3dbde5bd58257302e939edfeb5241ff2":
         raise ValueError("Checkpoint softmax rounding differs. Use --softmax-python with the validated Windows CPU runtime.")

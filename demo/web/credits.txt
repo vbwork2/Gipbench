@@ -1,0 +1,40 @@
+Based on VietNote ASR by Kaisye
+https://github.com/kaisye/vietnote-asr
+
+The ve02_ep1_avg_wise065 and ve03a_wise065 exports were fine-tuned for
+Vietnamese-English speech and exported to streaming ONNX INT8. The base model card for this revision
+declares Apache-2.0. See LICENSE-VIETNOTE.
+https://huggingface.co/Kaisye/VietNote-Zipformer-78M-Streaming/tree/69eec0a86fef25639996813d3e10fbe656659650
+
+GipFormer 1.5 by G-Group AI Lab, MIT.
+https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt
+
+Demo sample, fleurs-1951-10531614475822620460, from Google FLEURS, CC BY 4.0.
+https://huggingface.co/datasets/google/fleurs
+https://creativecommons.org/licenses/by/4.0/
+The demo uses the MP3 distributed by VietNote ASR.
+
+Sherpa-ONNX 2.0.1, Apache-2.0. See runtime/LICENSE.
+https://github.com/k2-fsa/sherpa-onnx
+
+Whisper by OpenAI, MIT, using Sherpa-ONNX's multilingual Tiny export.
+https://github.com/openai/whisper
+https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny
+
+Code-switch samples and their reference transcripts:
+- G-Group AI Lab Vietnamese ASR test sets, CC BY-NC 4.0. Used here for a
+  non-commercial research demo.
+  https://huggingface.co/datasets/g-group-ai-lab/vi-asr-edu-test
+  https://huggingface.co/datasets/g-group-ai-lab/vi-asr-finance-test
+  https://huggingface.co/datasets/g-group-ai-lab/vi-asr-tech-test
+  https://huggingface.co/datasets/g-group-ai-lab/vi-asr-pubadmin-test
+  https://creativecommons.org/licenses/by-nc/4.0/
+- ViMedCSS (hard split), CC BY 4.0. Audio re-encoded to 16 kHz mono MP3.
+  https://huggingface.co/datasets/tensorxt/ViMedCSS
+  https://creativecommons.org/licenses/by/4.0/
+Sample ids are listed in samples/samples.json. The English-term tags in the
+references follow GIPBench conventions and are derived annotations.
+
+Precomputed transcripts come from benchmark runs of VietNote (base, ve02,
+ve03a), GipFormer 1.5, Whisper large-v3 (faster-whisper INT8), VieGem-ASR and
+the hybrid systems built on them.

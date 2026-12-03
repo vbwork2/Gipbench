@@ -1,0 +1,31 @@
+picked	id	group	duration	n_en	clarity_wer	snr_db	bandwidth_khz	terms	reference
+1	c0_vmc_Med_CS-1879-10	medical	8.0	2	0.034	31.2	6.938	Nobel | Galien	Trong khi giải Nobel dành cho những nghiên cứu y học cơ bản thì giải Galien đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị.
+1	c1_gg_finance_115573	finance	3.148	2	0.042	63.9	7.219	bollinger band | rsi	những cái bollinger band hay là rsi chúng ta phải bỏ qua
+1	c1_gg_finance_113058	finance	4.088	3	0.042	22.0	7.188	dogecoin | bitcoin | elon musk	dogecoin bitcoin và x của elon musk có thực sự liên quan
+1	c1_gg_tech_114367	tech	3.5	3	0.045	94.8	7.219	body can | comfort can | ecu	body can và comfort can kết nối các ecu cửa xe
+1	c1_gg_pubadmin_113526	pubadmin	4.6	2	0.053	27.1	6.969	google maps | wrap	bản đồ google maps tôi không wrap vào quy hoạch nữa thì các anh chị sẽ nhìn xem nè
+1	c1_gg_tech_116477	tech	3.02	3	0.056	23.5	7.25	backend | api | response	backend sẽ gửi trả lại cho bạn api response
+1	c0_vmc_Med_CS-2507-2	medical	10.0	2	0.074	32.8	7.719	Mucormycosis | Mucorales	Các chuyên gia cho biết, bệnh nấm đen hay còn gọi là Mucormycosis là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ Mucorales gây ra.
+0	c1_gg_finance_113415	finance	4.332	3	0.067	25.7	7.25	correlation | vietcombank | vinamilk	tuy nhiên do là cái correlation giữa bidv và vietcombank nó lớn hơn vinamilk và
+0	c1_gg_tech_114286	tech	4.152	2	0.083	28.0	6.969	api | postman	cái chương trình kiểm thử các api nó tương tự như postman
+0	c0_vmc_Med_CS-913-13	medical	8.0	2	0.089	29.0	7.719	bilirubin | bilirubin	Ngoài ra thì bác sĩ có thể chỉ định thêm các xét nghiệm liên quan đến mật như là bilirubin toàn phần, bilirubin trực tiếp và gián tiếp.
+0	c1_gg_tech_113933	tech	3.832	3	0.100	36.4	7.281	password | store in | password	password thì mình sẽ nhấn cái nút store in vao để nó lưu password luôn
+1	c1_gg_pubadmin_114293	pubadmin	3.244	3	0.100	24.8	7.188	form | form | asean	cái form này là form ưu đãi giữa asean và
+1	c1_gg_edu_114640	edu	4.396	4	0.105	28.2	7.25	mentor | connect | contact | sparkon	mentor linh bùi thì có thể là connect với lại contact với lại sparkon để có thêm thông tin
+1	c1_gg_edu_113401	edu	6.84	4	0.111	24.0	7.25	financial aid | web | studentaid | online	để xin tiền financial aid thì các bạn phải vào trang web studentaid gov và điền đơn online
+0	c1_gg_edu_114603	edu	3.192	3	0.111	23.4	7.219	background | background | background	background cá nhân background gia đình background học tập
+0	c1_gg_tech_114988	tech	3.576	2	0.125	35.4	7.281	video | vr	cái này thì mình sẽ có một video riêng chi tiết hơn về công nghệ vr
+0	c1_gg_tech_116501	tech	4.172	2	0.125	33.7	7.219	query | query	cái query mà mình gửi cho nó còn đây là cái query
+0	c1_gg_edu_116437	edu	4.524	2	0.118	33.3	7.281	listening | reading	trời ơi điểm listening và reading của mình bị tụt so với hồi ôn thi một điểm
+0	c0_vmc_Med_CS-2801-2	medical	7.0	3	0.139	104.2	7.719	Steven | Johnson | liken	Viêm da cơ toàn thân, hội chứng Steven Johnson, vảy nến nặng, phù mạch, sẹo lồi, liken phẳng.
+0	c0_vmc_Med_CS-486-1	medical	7.0	3	0.136	40.1	7.562	video | Esoprazole | Meyer	Nội dung trong video này sẽ tìm hiểu về sản phẩm Esoprazole được sản xuất tại công ty liên doanh Meyer, BPC.
+0	c0_vmc_Med_CS-77-5	medical	7.0	2	0.140	32.4	6.844	azelaic | carboxylic	Nhìn công thức hóa học của axit azelaic, chúng ta có thể nhận thấy đây là một axit khá là mạnh, có hai gốc carboxylic.
+0	c1_gg_pubadmin_113771	pubadmin	4.312	2	0.143	22.3	7.156	qr | code	em kiểm tra lại qr code này đã bị kẻ gian dán đè lên
+0	c1_gg_finance_113293	finance	4.204	2	0.154	40.1	6.688	ada | target	ada cứ để đang phát triển khá là tốt target năm đô rồi
+0	c1_gg_edu_113999	edu	5.144	3	0.147	31.0	7.25	talkshow | sop | lor	vâng ạ chủ đề của buổi talkshow ngày hôm nay là kinh nghiệm viết sop và lor
+0	c1_gg_edu_116195	edu	3.704	3	0.150	23.6	7.188	reading | ielts | ielts	reading ielts các bạn nào thi ielts rồi thì biết
+0	c1_gg_finance_114991	finance	3.032	2	0.167	21.5	7.281	breakout | pullback	hoặc một chu kỳ breakout và pullback hoàn chỉnh
+0	c1_gg_finance_116550	finance	5.452	3	0.179	54.7	7.281	upcoming | ido | ico	sắp sửa upcoming sắp tới này này đấy sắp tới được ido hoặc ico
+0	c1_gg_pubadmin_114184	pubadmin	3.244	2	0.200	59.3	7.219	casena | thaco	dự án casena bắc tân uyên hợp tác với thaco
+0	c1_gg_pubadmin_113363	pubadmin	5.388	2	0.200	29.9	7.188	miligam | mililit	điều khiển xe trên đường mà có nồng độ cồn vượt quá tám mươi miligam trên một trăm mililit máu
+0	c1_gg_pubadmin_113391	pubadmin	3.244	2	0.200	22.1	7.219	youtube | official	hi chào mừng các bạn đã đến với kênh youtube cố vấn pháp lý official

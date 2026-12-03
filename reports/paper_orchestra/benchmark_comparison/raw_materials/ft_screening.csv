@@ -1,0 +1,43 @@
+﻿screen,candidate,CS-WER (%),term recall (%),VI WER (%),insertions / 100
+ONNX beam,pretrained (models/vietnote78),39.09,80.48,9.58,0.67
+ONNX beam,ve01 (tham chiếu thất bại cũ),37.82,80.48,10.26,3.00
+ONNX beam,ve02a_kaggle_ep2_avg (Kaggle T4 4.85h),31.45,82.87,10.08,0.67
+ONNX beam,ve02_ep1_avg (Local 10h Ep1),24.36,85.06,9.61,2.00
+ONNX beam,ve02_ep1_avg_wise065 ($\alpha=0.65$),29.09,84.66,9.45,0.67
+PyTorch greedy,epoch_0_pretrained,39.64,80.08,9.82,1.33
+PyTorch greedy,epoch-1_avg,26.36,83.47,9.92,2.33
+PyTorch greedy,epoch-1_model,33.45,74.50,10.37,2.67
+PyTorch greedy,epoch-2_avg,29.09,79.68,9.99,2.33
+PyTorch greedy,epoch-2_model,44.91,63.75,10.82,4.00
+PyTorch greedy,epoch-3_avg,38.73,69.32,10.23,2.67
+PyTorch greedy,epoch_0_pretrained,39.64,80.08,9.82,1.33
+PyTorch greedy,ve02_ep1_avg,26.36,83.47,9.92,2.33
+PyTorch greedy,ve02_wise065,28.18,84.06,9.72,1.33
+PyTorch greedy,ve03b_ep1_avg (head-only),40.91,68.53,10.95,2.00
+PyTorch greedy,ve03b_ep2_avg (head-only),51.27,57.97,10.89,2.00
+PyTorch greedy,ve03b_ep3_avg (head-only),55.64,54.38,11.13,2.00
+PyTorch greedy,ve03a_ep1_avg (freeze 0..2),22.73,85.46,9.90,3.00
+PyTorch greedy,ve03a_ep2_avg,24.36,82.47,10.01,2.67
+PyTorch greedy,ve03a_ep3_avg,34.36,71.91,10.25,2.67
+PyTorch greedy,ve03a_wise050,27.82,84.66,9.73,2.00
+PyTorch greedy,ve03a_wise065,25.64,85.46,9.71,2.00
+PyTorch greedy,ve03a_wise080,24.55,85.86,9.84,2.00
+PyTorch greedy,ve04a_ep1_avg,24.18,84.46,10.02,2.33
+PyTorch greedy,ve04a_ep2_avg,29.27,77.89,10.26,2.33
+PyTorch greedy,ve04a_ep3_avg,34.73,73.51,10.34,2.67
+PyTorch greedy,ve04a_wise050,27.82,84.06,9.75,2.33
+PyTorch greedy,ve04a_wise065,25.45,84.66,9.78,2.67
+PyTorch greedy,ve04a_wise080,24.55,84.86,9.87,3.00
+PyTorch greedy,ve04b_ep1_avg,25.09,83.86,9.98,3.00
+PyTorch greedy,ve04b_ep2_avg,28.18,79.68,10.25,2.67
+PyTorch greedy,ve04b_ep3_avg,32.91,75.30,10.35,3.00
+PyTorch greedy,ve04b_wise050,28.91,83.67,9.69,1.67
+PyTorch greedy,ve04b_wise065,26.55,84.06,9.75,2.33
+PyTorch greedy,ve04b_wise080,26.18,84.06,9.89,2.67
+PyTorch greedy,soup_r2 (0.4*ve03a_w65 + 0.3*ve04b_w65 + 0.3*ve02_w65),27.09,84.86,9.77,2.00
+ONNX beam,pretrained,39.09,80.48,9.58,0.67
+ONNX beam,ve02_ep1_avg_wise065 (Vòng 1),29.09,84.66,9.45,0.67
+ONNX beam,ve03a_wise065,25.45,86.45,9.49,1.33
+ONNX beam,ve03a_wise080,24.36,86.25,9.49,1.67
+ONNX beam,ve04a_ep1_avg,21.64,86.25,9.67,2.33
+ONNX beam,ve04b_wise065,27.09,84.86,9.44,1.33

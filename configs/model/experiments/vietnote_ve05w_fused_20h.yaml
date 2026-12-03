@@ -1,0 +1,37 @@
+# VE05w nhánh A1b (liều 20 giờ; TODO_pro, 01/12/2026): công thức VE03-A trên hỗn hợp có nhãn giả hợp nhất (configs/research/pro/ve05w.yaml).
+
+name: vietnote_ve05w_fused_20h
+scope: exploratory_only
+allow_generalization_claims: false
+launch_status: authorized_local_run
+family: vietnote_zipformer
+description: VE03-A recipe + ~50% fused pseudo-labeled natural speech (Gipformer VI + Whisper EN spans), no DataHive
+base_model: models/vietnote78
+base_checkpoint: models/vietnote78/pytorch/pretrained.pt
+bpe_model: models/vietnote78/bpe.model
+requires: [vietnote_ve03a_freeze_low_enc]
+
+corpus:
+  mixture_dir: data/work/vietnote/corpus/mixtures/ve05w_fused_20h
+
+train:
+  recipe: scripts/diagnostics/vietnote_logged_cli.py + data/work/vietnote/recipe/finetune.py
+  use_fp16: true
+  optimizer: ScaledAdam
+  base_lr: 0.0005
+  lr_batches: 100000
+  lr_epochs: 100
+  warm_step: 0
+  max_duration: 48
+  num_buckets: 8
+  num_workers: 2
+  freeze_modules: "encoder_embed.,encoder.encoders.0.,encoder.encoders.1.,encoder.encoders.2."
+  encoder_lr_scale: 1.0
+  duration_filter:
+    min_utt_duration: 1.0
+    max_utt_duration: 32.0
+  num_epochs: 1
+  save_every_n: 999999
+  keep_last_k: 1
+  seed: 0
+  wise_alphas: [0.5, 0.65, 0.8]

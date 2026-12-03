@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VietNote × LifeMate: 6 phát hiện chính</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f5f6f8;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #5c5c5c;
+    --line: #e7e7e7;
+    --axis: #c2c2c2;
+    --s1: #257de0;
+    --s2: #f47230;
+    --s3: #00b894;
+    --bad: #dc3c3d;
+    --mute: #6b6b6b;
+    --seg-a: #6b6b6b; --seg-a-ink: #ffffff;
+    --seg-b: #a3a3a3; --seg-b-ink: #0b0b0b;
+    --seg-c: #d4d4d4; --seg-c-ink: #0b0b0b;
+    --band: rgba(37, 125, 224, 0.08);
+    --plain-bg: #f1f6fd;
+    --plain-bar: #257de0;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 14px rgba(0,0,0,0.04);
+    --good-ink: #006c10; --warn-ink: #7a5200; --bad-ink: #b02a2b;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --line: #303030;
+    --axis: #474747;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --bad: #dc3c3d;
+    --mute: #8f8f8f;
+    --seg-a: #9a9a9a; --seg-a-ink: #0b0b0b;
+    --seg-b: #6b6b6b; --seg-b-ink: #ffffff;
+    --seg-c: #3d3d3d; --seg-c-ink: #ffffff;
+    --band: rgba(51, 140, 237, 0.12);
+    --plain-bg: #16202d;
+    --plain-bar: #338ced;
+    --shadow: none;
+    --good-ink: #53c556; --warn-ink: #fbb315; --bad-ink: #eb6263;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px 64px; }
+
+  /* Header */
+  header.top { padding: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: space-between; }
+  .kicker { font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
+  h1 { margin: 4px 0 8px; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; }
+  .sub { margin: 0; max-width: 760px; color: var(--ink-2); font-size: 16px; }
+  .tools { display: flex; gap: 8px; }
+  .btn {
+    font: inherit; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--axis); background: var(--surface); color: var(--ink);
+  }
+  .btn:hover { border-color: var(--s1); }
+
+  /* Section titles */
+  .part { margin: 46px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .part h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  .part p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+  /* TL;DR */
+  .tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .tl {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface); border-radius: 12px; padding: 16px 18px 15px;
+    box-shadow: var(--shadow); border: 1px solid var(--line);
+    transition: border-color 0.15s ease;
+  }
+  .tl:hover { border-color: var(--s1); }
+  .tl .n { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .tl .v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin: 4px 0 4px; }
+  .tl .d { font-size: 14.5px; color: var(--ink); line-height: 1.45; }
+  .tl .go { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+
+  /* Glossary */
+  .gloss { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .gl { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .gl b { display: block; font-size: 14px; margin-bottom: 3px; }
+  .gl span { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; display: block; }
+
+  /* Insight sections */
+  .ins {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 26px 28px 24px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .ins-num { font-size: 13px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.02em; }
+  .ins h3 { margin: 4px 0 18px; font-size: 22px; line-height: 1.35; letter-spacing: -0.01em; max-width: 900px; }
+  .ins-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 30px; align-items: start; }
+  .lede { margin: 0 0 14px; font-size: 15.5px; }
+  .plain {
+    background: var(--plain-bg); border-left: 3px solid var(--plain-bar);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin: 0 0 16px; font-size: 15px;
+  }
+  .plain b { font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .tile .v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+  .tile .l { font-size: 13px; color: var(--ink-2); line-height: 1.45; margin-top: 2px; }
+  .example { border: 1px dashed var(--axis); border-radius: 10px; padding: 10px 13px; font-size: 14px; margin-top: 2px; }
+  .example .h { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 3px; }
+  .cost { list-style: none; padding: 0; margin: 0; }
+  .cost li { position: relative; padding-left: 22px; font-size: 14.5px; margin-bottom: 7px; }
+  .cost li::before { content: "!"; position: absolute; left: 0; top: 2px; width: 15px; height: 15px; border-radius: 50%;
+    background: var(--bad); color: #fff; font-size: 11px; font-weight: 800; text-align: center; line-height: 15px; }
+  .cost-h { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 0 6px; }
+
+  figure { margin: 0; }
+  .fig-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+  .legend i { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.hollow { border: 2px solid var(--mute); background: var(--surface); }
+  .ln { width: 16px; height: 0; border-top: 2px solid; vertical-align: 3px !important; }
+  figcaption { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
+
+  svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+  svg text { fill: var(--ink); }
+  svg .t2 { fill: var(--ink-2); }
+  svg .tick { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  svg .grid { stroke: var(--line); stroke-width: 1; }
+  svg .axis { stroke: var(--axis); stroke-width: 1; }
+  svg g.mark:hover > rect, svg g.mark:hover > circle, svg g.mark:hover > path { opacity: 0.82; }
+
+  /* Intro: how VietNote works */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -0.01em; }
+  .card .intro { margin: 0 0 16px; color: var(--ink-2); font-size: 15px; max-width: 860px; }
+  .explain3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .ex { border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .ex .k { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .ex h4 { margin: 2px 0 5px; font-size: 16px; }
+  .ex p { margin: 0; font-size: 14.5px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .fact { background: var(--page); border-radius: 10px; padding: 10px 13px; font-size: 13.5px; line-height: 1.5; }
+  .fact b { display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* Metrics: worked example */
+  .align { display: grid; grid-template-columns: 120px repeat(9, max-content); gap: 26px 6px; align-items: end; overflow-x: auto; padding: 18px 2px 4px; }
+  .align .rl { font-size: 13px; font-weight: 700; color: var(--ink-2); align-self: center; }
+  .tok { position: relative; display: inline-block; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 15.5px; text-align: center; min-width: 44px; background: var(--surface); }
+  .tok.en { background: var(--plain-bg); border-color: var(--plain-bar); font-weight: 600; }
+  .tok.blank { border: none; background: none; }
+  .tok.s { border: 2px solid var(--s2); }
+  .tok.i { border: 2px solid var(--s1); }
+  .tok.d { border: 2px dashed var(--bad); color: var(--ink-2); }
+  .tok em { position: absolute; top: -17px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .met { border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; }
+  .met h4 { margin: 0; font-size: 16.5px; }
+  .met .dir { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .met .how { font-size: 14px; }
+  .met .calc { font-size: 14px; background: var(--page); border-radius: 8px; padding: 6px 9px; font-variant-numeric: tabular-nums; }
+  .met .calc b { font-size: 18px; }
+  .met .mean { font-size: 13.5px; color: var(--ink-2); }
+  .aha { margin-top: 14px; background: var(--plain-bg); border-left: 3px solid var(--plain-bar); border-radius: 0 10px 10px 0; padding: 12px 15px; font-size: 15px; }
+  .mini-h { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 18px 0 8px; letter-spacing: 0.02em; }
+  @media (max-width: 960px) {
+    .explain3, .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .explain3, .metrics, .facts { grid-template-columns: 1fr; }
+  }
+
+
+  /* Methods + benchmark tables */
+  .toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .toc a { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+  .toc a:hover { border-color: var(--s1); }
+  .tbl-wrap { overflow-x: auto; }
+  table.meth, table.bench { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .meth th, .meth td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; line-height: 1.5; }
+  .meth thead th, .bench thead th { font-size: 12.5px; color: var(--ink-2); font-weight: 700; }
+  .meth td:first-child { font-weight: 700; }
+  .meth, .bench { min-width: 860px; }
+  tr.sec td { background: var(--page); font-size: 12px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.03em; padding: 7px 12px; }
+  .tag { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+  .tag.keep { background: rgba(10, 172, 35, 0.12); color: var(--good-ink); }
+  .tag.trade { background: rgba(251, 179, 21, 0.2); color: var(--warn-ink); }
+  .tag.no { background: var(--page); color: var(--ink-2); border: 1px solid var(--line); }
+  .tag.drop { background: rgba(220, 60, 61, 0.11); color: var(--bad-ink); }
+  .foot { font-size: 13px; color: var(--ink-2); margin: 12px 0 0; }
+  .bench th, .bench td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bench th:first-child, .bench td:first-child { text-align: left; white-space: normal; }
+  .bench tr.sec td { text-align: left; }
+  .bench tr.grp th { text-align: center; border-bottom: 2px solid var(--axis); color: var(--ink); font-size: 13px; }
+  .bench tr.grp th:first-child { border-bottom: none; }
+  .bench .nm { font-weight: 700; display: block; }
+  .bench .nt { display: block; font-size: 12.5px; color: var(--ink-2); }
+  .bench td.best { font-weight: 800; background: var(--plain-bg); }
+  .bench tr.vn td:first-child { box-shadow: inset 3px 0 0 var(--s1); }
+  .bench tr.hy td:first-child { box-shadow: inset 3px 0 0 var(--s3); }
+  .bench-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .bench-notes div { background: var(--page); border-radius: 10px; padding: 10px 13px; font-size: 14px; }
+  @media (max-width: 960px) { .bench-notes { grid-template-columns: 1fr; } }
+
+
+  /* Fine-tune gains panel */
+  .gains-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 22px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .gains-h b { font-size: 16.5px; }
+  .gains-h span { font-size: 13.5px; color: var(--ink-2); }
+  .gcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+  .gcol { border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px 6px; }
+  .gcol-h { font-size: 13px; font-weight: 700; padding: 9px 0 8px; border-bottom: 1px solid var(--line); }
+  .grow { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .grow:last-child { border-bottom: none; }
+  .grow .glb { font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .grow .gv { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 3px; }
+  .grow .gv b { font-size: 17px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .dl { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(10, 172, 35, 0.12); color: var(--good-ink); white-space: nowrap; }
+  .dl.eq { background: var(--page); color: var(--ink-2); border: 1px solid var(--line); }
+  .cost-box { margin-top: 10px; background: var(--page); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+  .cost-box b { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 2px; }
+  .gains-foot { font-size: 13.5px; color: var(--ink-2); margin: 12px 0 0; }
+  @media (max-width: 960px) { .gcols { grid-template-columns: 1fr; } }
+
+  /* Mechanism panels (Upper FT, hybrid) */
+  .mech { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .mech-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .mech-h b { font-size: 16.5px; }
+  .mech-h span { font-size: 13.5px; color: var(--ink-2); }
+  .mech-grid { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 26px; align-items: start; }
+  .steps { margin: 0; padding-left: 0; list-style: none; counter-reset: st; }
+  .steps li { position: relative; padding-left: 30px; margin-bottom: 8px; font-size: 14.5px; line-height: 1.5; counter-increment: st; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--plain-bg); border: 1px solid var(--plain-bar); font-size: 12px; font-weight: 700; text-align: center; line-height: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--page); }
+  .chip b { font-weight: 700; }
+  .limit { font-size: 13.5px; color: var(--ink-2); margin: 10px 0 0; }
+  .info3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .inf { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .inf .k { font-size: 12.5px; font-weight: 700; color: var(--ink-2); letter-spacing: 0.02em; margin-bottom: 4px; }
+  .inf p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+  .inf .ex-row { font-size: 14px; margin-top: 4px; }
+  .ok { color: var(--good-ink); font-weight: 700; }
+  .ng { color: var(--bad-ink); font-weight: 700; }
+  .variant { margin-top: 10px; font-size: 14.5px; background: var(--page); border-radius: 10px; padding: 10px 13px; }
+  @media (max-width: 960px) { .mech-grid, .info3 { grid-template-columns: 1fr; } }
+
+  /* Lessons */
+  .lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lesson { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+  .lesson .k { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+  .lesson h4 { margin: 3px 0 6px; font-size: 17px; line-height: 1.35; }
+  .lesson p { margin: 0; font-size: 14.5px; color: var(--ink); }
+  .next { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 15px; }
+  .next b { margin-right: 6px; }
+
+  .notes { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .notes h2 { font-size: 15px; margin: 0 0 6px; }
+  .notes ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+  .notes li { margin-bottom: 4px; }
+
+  @media (max-width: 960px) {
+    .ins-body { grid-template-columns: 1fr; gap: 18px; }
+    .tldr, .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gloss { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .tldr, .lessons, .gloss, .tiles { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    .ins { padding: 20px 16px; }
+  }
+  @media print {
+    .tools { display: none; }
+    body { background: #fff; font-size: 12.5px; }
+    .ins, .tl, .lesson, .gl { box-shadow: none; break-inside: avoid; }
+    .wrap { max-width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="kicker">VietNote trên GIPBench &nbsp;·&nbsp; LifeMate (ZAIC 2026)</div>
+    <h1>Nhận dạng tiếng Việt chêm tiếng Anh: 6 phát hiện chính</h1>
+    <p class="sub">Từ mô hình chép lời (VietNote) đến trợ lý giọng nói chạy offline (LifeMate). Phần đầu giải thích VietNote hoạt động thế nào, cách đọc các độ đo, các phương pháp đã thử và bảng benchmark; sau đó là 6 phát hiện, mỗi phát hiện một biểu đồ và một câu giải thích bằng lời thường.</p>
+    <nav class="toc"><a href="#how">Nguyên lý VietNote</a><a href="#metrics">Các độ đo</a><a href="#methods">Phương pháp cải thiện</a><a href="#bench">Bảng benchmark</a><a href="#findings">6 phát hiện</a><a href="#lessons">Bài học</a></nav>
+  </div>
+  <div class="tools">
+    <button class="btn" id="themeToggle" type="button">Chế độ tối</button>
+    <button class="btn" id="printBtn" type="button">In / PDF</button>
+  </div>
+</header>
+
+<!-- HOW VIETNOTE WORKS -->
+<div class="part"><h2>VietNote hoạt động thế nào</h2><p>Mô hình nhận dạng giọng nói 78 triệu tham số, nghe tiếng Việt có chêm tiếng Anh và chép ra chữ.</p></div>
+<section class="card" id="how">
+  <h3>Từ âm thanh đến chữ: ba bước</h3>
+  <p class="intro">VietNote dùng kiến trúc Zipformer transducer. Nó có thể chép cả câu một lần (offline) hoặc chép dần trong lúc người nói (streaming).</p>
+  <div class="legend"><span><i class="sw" style="background:var(--seg-b)"></i>Giữ nguyên khi fine-tune kiểu Upper FT (nhúng + cụm 0–2: 18,39 triệu tham số)</span><span><i class="sw" style="background:var(--s1)"></i>Được cập nhật (cụm 3–5, decoder, joiner: 59,29 triệu tham số)</span></div>
+  <svg viewBox="0 0 1060 262" role="img" aria-label="Sơ đồ VietNote: âm thanh, đặc trưng âm, encoder Zipformer, joiner và decoder, rồi ghép thành văn bản">
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker>
+    </defs>
+    <!-- A: audio -->
+    <rect x="10" y="50" width="140" height="90" rx="10" fill="var(--surface)" stroke="var(--axis)"/>
+    <text x="80" y="80" text-anchor="middle" font-size="16" font-weight="700">Âm thanh</text>
+    <text class="t2" x="80" y="100" text-anchor="middle" font-size="13.5">16.000 mẫu / giây</text>
+    <polyline fill="none" stroke="var(--mute)" stroke-width="2" stroke-linejoin="round" points="36,120 46,112 54,126 62,108 70,130 78,114 86,124 94,110 102,128 110,116 118,122 126,118"/>
+    <line x1="150" y1="95" x2="176" y2="95" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- B: features -->
+    <rect x="180" y="50" width="150" height="90" rx="10" fill="var(--surface)" stroke="var(--axis)"/>
+    <text x="255" y="80" text-anchor="middle" font-size="16" font-weight="700">Đặc trưng âm</text>
+    <text class="t2" x="255" y="100" text-anchor="middle" font-size="13.5">cắt thành từng khung,</text>
+    <text class="t2" x="255" y="118" text-anchor="middle" font-size="13.5">80 con số mỗi khung</text>
+    <line x1="330" y1="95" x2="356" y2="95" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- C: encoder -->
+    <rect x="360" y="24" width="330" height="168" rx="12" fill="var(--surface)" stroke="var(--axis)"/>
+    <text x="525" y="48" text-anchor="middle" font-size="16" font-weight="700">① Encoder Zipformer: "nghe"</text>
+    <text class="t2" x="525" y="66" text-anchor="middle" font-size="13">6 cụm, 16 lớp; cụm giữa rộng nhất</text>
+    <g class="mark"><title>Lớp nhúng đầu vào: giữ nguyên khi Upper FT</title><rect x="387" y="138" width="24" height="30" rx="4" fill="var(--seg-b)"/></g>
+    <g class="mark"><title>Cụm 0 (192 chiều, 2 lớp): giữ nguyên khi Upper FT</title><rect x="419" y="132" width="34" height="36" rx="4" fill="var(--seg-b)"/></g>
+    <g class="mark"><title>Cụm 1 (256 chiều, 2 lớp): giữ nguyên khi Upper FT</title><rect x="461" y="120" width="34" height="48" rx="4" fill="var(--seg-b)"/></g>
+    <g class="mark"><title>Cụm 2 (384 chiều, 3 lớp): giữ nguyên khi Upper FT</title><rect x="503" y="96" width="34" height="72" rx="4" fill="var(--seg-b)"/></g>
+    <g class="mark"><title>Cụm 3 (512 chiều, 4 lớp): cập nhật khi Upper FT</title><rect x="545" y="72" width="34" height="96" rx="4" fill="var(--s1)"/></g>
+    <g class="mark"><title>Cụm 4 (384 chiều, 3 lớp): cập nhật khi Upper FT</title><rect x="587" y="96" width="34" height="72" rx="4" fill="var(--s1)"/></g>
+    <g class="mark"><title>Cụm 5 (256 chiều, 2 lớp): cập nhật khi Upper FT</title><rect x="629" y="120" width="34" height="48" rx="4" fill="var(--s1)"/></g>
+    <text class="tick" x="399" y="184" text-anchor="middle">nhúng</text>
+    <text class="tick" x="436" y="184" text-anchor="middle">0</text><text class="tick" x="478" y="184" text-anchor="middle">1</text><text class="tick" x="520" y="184" text-anchor="middle">2</text><text class="tick" x="562" y="184" text-anchor="middle">3</text><text class="tick" x="604" y="184" text-anchor="middle">4</text><text class="tick" x="646" y="184" text-anchor="middle">5</text>
+    <line x1="690" y1="95" x2="726" y2="95" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- D: joiner -->
+    <rect x="730" y="50" width="150" height="90" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="805" y="78" text-anchor="middle" font-size="16" font-weight="700">② Joiner: "chọn"</text>
+    <text class="t2" x="805" y="99" text-anchor="middle" font-size="13.5">viết thêm một mảnh</text>
+    <text class="t2" x="805" y="117" text-anchor="middle" font-size="13.5">chữ, hay nghe tiếp</text>
+
+    <!-- E: decoder -->
+    <rect x="730" y="178" width="150" height="72" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+    <text x="805" y="206" text-anchor="middle" font-size="16" font-weight="700">Decoder: "nhớ"</text>
+    <text class="t2" x="805" y="227" text-anchor="middle" font-size="13.5">2 mảnh chữ vừa viết</text>
+    <line x1="805" y1="178" x2="805" y2="144" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+    <line x1="880" y1="95" x2="906" y2="95" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+
+    <!-- F: text -->
+    <rect x="910" y="50" width="140" height="90" rx="10" fill="var(--surface)" stroke="var(--axis)"/>
+    <text x="980" y="78" text-anchor="middle" font-size="16" font-weight="700">③ Văn bản</text>
+    <text class="t2" x="980" y="99" text-anchor="middle" font-size="13.5">ghép từ 6.144</text>
+    <text class="t2" x="980" y="117" text-anchor="middle" font-size="13.5">mảnh Việt + Anh</text>
+    <path d="M980,140 V214 H884" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw)"/>
+    <text class="t2" x="972" y="168" text-anchor="end" font-size="12.5">mảnh vừa viết</text>
+    <text class="t2" x="972" y="184" text-anchor="end" font-size="12.5">quay lại</text>
+    <text class="t2" x="972" y="200" text-anchor="end" font-size="12.5">decoder</text>
+  </svg>
+  <div class="explain3">
+    <div class="ex"><div class="k">BƯỚC 1 · ENCODER</div><h4>Nghe</h4><p>Âm thanh được cắt thành từng khung ngắn, mỗi khung mô tả bằng 80 con số. Encoder đọc cả chuỗi khung và biến chúng thành biểu diễn chứa cả âm lẫn ngữ cảnh. Upper FT giữ nguyên các cụm đầu để không làm hỏng cách nghe âm và thanh điệu tiếng Việt.</p></div>
+    <div class="ex"><div class="k">BƯỚC 2 · JOINER + DECODER</div><h4>Chọn mảnh chữ tiếp theo</h4><p>Ở mỗi bước, joiner xem "đang nghe gì" (từ encoder) và "vừa viết gì" (decoder nhớ 2 mảnh chữ gần nhất), rồi quyết định viết thêm một mảnh chữ hay chưa viết gì và nghe tiếp. Nhờ vậy mô hình chép được ngay trong lúc người nói.</p></div>
+    <div class="ex"><div class="k">BƯỚC 3 · TỪ VỰNG BPE</div><h4>Ghép mảnh thành chữ</h4><p>Chữ đầu ra được ghép từ bộ 6.144 mảnh dùng chung cho tiếng Việt và tiếng Anh. Vì vậy mô hình viết được cả từ chưa gặp, nhưng với từ lạ dễ chép thành chuỗi nghe gần giống, như "online" thành "bao lai".</p></div>
+  </div>
+  <div class="mini-h">TRONG DỰ ÁN NÀY</div>
+  <div class="facts">
+    <div class="fact"><b>Full FT</b>Cập nhật toàn bộ 77,69 triệu tham số.</div>
+    <div class="fact"><b>Upper FT</b>Giữ nguyên nhúng + cụm 0–2, chỉ cập nhật 59,29 triệu tham số phía trên.</div>
+    <div class="fact"><b>Trộn trọng số (WiSE-FT)</b>Bản dùng thật = 0,65 × bản fine-tune + 0,35 × bản gốc, để giữ lại kiến thức cũ.</div>
+    <div class="fact"><b>Dữ liệu và máy</b>4.841 câu (10 giờ), 3 epoch, một GPU laptop RTX 3050 4 GiB.</div>
+  </div>
+  <div class="mech" id="upperft">
+    <div class="mech-h"><b>Cơ chế Upper FT: chỉ cho phần trên của mô hình học</b><span>Phần dưới nghe âm và thanh điệu; phần trên quyết định viết chữ gì.</span></div>
+    <div class="mech-grid">
+      <figure>
+        <svg viewBox="0 0 560 134" role="img" aria-label="So sánh khối được học trong Full FT và Upper FT">
+          <text class="tick" x="108" y="16" text-anchor="middle">nhúng</text><text class="tick" x="160" y="16" text-anchor="middle">cụm 0</text><text class="tick" x="212" y="16" text-anchor="middle">cụm 1</text><text class="tick" x="264" y="16" text-anchor="middle">cụm 2</text><text class="tick" x="316" y="16" text-anchor="middle">cụm 3</text><text class="tick" x="368" y="16" text-anchor="middle">cụm 4</text><text class="tick" x="420" y="16" text-anchor="middle">cụm 5</text><text class="tick" x="472" y="16" text-anchor="middle">decoder</text><text class="tick" x="524" y="16" text-anchor="middle">joiner</text>
+          <!-- Full FT row -->
+          <text x="0" y="39" font-size="13.5" font-weight="700">Full FT</text>
+          <text class="t2" x="0" y="58" font-size="12">học toàn bộ</text>
+          <rect x="84" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="136" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="188" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="240" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="292" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="344" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="396" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="448" y="26" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="500" y="26" width="48" height="30" rx="4" fill="var(--s1)"/>
+          <text x="108" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="160" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="212" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="264" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="316" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="368" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="420" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="472" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="524" y="46" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text>
+          <!-- Upper FT row -->
+          <text x="0" y="89" font-size="13.5" font-weight="700">Upper FT</text>
+          <text class="t2" x="0" y="108" font-size="12">học phần trên</text>
+          <rect x="84" y="76" width="48" height="30" rx="4" fill="var(--seg-b)"/><rect x="136" y="76" width="48" height="30" rx="4" fill="var(--seg-b)"/><rect x="188" y="76" width="48" height="30" rx="4" fill="var(--seg-b)"/><rect x="240" y="76" width="48" height="30" rx="4" fill="var(--seg-b)"/>
+          <rect x="292" y="76" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="344" y="76" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="396" y="76" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="448" y="76" width="48" height="30" rx="4" fill="var(--s1)"/><rect x="500" y="76" width="48" height="30" rx="4" fill="var(--s1)"/>
+          <text x="108" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--seg-b-ink)">khóa</text><text x="160" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--seg-b-ink)">khóa</text><text x="212" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--seg-b-ink)">khóa</text><text x="264" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--seg-b-ink)">khóa</text>
+          <text x="316" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="368" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="420" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="472" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text><text x="524" y="96" text-anchor="middle" font-size="12" font-weight="600" style="fill:#ffffff">học</text>
+          <line class="axis" x1="86" y1="114" x2="286" y2="114"/><line class="axis" x1="294" y1="114" x2="546" y2="114"/>
+          <text class="t2" x="186" y="129" text-anchor="middle" font-size="12">18,39 triệu tham số: giữ nguyên</text>
+          <text class="t2" x="420" y="129" text-anchor="middle" font-size="12">59,29 triệu tham số: được học</text>
+        </svg>
+      </figure>
+      <div>
+        <ol class="steps">
+          <li>Khóa lớp nhúng và cụm encoder 0–2, phần nghe âm và thanh điệu tiếng Việt.</li>
+          <li>Chỉ huấn luyện cụm 3–5, decoder và joiner, phần quyết định viết ra chữ gì.</li>
+          <li>Công thức huấn luyện giống hệt Full FT: 4.841 câu, 3 epoch, một laptop RTX 3050.</li>
+          <li>Lấy bản sau epoch 1, rồi trộn: 0,65 × bản fine-tune + 0,35 × bản gốc.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="chip">Dev CS-WER <b>25,45%</b>, tốt nhất (Full FT 29,09%, gốc 39,09%)</span>
+      <span class="chip">C1 CS-WER <b>53,29%</b>, ngang Full FT (54,15%)</span>
+      <span class="chip">Chèn nhầm câu Việt <b>1,33</b> / 100 câu (Full FT 0,67)</span>
+    </div>
+    <p class="limit">Giới hạn: báo cáo chưa tách được phần cải thiện đến từ encoder, decoder hay joiner. "Giữ cách nghe tiếng Việt" là giả định khi thiết kế, chưa được kiểm riêng.</p>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="part"><h2>Các độ đo nghĩa là gì</h2><p>Một câu ví dụ minh họa, tính tay từng độ đo.</p></div>
+<section class="card" id="metrics">
+  <h3>Một câu, bốn cách chấm</h3>
+  <p class="intro">Câu nói có 8 từ, trong đó 3 từ tiếng Anh thuộc 2 thuật ngữ: "google maps" và "link". Mô hình nghe sai một chữ, chèn thêm một chữ và bỏ sót một chữ.</p>
+  <div class="align">
+    <div class="rl">Lời thật</div>
+    <span class="tok">mở</span><span class="tok en">google</span><span class="tok en">maps</span><span class="tok blank"></span><span class="tok">rồi</span><span class="tok">gửi</span><span class="tok en">link</span><span class="tok">cho</span><span class="tok">mình</span>
+    <div class="rl">Mô hình chép</div>
+    <span class="tok">mở</span><span class="tok">google</span><span class="tok s"><em>THAY</em>mác</span><span class="tok i"><em>CHÈN</em>ấp</span><span class="tok">rồi</span><span class="tok">gửi</span><span class="tok d"><em>XÓA</em>&nbsp;—&nbsp;</span><span class="tok">cho</span><span class="tok">mình</span>
+  </div>
+  <div class="legend" style="margin-top:8px"><span><i class="sw" style="background:var(--plain-bg);border:1px solid var(--plain-bar)"></i>Từ tiếng Anh trong lời thật</span><span><i class="sw" style="border:2px solid var(--s2)"></i>Thay: nghe sai</span><span><i class="sw" style="border:2px solid var(--s1)"></i>Chèn: thêm chữ thừa</span><span><i class="sw" style="border:2px dashed var(--bad)"></i>Xóa: bỏ sót</span></div>
+
+  <div class="metrics">
+    <div class="met">
+      <div class="dir">THẤP HƠN LÀ TỐT</div>
+      <h4>WER</h4>
+      <div class="how">Lỗi trên cả câu: (thay + xóa + chèn) chia cho số từ của lời thật.</div>
+      <div class="calc">3 ÷ 8 = <b>37,5%</b></div>
+      <div class="mean">Cho biết cả câu, kể cả phần tiếng Việt, được chép tốt đến đâu.</div>
+    </div>
+    <div class="met">
+      <div class="dir">THẤP HƠN LÀ TỐT</div>
+      <h4>CS-WER</h4>
+      <div class="how">Chỉ tính trên từ tiếng Anh: thay + xóa + chèn sát từ tiếng Anh, chia cho số từ tiếng Anh.</div>
+      <div class="calc">(1 + 1 + 1) ÷ 3 = <b>100%</b></div>
+      <div class="mean">Độ đo chính của GIPBench. Có thể vượt 100%, vì số chữ chèn thêm không có giới hạn.</div>
+    </div>
+    <div class="met">
+      <div class="dir">THẤP HƠN LÀ TỐT</div>
+      <h4>CS-WER (S+D)</h4>
+      <div class="how">Như CS-WER nhưng bỏ lỗi chèn: chỉ đếm nghe sai và bỏ sót.</div>
+      <div class="calc">(1 + 1) ÷ 3 = <b>66,7%</b></div>
+      <div class="mean">Phần thông tin tiếng Anh thật sự bị mất hoặc bị sai.</div>
+    </div>
+    <div class="met">
+      <div class="dir">CAO HƠN LÀ TỐT</div>
+      <h4>Term recall</h4>
+      <div class="how">Tỷ lệ thuật ngữ được chép đúng nguyên cụm.</div>
+      <div class="calc">0 ÷ 2 = <b>0%</b></div>
+      <div class="mean">"google maps" sai một chữ, "link" bị mất. Gần nhất với điều người dùng cần.</div>
+    </div>
+  </div>
+  <div class="aha"><b>Vì sao cần nhiều độ đo:</b> nếu mô hình chỉ bỏ chữ chèn "ấp", CS-WER giảm từ 100% xuống 67%, nhưng Term recall vẫn là 0%. Phần 02 cho thấy đúng chuyện này xảy ra trên C1.</div>
+
+  <div class="mini-h">CÁC KHÁI NIỆM KHÁC</div>
+  <div class="gloss">
+    <div class="gl"><b>SyER</b><span>Như WER nhưng đếm theo âm tiết, sau khi chuẩn hóa chữ viết. Dùng cho các bộ công khai (FLEURS, VIVOS, VietMed, GigaSpeech2).</span></div>
+    <div class="gl"><b>Dev và C1</b><span>Dev: 323 câu dùng để chọn mô hình, cùng nguồn với dữ liệu train. C1: 1.260 câu thật thuộc 4 lĩnh vực khác.</span></div>
+    <div class="gl"><b>"Chưa chắc"</b><span>Khoảng tin cậy 95% chạm hoặc chứa 0: thay đổi có thể chỉ do ngẫu nhiên.</span></div>
+    <div class="gl"><b>Từ lạ (OOV)</b><span>Từ không có trong từ vựng của dữ liệu train. Nhiều từ lạ nghĩa là dữ liệu kiểm tra khác xa dữ liệu train.</span></div>
+    <div class="gl"><b>Điểm tác vụ (LifeMate)</b><span>Thang 0–100: agent có gọi đúng công cụ, điền đúng tham số và đưa app về đúng trạng thái cuối không. Chấm bằng bộ chấm proxy.</span></div>
+  </div>
+</section>
+
+<!-- METHODS -->
+<div class="part" id="methods"><h2>Đã làm gì để cải thiện mô hình</h2><p>Mỗi phương pháp: cơ chế, kết quả đo được, và có giữ lại hay không.</p></div>
+<section class="card">
+  <div class="tbl-wrap">
+    <table class="meth">
+      <thead><tr><th style="width:21%">Phương pháp</th><th style="width:33%">Cơ chế: vì sao có thể giúp</th><th style="width:32%">Kết quả</th><th style="width:14%">Đánh giá</th></tr></thead>
+      <tbody>
+        <tr class="sec"><td colspan="4">VIETNOTE · DỮ LIỆU</td></tr>
+        <tr><td>Trộn dữ liệu 40 / 20 / 40</td><td>40% câu chêm tiếng Anh thật để học từ mới; 60% tiếng Việt (hội thoại, đọc) để "ôn bài cũ", tránh quên tiếng Việt.</td><td>Sau fine-tune, tiếng Việt không xấu đi: G0 WER 17,94% → 17,68%. Chưa có thí nghiệm bỏ phần "ôn bài" để so.</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr><td>Lọc nhãn bằng hai mô hình độc lập, chống trùng audio</td><td>Chỉ nhận nhãn khi Qwen3-ASR và Whisper chép khớp nhau; đối chiếu SHA-256 để không có audio của tập kiểm tra lọt vào train.</td><td>Bỏ 68 câu tự gán nhãn ồn; 0 audio trùng nguyên tệp với tập kiểm tra trong phạm vi đã kiểm.</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr class="sec"><td colspan="4">VIETNOTE · HUẤN LUYỆN</td></tr>
+        <tr><td>Upper FT: khóa tầng thấp</td><td>Giữ nguyên nhúng + cụm 0–2 (phần nghe âm, thanh điệu), chỉ học phần trên.</td><td>Tốt nhất trên Dev (CS-WER 25,45%, Full FT 29,09%), nhưng trên C1 ngang Full FT và không tăng Term recall.</td><td><span class="tag no">– Chưa giúp C1</span></td></tr>
+        <tr><td>Dừng sớm + trộn trọng số 0,65</td><td>10 giờ dữ liệu khiến mô hình học thuộc nhanh: chọn bản sau epoch 1, rồi trộn 35% trọng số gốc để giữ "thói quen" tốt.</td><td>Chèn nhầm trên câu tiếng Việt giảm 2,00 → 0,67 chữ / 100 câu (Full FT); epoch 2–3 cho CS-WER tệ hơn.</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr><td>Tăng trọng số thuật ngữ hiếm</td><td>Cho thuật ngữ hiếm "nặng ký" hơn khi train.</td><td>CS-WER Dev thấp nhất (21,64%) nhưng chèn nhầm 2,33 chữ / 100 câu, vượt ngưỡng đặt trước 1,33.</td><td><span class="tag drop">✗ Loại</span></td></tr>
+        <tr class="sec"><td colspan="4">VIETNOTE · HỆ GHÉP</td></tr>
+        <tr><td>Ghép Whisper theo căn chỉnh</td><td>Căn hai bản chép; chỉ thay đoạn mà Whisper có từ tiếng Anh mới, và chỉ khi khớp độ dài, ký tự, khung âm.</td><td>C1 CS-WER −7,5 điểm so với Full FT (46,61%); Term recall 58,76%. Giá: chèn nhầm 3,19 → 4,51 / 100 câu thuần Việt.</td><td><span class="tag trade">! Có đánh đổi</span></td></tr>
+        <tr><td>Sửa bằng GPT-4o-mini</td><td>Chỉ gọi LLM khi hai bản chép bất đồng về từ tiếng Anh; vi phạm điều kiện thì giữ bản VietNote.</td><td>Term recall 61,52% (+8,4 so với Full FT). Giá: phải gọi API, không chạy offline.</td><td><span class="tag trade">! Có đánh đổi</span></td></tr>
+        <tr class="sec"><td colspan="4">LIFEMATE · ASR VÀ AGENT</td></tr>
+        <tr><td>Fine-tune GipFormer + trộn 50%</td><td>Fine-tune trên giọng nói của bộ kit, rồi trộn một nửa với bản gốc để không quên tiếng Việt chung.</td><td>Kit WER 17,00% → 10,09%, ngoài miền chỉ +0,25 / +0,36. Bản FT 100% cho điểm tác vụ +5,85 (agent API).</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr><td>Cho agent đọc nhiều bản chép</td><td>Thêm bản chép của ChunkFormer và VietASR, để agent tự đối chiếu khi một ASR nghe sai tên.</td><td>Điểm tác vụ +5,89 [0,67; 11,43].</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr><td>Dạy agent bằng ví dụ và luật hỏi lại</td><td>Thêm 3 ví dụ mẫu vào prompt; bắt agent hỏi lại khi có nhiều mục trùng tên.</td><td>Ví dụ mẫu +10,83 [6,65; 15,26]; hỏi lại khi trùng tên +5,60 [0,21; 11,50].</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+        <tr><td>Kiểm soát luồng ghi (B-27)</td><td>Thêm ghi chú nhánh, buộc hoàn tất luồng và kiểm tra lệnh ghi trước khi gửi.</td><td>Điểm tác vụ +5,94 [2,11; 10,00].</td><td><span class="tag keep">✓ Giữ</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="aha"><b>Insight chính:</b> các cách tác động vào mô hình VietNote (khóa tầng, trộn trọng số) chủ yếu giảm lỗi chèn và giữ tiếng Việt, nhưng không giúp nhận thêm thuật ngữ mới. Cái giúp thật sự là thêm nguồn thông tin bên ngoài: Whisper, LLM, hay nhiều bản chép cho agent. Và bản tốt nhất trên Dev chưa chắc là bản nên chọn: phải kiểm thêm lỗi chèn trên câu tiếng Việt.</div>
+  <p class="foot">Số LifeMate đo bằng agent API trên 300 mẫu dev; mỗi số là một phép so sánh cặp riêng, không cộng dồn được. Ngoặc vuông là khoảng tin cậy 95%.</p>
+</section>
+
+<!-- BENCHMARK -->
+<div class="part" id="bench"><h2>Bảng benchmark</h2><p>Mô hình tham chiếu, VietNote gốc và bản fine-tune, và hệ ghép, trên cùng các tập kiểm tra.</p></div>
+<section class="card">
+  <div class="bench-notes">
+    <div><b>Không mô hình đơn nào thắng mọi cột.</b> GipFormer mạnh nhất ở phần lớn cột tiếng Việt chung; VietNote mạnh nhất ở từ tiếng Anh.</div>
+    <div><b>Fine-tune thay đổi rất ít trên C1:</b> chênh lệch so với bản gốc đều dưới 1,5 điểm.</div>
+    <div><b>Chỉ hệ ghép xuống dưới 50% CS-WER trên C1</b>, với cái giá nêu ở phần 04.</div>
+  </div>
+  <div class="tbl-wrap">
+    <table class="bench">
+      <thead>
+        <tr class="grp"><th></th><th colspan="3">Chêm tiếng Anh · C1 (1.260 câu)</th><th>Y khoa · C0</th><th colspan="4">Tiếng Việt chung</th></tr>
+        <tr><th style="text-align:left">Hệ thống</th><th>WER ↓</th><th>CS-WER ↓</th><th>Term recall ↑</th><th>CS-WER ↓</th><th>G0 WER ↓</th><th>FLEURS ↓</th><th>VietMed ↓</th><th>GigaSpeech2 ↓</th></tr>
+      </thead>
+      <tbody>
+        <tr class="sec"><td colspan="9">MÔ HÌNH THAM CHIẾU (MỘT MÔ HÌNH)</td></tr>
+        <tr><td><span class="nm">GipFormer 1.5</span><span class="nt">beam 4 · có thể đã thấy G-Group khi pretrain</span></td><td class="best">24,66</td><td>70,25</td><td>39,57</td><td>107,12</td><td class="best">15,21</td><td>6,21</td><td class="best">12,43</td><td class="best">6,37</td></tr>
+        <tr><td><span class="nm">VieGem-ASR</span><span class="nt">greedy, BF16</span></td><td>34,38</td><td>82,39</td><td>23,52</td><td>84,54</td><td>22,27</td><td>7,36</td><td>14,83</td><td>9,50</td></tr>
+        <tr><td><span class="nm">Whisper large-v3</span><span class="nt">INT8, beam 5, đặt sẵn tiếng Việt</span></td><td>35,51</td><td>53,91</td><td>53,59</td><td>88,52</td><td>27,55</td><td>7,54</td><td>41,65</td><td>12,66</td></tr>
+        <tr><td><span class="nm">Qwen3-ASR-0.6B</span><span class="nt">BF16, tự nhận ngôn ngữ</span></td><td>37,00</td><td>74,71</td><td>41,05</td><td>—</td><td>28,49</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr class="sec"><td colspan="9">VIETNOTE (MỘT MÔ HÌNH, 78 TRIỆU THAM SỐ, OFFLINE FP32)</td></tr>
+        <tr class="vn"><td><span class="nm">VietNote gốc</span><span class="nt">chưa fine-tune</span></td><td>25,87</td><td>54,59</td><td class="best">53,82</td><td class="best">80,57</td><td>17,94</td><td class="best">5,56</td><td>13,56</td><td>9,62</td></tr>
+        <tr class="vn"><td><span class="nm">VietNote Full FT</span><span class="nt">cập nhật toàn bộ + trộn 0,65</span></td><td>25,10</td><td>54,15</td><td>53,16</td><td>81,18</td><td>17,60</td><td>5,67</td><td>13,77</td><td>8,98</td></tr>
+        <tr class="vn"><td><span class="nm">VietNote Upper FT</span><span class="nt">khóa tầng thấp + trộn 0,65</span></td><td>25,06</td><td class="best">53,29</td><td>52,83</td><td>81,48</td><td>17,68</td><td>5,65</td><td>13,91</td><td>9,05</td></tr>
+        <tr class="sec"><td colspan="9">HỆ GHÉP (VIETNOTE FULL FT + WHISPER LARGE-V3, CẦN GPU) · KHÔNG XẾP HẠNG CHUNG VỚI MÔ HÌNH ĐƠN</td></tr>
+        <tr class="hy"><td><span class="nm">Ghép theo căn chỉnh</span><span class="nt">Alignment fusion</span></td><td>24,13</td><td class="best">46,61</td><td>58,76</td><td>71,08</td><td>17,46</td><td>5,11</td><td>14,50</td><td>8,33</td></tr>
+        <tr class="hy"><td><span class="nm">Ghép + sửa bằng LLM</span><span class="nt">+ GPT-4o-mini qua API</span></td><td class="best">23,87</td><td>46,78</td><td class="best">61,52</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Đơn vị: %. ↓ thấp hơn là tốt, ↑ cao hơn là tốt. Ô tô đậm: tốt nhất trong nhóm mô hình đơn (tham chiếu + VietNote), hoặc trong nhóm hệ ghép ở các cột mà cả hai hệ ghép đều có số. "—": chưa đo. CS-WER có thể vượt 100% khi có nhiều lỗi chèn. Các mô hình tham chiếu dùng cấu hình giải mã riêng. Nguồn: Bảng 6, 7 và 10 của báo cáo VietNote; cột tiếng Việt công khai dùng WER theo chuẩn GIPBench.</p>
+</section>
+
+
+<!-- TL;DR -->
+<div class="part" id="findings"><h2>6 phát hiện chính</h2><p>Bấm vào từng ô để xem chi tiết.</p></div>
+<div class="tldr" style="margin-top:0">
+  <a class="tl" href="#s1"><div class="n">01 · VIETNOTE</div><div class="v">−13,6 / −1,3</div><div class="d">Fine-tune cải thiện rõ trên Dev và tiếng Việt chung; phần từ tiếng Anh trên C1 gần như đứng yên.</div><div class="go">Xem phần 01 ↓</div></a>
+  <a class="tl" href="#s2"><div class="n">02 · VIETNOTE</div><div class="v">−68 / +30</div><div class="d">Lỗi giảm nhờ bớt chèn chữ thừa; lỗi nghe sai và bỏ sót lại tăng, thuật ngữ đúng không tăng.</div><div class="go">Xem phần 02 ↓</div></a>
+  <a class="tl" href="#s3"><div class="n">03 · DỮ LIỆU</div><div class="v">18,6%</div><div class="d">Chỉ chừng ấy thuật ngữ của C1 từng xuất hiện trong dữ liệu train (Dev: 55,6%).</div><div class="go">Xem phần 03 ↓</div></a>
+  <a class="tl" href="#s4"><div class="n">04 · HỆ GHÉP</div><div class="v">61,5%</div><div class="d">Thuật ngữ chép đúng khi ghép thêm Whisper và GPT-4o-mini (VietNote gốc: 53,8%), nhưng tốn thêm GPU và API.</div><div class="go">Xem phần 04 ↓</div></a>
+  <a class="tl" href="#s5"><div class="n">05 · LIFEMATE</div><div class="v">+19,8</div><div class="d">Điểm tăng khi đổi agent mạnh hơn. Làm ASR hoàn hảo chỉ thêm khoảng +5,4 đến +5,7.</div><div class="go">Xem phần 05 ↓</div></a>
+  <a class="tl" href="#s6"><div class="n">06 · LIFEMATE</div><div class="v">84%</div><div class="d">Lợi ích fine-tune ASR giữ lại khi trộn 50% với mô hình gốc, mà gần như không làm hỏng dữ liệu ngoài miền.</div><div class="go">Xem phần 06 ↓</div></a>
+</div>
+
+<!-- ================= PART I ================= -->
+<div class="part"><h2>Phần I · VietNote</h2><p>Fine-tune mô hình ASR 78 triệu tham số trên 10 giờ dữ liệu, đo trên GIPBench.</p></div>
+
+<!-- S1 -->
+<section class="ins" id="s1">
+  <div class="ins-num">01 · KẾT QUẢ</div>
+  <h3>Fine-tune cải thiện rõ trên Dev và tiếng Việt chung, nhưng phần từ tiếng Anh trên dữ liệu mới gần như đứng yên</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">Cùng một mô hình, đo trên hai tập: Dev (giống dữ liệu train) và C1 (câu nói thật ở công nghệ, giáo dục, tài chính, hành chính công).</p>
+      <div class="plain"><b>Nói đơn giản:</b> mô hình làm rất tốt bài kiểm tra giống đề ôn và chép tiếng Việt tốt hơn, nhưng với từ tiếng Anh trong đề mới thì gần như không tiến bộ.</div>
+      <div class="tiles">
+        <div class="tile"><div class="v">−13,6 điểm</div><div class="l">CS-WER trên Dev (39,1% → 25,5%)</div></div>
+        <div class="tile"><div class="v">−1,3 điểm</div><div class="l">CS-WER trên C1, chưa chắc (54,6% → 53,3%)</div></div>
+      </div>
+    </div>
+    <figure>
+      <div class="legend"><span><i class="dot hollow"></i>VietNote gốc</span><span><i class="dot" style="background:var(--s1)"></i>Sau fine-tune (Upper FT)</span></div>
+      <svg viewBox="0 0 600 296" role="img" aria-label="CS-WER và Term recall trước và sau fine-tune trên Dev và C1">
+        <!-- Panel A: CS-WER, x = 150 + (v-20)*7 -->
+        <text x="12" y="20" font-size="13.5" font-weight="700">Lỗi trên từ tiếng Anh (CS-WER) · thấp hơn là tốt</text>
+        <line class="grid" x1="150" y1="34" x2="150" y2="118"/><line class="grid" x1="220" y1="34" x2="220" y2="118"/><line class="grid" x1="290" y1="34" x2="290" y2="118"/><line class="grid" x1="360" y1="34" x2="360" y2="118"/><line class="grid" x1="430" y1="34" x2="430" y2="118"/>
+        <text class="tick" x="150" y="134" text-anchor="middle">20%</text><text class="tick" x="220" y="134" text-anchor="middle">30%</text><text class="tick" x="290" y="134" text-anchor="middle">40%</text><text class="tick" x="360" y="134" text-anchor="middle">50%</text><text class="tick" x="430" y="134" text-anchor="middle">60%</text>
+
+        <text x="12" y="61" font-size="14" font-weight="700">Dev</text>
+        <g class="mark"><title>Dev · CS-WER: gốc 39,09% → Upper FT 25,45% (−13,64 điểm)</title>
+          <line x1="188.2" y1="56" x2="283.6" y2="56" stroke="var(--axis)" stroke-width="2"/>
+          <circle cx="283.6" cy="56" r="6" fill="var(--surface)" stroke="var(--mute)" stroke-width="2"/>
+          <circle cx="188.2" cy="56" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+        </g>
+        <text x="446" y="56" font-size="14" font-weight="700">−13,6 điểm</text>
+        <text class="t2" x="446" y="73" font-size="12.5">39,1% → 25,5%</text>
+
+        <text x="12" y="105" font-size="14" font-weight="700">C1</text>
+        <g class="mark"><title>C1 · CS-WER: gốc 54,59% → Upper FT 53,29% (−1,30 điểm, KTC 95% [−2,80; +0,14])</title>
+          <line x1="383" y1="100" x2="392.1" y2="100" stroke="var(--axis)" stroke-width="2"/>
+          <circle cx="392.1" cy="100" r="6" fill="var(--surface)" stroke="var(--mute)" stroke-width="2"/>
+          <circle cx="383" cy="100" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+        </g>
+        <text x="446" y="100" font-size="14" font-weight="700">−1,3 (chưa chắc)</text>
+        <text class="t2" x="446" y="117" font-size="12.5">54,6% → 53,3%</text>
+
+        <!-- Panel B: Term recall, x = 150 + (v-40)*5.6 -->
+        <text x="12" y="172" font-size="13.5" font-weight="700">Thuật ngữ chép đúng (Term recall) · cao hơn là tốt</text>
+        <line class="grid" x1="150" y1="186" x2="150" y2="268"/><line class="grid" x1="206" y1="186" x2="206" y2="268"/><line class="grid" x1="262" y1="186" x2="262" y2="268"/><line class="grid" x1="318" y1="186" x2="318" y2="268"/><line class="grid" x1="374" y1="186" x2="374" y2="268"/><line class="grid" x1="430" y1="186" x2="430" y2="268"/>
+        <text class="tick" x="150" y="284" text-anchor="middle">40%</text><text class="tick" x="206" y="284" text-anchor="middle">50%</text><text class="tick" x="262" y="284" text-anchor="middle">60%</text><text class="tick" x="318" y="284" text-anchor="middle">70%</text><text class="tick" x="374" y="284" text-anchor="middle">80%</text><text class="tick" x="430" y="284" text-anchor="middle">90%</text>
+
+        <text x="12" y="211" font-size="14" font-weight="700">Dev</text>
+        <g class="mark"><title>Dev · Term recall: gốc 80,48% → Upper FT 86,45% (+5,98 điểm)</title>
+          <line x1="376.7" y1="206" x2="410.1" y2="206" stroke="var(--axis)" stroke-width="2"/>
+          <circle cx="376.7" cy="206" r="6" fill="var(--surface)" stroke="var(--mute)" stroke-width="2"/>
+          <circle cx="410.1" cy="206" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+        </g>
+        <text x="446" y="206" font-size="14" font-weight="700">+6,0 điểm</text>
+        <text class="t2" x="446" y="223" font-size="12.5">80,5% → 86,5%</text>
+
+        <text x="12" y="255" font-size="14" font-weight="700">C1</text>
+        <g class="mark"><title>C1 · Term recall: gốc 53,82% → Upper FT 52,83% (−1,00 điểm, KTC 95% [−2,05; 0,00])</title>
+          <line x1="221.8" y1="250" x2="227.4" y2="250" stroke="var(--axis)" stroke-width="2"/>
+          <circle cx="227.4" cy="250" r="6" fill="var(--surface)" stroke="var(--mute)" stroke-width="2"/>
+          <circle cx="221.8" cy="250" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+        </g>
+        <text x="446" y="250" font-size="14" font-weight="700">−1,0 (chưa chắc)</text>
+        <text class="t2" x="446" y="267" font-size="12.5">53,8% → 52,8%</text>
+      </svg>
+      <figcaption>Offline FP32, Dev 323 câu, C1 1.260 câu. Trên C1, WER toàn câu giảm rõ (25,9% → 25,1%), nhưng phần từ tiếng Anh thì không.</figcaption>
+    </figure>
+  </div>
+  <div class="gains-h"><b>Fine-tune cải thiện được gì</b><span>Theo báo cáo VietNote: Upper FT so với bản gốc. Mọi ô ✓ có khoảng tin cậy 95% không chứa 0; rê chuột để xem khoảng tin cậy.</span></div>
+  <div class="gcols">
+    <div class="gcol">
+      <div class="gcol-h">① Trên dữ liệu đã fine-tune (Dev, 323 câu)</div>
+      <div class="grow" title="CS-WER Dev, Offline FP32: 39,09% → 25,45%; −13,64 điểm, KTC 95% [−18,41; −9,38]; số lỗi 215 → 140"><div class="glb">Lỗi trên từ tiếng Anh (CS-WER)</div><div class="gv"><b>39,1% → 25,5%</b><span class="dl">✓ −13,6</span></div></div>
+      <div class="grow" title="Term recall Dev: 80,48% → 86,45% (404 → 434 / 502); +5,98 điểm, KTC 95% [+3,71; +8,02]"><div class="glb">Thuật ngữ chép đúng (Term recall)</div><div class="gv"><b>80,5% → 86,5%</b><span class="dl">✓ +6,0</span></div></div>
+      <div class="grow" title="Boundary insertion rate Dev: 19,45% → 11,45%; −8,00 điểm, KTC 95% [−11,11; −4,79]"><div class="glb">Chèn chữ thừa ở chỗ chuyển Việt–Anh</div><div class="gv"><b>19,5% → 11,5%</b><span class="dl">✓ −8,0</span></div></div>
+      <div class="grow" title="CS-WER Dev, Streaming INT8: 38,55% → 27,64%; −10,91 điểm, KTC 95% [−15,87; −6,62]. Bốn chế độ chạy đều giảm từ −10,00 đến −13,64 điểm."><div class="glb">Vẫn giữ trên bản nhẹ nhất (streaming INT8)</div><div class="gv"><b>38,6% → 27,6%</b><span class="dl">✓ −10,9</span></div></div>
+    </div>
+    <div class="gcol">
+      <div class="gcol-h">② Tiếng Việt không bị hỏng</div>
+      <div class="grow" title="C1 WER toàn câu: 25,87% → 25,06%; −0,80 điểm, KTC 95% [−1,21; −0,43]"><div class="glb">Lỗi cả câu trên C1 (WER)</div><div class="gv"><b>25,9% → 25,1%</b><span class="dl">✓ −0,8</span></div></div>
+      <div class="grow" title="G0 WER: 17,94% → 17,68%; −0,26 điểm, KTC 95% [−0,46; −0,06]. Full FT: 17,60%."><div class="glb">Lỗi tiếng Việt tổng hợp (G0, 4.400 câu)</div><div class="gv"><b>17,9% → 17,7%</b><span class="dl">✓ −0,3</span></div></div>
+      <div class="grow" title="Dev tiếng Việt 1.691 câu, WER Offline FP32: 9,20% → 9,16%; KTC 95% [−0,11; +0,02]"><div class="glb">Dev tiếng Việt (1.691 câu, WER)</div><div class="gv"><b>9,20% → 9,16%</b><span class="dl eq">= giữ nguyên</span></div></div>
+      <div class="grow" title="Lát 3.036 câu thuần Việt của G0: bản gốc và Upper FT đều phát sinh 3,19 token giống tiếng Anh trên 100 câu"><div class="glb">Chèn nhầm chữ tiếng Anh vào câu thuần Việt</div><div class="gv"><b>3,19 → 3,19 / 100 câu</b><span class="dl eq">= giữ nguyên</span></div></div>
+    </div>
+    <div class="gcol">
+      <div class="gcol-h">③ Ra ngoài dữ liệu train (GigaSpeech2, 4.422 câu)</div>
+      <div class="grow" title="Độ chính xác trên 2.857 token Latin: 35,00% → 43,37%; +8,37 điểm, KTC 95% [+7,05; +9,79]"><div class="glb">Từ tiếng Anh phổ thông chép đúng</div><div class="gv"><b>35,0% → 43,4%</b><span class="dl">✓ +8,4</span></div></div>
+      <div class="grow" title="SyER Offline FP32: 9,67% → 9,10%; −0,57 điểm, KTC 95% [−0,66; −0,47]. Full FT: 9,03%."><div class="glb">Lỗi theo âm tiết (SyER)</div><div class="gv"><b>9,7% → 9,1%</b><span class="dl">✓ −0,6</span></div></div>
+      <div class="cost-box"><b>CHI PHÍ</b>10 giờ dữ liệu, 3 epoch, một GPU laptop RTX 3050 4 GiB; Upper FT chỉ cập nhật 59,29 triệu tham số.</div>
+    </div>
+  </div>
+  <p class="gains-foot">Chưa cải thiện: CS-WER và Term recall trên C1 (biểu đồ bên trên, khoảng tin cậy chạm hoặc chứa 0), và phần y khoa (C0, VietMed).</p>
+</section>
+
+<!-- S2 -->
+<section class="ins" id="s2">
+  <div class="ins-num">02 · VÌ SAO CS-WER ĐÁNH LỪA</div>
+  <h3>CS-WER giảm vì mô hình bớt chèn chữ thừa, không phải vì nghe đúng thuật ngữ hơn</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">CS-WER cộng chung ba loại lỗi trên từ tiếng Anh: chèn thêm chữ, nghe sai chữ và bỏ sót chữ. Khi một loại giảm mạnh, nó che đi loại khác đang tăng.</p>
+      <div class="plain"><b>Nói đơn giản:</b> trên C1, lỗi chèn giảm 68 nhưng lỗi nghe sai và bỏ sót tăng 30. Tổng lỗi vẫn giảm nên CS-WER trông đẹp hơn, trong khi số thuật ngữ chép đúng giảm từ 1.133 xuống 1.112.</div>
+      <div class="example">
+        <div class="h">VÍ DỤ TRÊN C1: CÓ ĐƯỢC CÓ MẤT</div>
+        "…hưởng bảo hiểm thất nghiệp <b>online</b>": bản gốc giữ đúng chữ "online", Upper FT chép thành "<b>bao lai</b>".<br>
+        Ở một câu khác thì ngược lại: Upper FT sửa "on lai" thành "online".
+      </div>
+    </div>
+    <figure>
+      <div class="fig-title">Số lỗi trên C1 thay đổi thế nào sau fine-tune</div>
+      <svg viewBox="0 0 600 200" role="img" aria-label="Thay đổi số lỗi chèn, lỗi nghe sai và bỏ sót, và tổng lỗi trên C1">
+        <!-- zero at x=380, 3 px per error -->
+        <line class="axis" x1="380" y1="22" x2="380" y2="166"/>
+
+        <text x="12" y="44" font-size="14" font-weight="600">Chèn thêm chữ</text>
+        <text class="t2" x="12" y="61" font-size="12.5">lỗi chèn: 409 → 341</text>
+        <g class="mark"><title>Lỗi chèn: 409 → 341 (−68)</title>
+          <rect x="176" y="32" width="204" height="22" rx="4" fill="var(--mute)"/>
+          <rect x="374" y="32" width="6" height="22" fill="var(--mute)"/>
+        </g>
+        <text x="170" y="48" text-anchor="end" font-size="14" font-weight="700">−68</text>
+
+        <text x="12" y="92" font-size="14" font-weight="600">Nghe sai + bỏ sót</text>
+        <text class="t2" x="12" y="109" font-size="12.5">lỗi thay + xóa: 1.184 → 1.214</text>
+        <g class="mark"><title>Lỗi thay + xóa: 1.184 → 1.214 (+30)</title>
+          <rect x="380" y="80" width="90" height="22" rx="4" fill="var(--bad)"/>
+          <rect x="380" y="80" width="6" height="22" fill="var(--bad)"/>
+        </g>
+        <text x="477" y="96" font-size="14" font-weight="700">+30</text>
+
+        <line class="grid" x1="12" y1="124" x2="588" y2="124"/>
+
+        <text x="12" y="148" font-size="14" font-weight="700">Tổng lỗi</text>
+        <text class="t2" x="12" y="165" font-size="12.5">CS-WER 54,6% → 53,3%</text>
+        <g class="mark"><title>Tổng lỗi trên 2.918 từ tiếng Anh: −38</title>
+          <rect x="266" y="136" width="114" height="22" rx="4" fill="var(--s1)"/>
+          <rect x="374" y="136" width="6" height="22" fill="var(--s1)"/>
+        </g>
+        <text x="260" y="152" text-anchor="end" font-size="14" font-weight="700">−38</text>
+
+        <text class="t2" x="372" y="188" text-anchor="end" font-size="12.5">← ít lỗi hơn</text>
+        <text class="t2" x="388" y="188" font-size="12.5">nhiều lỗi hơn →</text>
+      </svg>
+      <figcaption>Tính trên 2.918 từ tiếng Anh của C1, VietNote gốc so với Upper FT. Lỗi thay giảm 3, lỗi xóa tăng 33.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- S3 -->
+<section class="ins" id="s3">
+  <div class="ins-num">03 · MỘT PHẦN NGUYÊN NHÂN: DỮ LIỆU</div>
+  <h3>Dữ liệu train khác hẳn C1: khác lĩnh vực, khác độ dài câu, và thiếu thuật ngữ</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">Phần tiếng Anh của dữ liệu train chủ yếu đến từ video y khoa và YouTube đời thường. C1 lại hỏi về công nghệ, giáo dục, tài chính và hành chính công.</p>
+      <div class="plain"><b>Nói đơn giản:</b> trên C1, mô hình chép đúng khoảng 77% thuật ngữ đã gặp khi train, nhưng chỉ khoảng 48% thuật ngữ chưa gặp, mà 4/5 thuật ngữ của C1 thuộc loại chưa gặp. Dev lấy cùng nguồn với train, nên Dev chấm mô hình quá lạc quan.</div>
+      <div class="tiles">
+        <div class="tile"><div class="v">18,6%</div><div class="l">thuật ngữ của C1 đã gặp khi train (Dev: 55,6%)</div></div>
+        <div class="tile"><div class="v">3,8%</div><div class="l">giờ train tiếng Anh thuộc 4 lĩnh vực của C1</div></div>
+      </div>
+    </div>
+    <figure>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--seg-a)"></i>Y khoa</span>
+        <span><i class="sw" style="background:var(--seg-b)"></i>Chưa phân loại</span>
+        <span><i class="sw" style="background:var(--s2)"></i>4 lĩnh vực của C1</span>
+        <span><i class="sw" style="background:var(--seg-c)"></i>Khác</span>
+      </div>
+      <svg viewBox="0 0 600 420" role="img" aria-label="Lĩnh vực của dữ liệu train so với C1, và so sánh Dev với C1">
+        <text x="12" y="20" font-size="13.5" font-weight="700">Câu có tiếng Anh thuộc lĩnh vực nào (% giờ)</text>
+
+        <text class="t2" x="12" y="46" font-size="12.5">Train · 4,00 giờ</text>
+        <g class="mark"><title>Train · Y khoa: 49,8% giờ (990 câu)</title><rect x="12" y="54" width="284.8" height="28" rx="4" fill="var(--seg-a)"/></g>
+        <text x="20" y="73" font-size="13" font-weight="600" style="fill:var(--seg-a-ink)">Y khoa 49,8%</text>
+        <g class="mark"><title>Train · Chưa phân loại: 40,9% giờ (442 câu)</title><rect x="298.8" y="54" width="233.4" height="28" rx="4" fill="var(--seg-b)"/></g>
+        <text x="306" y="73" font-size="13" font-weight="600" style="fill:var(--seg-b-ink)">Chưa phân loại 40,9%</text>
+        <g class="mark"><title>Train · 4 lĩnh vực của C1: 3,8% giờ (42 câu)</title><rect x="534.2" y="54" width="19.7" height="28" rx="4" fill="var(--s2)"/></g>
+        <g class="mark"><title>Train · Khác (kinh doanh, giải trí, đời sống…): 5,6% giờ (62 câu)</title><rect x="555.9" y="54" width="32.1" height="28" rx="4" fill="var(--seg-c)"/></g>
+        <line class="axis" x1="544" y1="86" x2="544" y2="94"/>
+        <text x="550" y="106" text-anchor="end" font-size="13" font-weight="700">chỉ 3,8% (42 câu) thuộc lĩnh vực của C1 ↑</text>
+
+        <text class="t2" x="12" y="134" font-size="12.5">C1 · 1,31 giờ</text>
+        <g class="mark"><title>C1 · công nghệ 35,1%, giáo dục 29,8%, tài chính 22,7%, hành chính công 12,3% (theo giờ)</title><rect x="12" y="142" width="576" height="28" rx="4" fill="var(--s2)"/></g>
+        <text x="20" y="161" font-size="13" font-weight="600" fill="#ffffff" style="fill:#ffffff">Công nghệ 35% · Giáo dục 30% · Tài chính 23% · Hành chính công 12%</text>
+
+        <line class="grid" x1="12" y1="190" x2="588" y2="190"/>
+
+        <text x="12" y="214" font-size="13.5" font-weight="700">Dev so với C1</text>
+        <!-- rows: x0 = 70, 100% = 440 px -->
+        <text x="12" y="238" font-size="13" font-weight="600">Thuật ngữ đã gặp khi train</text>
+        <text class="t2" x="12" y="257" font-size="12.5">Dev</text>
+        <g class="mark"><title>Dev: 279/502 lượt thuật ngữ đã gặp khi train (55,6%)</title><rect x="70" y="246" width="244.6" height="14" rx="4" fill="var(--mute)"/><rect x="70" y="246" width="6" height="14" fill="var(--mute)"/></g>
+        <text x="321" y="257" font-size="13" font-weight="700">55,6%</text>
+        <text class="t2" x="12" y="275" font-size="12.5">C1</text>
+        <g class="mark"><title>C1: 392/2.105 lượt thuật ngữ đã gặp khi train (18,6%)</title><rect x="70" y="264" width="81.8" height="14" rx="4" fill="var(--s2)"/><rect x="70" y="264" width="6" height="14" fill="var(--s2)"/></g>
+        <text x="158" y="275" font-size="13" font-weight="700">18,6%</text>
+
+        <text x="12" y="306" font-size="13" font-weight="600">Từ tiếng Anh trong câu (% số từ)</text>
+        <text class="t2" x="12" y="325" font-size="12.5">Dev</text>
+        <g class="mark"><title>Dev: tiếng Anh chiếm 3,1% số từ (1,70 từ tiếng Anh mỗi câu)</title><rect x="70" y="314" width="13.6" height="14" rx="4" fill="var(--mute)"/><rect x="70" y="314" width="4" height="14" fill="var(--mute)"/></g>
+        <text x="90" y="325" font-size="13" font-weight="700">3,1%</text>
+        <text class="t2" x="12" y="343" font-size="12.5">C1</text>
+        <g class="mark"><title>C1: tiếng Anh chiếm 18,9% số từ (2,32 từ tiếng Anh mỗi câu)</title><rect x="70" y="332" width="83.2" height="14" rx="4" fill="var(--s2)"/><rect x="70" y="332" width="6" height="14" fill="var(--s2)"/></g>
+        <text x="160" y="343" font-size="13" font-weight="700">18,9%</text>
+
+        <text x="12" y="372" font-size="13" font-weight="600">Độ dài câu, trung vị (thang 0–16 giây)</text>
+        <text class="t2" x="12" y="391" font-size="12.5">Dev</text>
+        <g class="mark"><title>Dev: trung vị 13,3 giây (p10–p90: 11,1–15,0)</title><rect x="70" y="380" width="365.8" height="14" rx="4" fill="var(--mute)"/><rect x="70" y="380" width="6" height="14" fill="var(--mute)"/></g>
+        <text x="442" y="391" font-size="13" font-weight="700">13,3 giây</text>
+        <text class="t2" x="12" y="409" font-size="12.5">C1</text>
+        <g class="mark"><title>C1: trung vị 3,5 giây (p10–p90: 2,4–5,4)</title><rect x="70" y="398" width="96.3" height="14" rx="4" fill="var(--s2)"/><rect x="70" y="398" width="6" height="14" fill="var(--s2)"/></g>
+        <text x="173" y="409" font-size="13" font-weight="700">3,5 giây</text>
+      </svg>
+      <figcaption>"Thuật ngữ đã gặp" tính trên 4.841 câu fine-tune. Lĩnh vực, mật độ tiếng Anh và độ dài câu tính lại từ manifest (xem lưu ý cuối trang).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- S4 -->
+<section class="ins" id="s4">
+  <div class="ins-num">04 · HỆ GHÉP</div>
+  <h3>Ghép thêm Whisper giúp chép đúng thuật ngữ hơn, nhưng phải trả giá</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">Hệ ghép lấy bản chép của VietNote rồi thay các đoạn tiếng Anh bằng đề xuất của Whisper large-v3. Một biến thể nhờ thêm GPT-4o-mini sửa lại.</p>
+      <div class="plain"><b>Nói đơn giản:</b> mượn "tai" của một mô hình lớn hơn để nghe từ tiếng Anh. Thuật ngữ đúng tăng từ 53,8% lên 58,8%, và lên 61,5% khi thêm LLM.</div>
+      <p class="cost-h">CÁI GIÁ PHẢI TRẢ</p>
+      <ul class="cost">
+        <li>Cần chạy thêm Whisper large-v3 trên GPU.</li>
+        <li>Câu thuần Việt bị chèn nhầm từ kiểu tiếng Anh nhiều hơn: 3,19 → 4,51 trên 100 câu.</li>
+        <li>Bản sửa bằng GPT-4o-mini phải gọi API, không chạy offline được.</li>
+      </ul>
+    </div>
+    <figure>
+      <div class="fig-title">Thuật ngữ chép đúng trên C1 (Term recall)</div>
+      <div class="legend"><span><i class="dot" style="background:var(--mute)"></i>Một mô hình</span><span><i class="dot" style="background:var(--s1)"></i>Hệ ghép (cần thêm Whisper)</span></div>
+      <svg viewBox="0 0 600 246" role="img" aria-label="Term recall trên C1 của các mô hình đơn và hệ ghép">
+        <!-- x = 220 + (v-45)*16 -->
+        <line class="grid" x1="220" y1="26" x2="220" y2="214"/><line class="grid" x1="300" y1="26" x2="300" y2="214"/><line class="grid" x1="380" y1="26" x2="380" y2="214"/><line class="grid" x1="460" y1="26" x2="460" y2="214"/><line class="grid" x1="540" y1="26" x2="540" y2="214"/>
+        <line class="axis" x1="361.1" y1="26" x2="361.1" y2="214"/>
+        <text class="tick" x="220" y="232" text-anchor="middle">45%</text><text class="tick" x="300" y="232" text-anchor="middle">50%</text><text class="tick" x="380" y="232" text-anchor="middle">55%</text><text class="tick" x="460" y="232" text-anchor="middle">60%</text><text class="tick" x="540" y="232" text-anchor="middle">65%</text>
+
+        <text class="t2" x="12" y="16" font-size="12.5" font-weight="700">MỘT MÔ HÌNH</text>
+        <text x="12" y="45" font-size="13.5">VietNote gốc</text>
+        <g class="mark"><title>VietNote gốc: 53,82% (CS-WER 54,59%)</title><circle cx="361.1" cy="40" r="6.5" fill="var(--mute)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="372" y="45" font-size="13" font-weight="700">53,8%</text>
+        <text x="12" y="69" font-size="13.5">VietNote Upper FT</text>
+        <g class="mark"><title>VietNote Upper FT: 52,83% (CS-WER 53,29%)</title><circle cx="345.3" cy="64" r="6.5" fill="var(--mute)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="356" y="69" font-size="13" font-weight="700">52,8%</text>
+        <text x="12" y="93" font-size="13.5">VietNote Full FT</text>
+        <g class="mark"><title>VietNote Full FT: 53,16% (CS-WER 54,15%)</title><circle cx="350.6" cy="88" r="6.5" fill="var(--mute)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="361" y="93" font-size="13" font-weight="700">53,2%</text>
+        <text x="12" y="117" font-size="13.5">Whisper large-v3</text>
+        <g class="mark"><title>Whisper large-v3: 53,59% (CS-WER 53,91%)</title><circle cx="357.4" cy="112" r="6.5" fill="var(--mute)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="368" y="117" font-size="13" font-weight="700">53,6%</text>
+
+        <line class="grid" x1="12" y1="134" x2="588" y2="134"/>
+        <text class="t2" x="12" y="154" font-size="12.5" font-weight="700">HỆ GHÉP: VIETNOTE FULL FT + WHISPER LARGE-V3</text>
+        <text x="12" y="181" font-size="13.5">Ghép theo căn chỉnh</text>
+        <g class="mark"><title>Ghép theo căn chỉnh: 58,76% (CS-WER 46,61%)</title><circle cx="440.2" cy="176" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="451" y="181" font-size="13" font-weight="700">58,8%</text>
+        <text x="12" y="205" font-size="13.5">Ghép + sửa bằng GPT-4o-mini</text>
+        <g class="mark"><title>Ghép + sửa bằng GPT-4o-mini: 61,52% (CS-WER 46,78%)</title><circle cx="484.3" cy="200" r="6.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="495" y="205" font-size="13" font-weight="700">61,5%</text>
+      </svg>
+      <figcaption>Vạch dọc đậm hơn là mức của VietNote gốc. Hai nhóm không xếp hạng chung: hệ ghép cần thêm một mô hình lớn chạy GPU. CS-WER của hệ ghép tốt nhất: 46,6% (Full FT: 54,2%).</figcaption>
+    </figure>
+  </div>
+  <div class="mech" id="hybrid">
+    <div class="mech-h"><b>Cơ chế hệ ghép: VietNote làm khung, chỉ mượn Whisper ở chỗ có từ tiếng Anh</b><span>Hai bản chép độc lập của cùng một câu.</span></div>
+    <svg viewBox="0 0 1000 206" role="img" aria-label="Sơ đồ hệ ghép VietNote và Whisper">
+      <defs><marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-2)"/></marker></defs>
+      <rect x="0" y="80" width="100" height="56" rx="10" fill="var(--surface)" stroke="var(--axis)"/>
+      <text x="50" y="113" text-anchor="middle" font-size="14" font-weight="700">Âm thanh</text>
+      <path d="M100,108 H122 V52 H146" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <path d="M100,108 H122 V166 H146" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+
+      <rect x="150" y="24" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--mute)" stroke-width="1.5"/>
+      <text x="250" y="47" text-anchor="middle" font-size="14" font-weight="700">VietNote Full FT</text>
+      <text class="t2" x="250" y="67" text-anchor="middle" font-size="12.5">chép tiếng Việt tốt</text>
+      <rect x="150" y="138" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--mute)" stroke-width="1.5"/>
+      <text x="250" y="161" text-anchor="middle" font-size="14" font-weight="700">Whisper large-v3 · GPU</text>
+      <text class="t2" x="250" y="181" text-anchor="middle" font-size="12.5">biết nhiều từ tiếng Anh</text>
+
+      <path d="M350,52 H372 V100 H396" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <path d="M350,166 H372 V118 H396" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <rect x="400" y="66" width="210" height="86" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+      <text x="505" y="92" text-anchor="middle" font-size="14" font-weight="700">① Xếp thẳng hàng</text>
+      <text class="t2" x="505" y="112" text-anchor="middle" font-size="12.5">tìm đoạn hai bản khác nhau</text>
+      <text class="t2" x="505" y="130" text-anchor="middle" font-size="12.5">mà Whisper có từ tiếng Anh mới</text>
+      <line x1="610" y1="109" x2="646" y2="109" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <rect x="650" y="66" width="170" height="86" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+      <text x="735" y="92" text-anchor="middle" font-size="14" font-weight="700">② Kiểm tra</text>
+      <text class="t2" x="735" y="112" text-anchor="middle" font-size="12.5">độ dài, độ giống ký tự,</text>
+      <text class="t2" x="735" y="130" text-anchor="middle" font-size="12.5">khung âm thanh phủ</text>
+
+      <path d="M820,95 H836 V52 H856" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <path d="M820,123 H836 V166 H856" fill="none" stroke="var(--ink-2)" stroke-width="1.6" marker-end="url(#arw2)"/>
+      <rect x="860" y="24" width="140" height="56" rx="10" fill="var(--surface)" stroke="var(--s1)" stroke-width="2"/>
+      <text x="930" y="47" text-anchor="middle" font-size="14" font-weight="700">Đạt</text>
+      <text class="t2" x="930" y="67" text-anchor="middle" font-size="12.5">lấy đoạn của Whisper</text>
+      <rect x="860" y="138" width="140" height="56" rx="10" fill="var(--surface)" stroke="var(--axis)"/>
+      <text x="930" y="161" text-anchor="middle" font-size="14" font-weight="700">Không đạt</text>
+      <text class="t2" x="930" y="181" text-anchor="middle" font-size="12.5">giữ bản VietNote</text>
+    </svg>
+    <div class="variant"><b>Biến thể sửa bằng LLM:</b> thay bước ① ② bằng GPT-4o-mini, chỉ gọi khi hai bản chép bất đồng về từ tiếng Anh. Nếu kết quả sai độ dài, sai ký tự hoặc lặp nội dung, hệ thống giữ bản VietNote.</div>
+    <div class="info3">
+      <div class="inf"><div class="k">VÌ SAO HIỆU QUẢ</div><p>Chạy một mình, VietNote và Whisper đều có CS-WER quanh 54% trên C1. Ghép lại còn 46,6%: hai mô hình sai ở những chỗ khác nhau nên bù được cho nhau.</p></div>
+      <div class="inf"><div class="k">VÍ DỤ TRONG TRANG DEMO</div>
+        <div class="ex-row">"google maps": fine-tune chép "google mác" → hệ ghép ra "google maps" <span class="ok">✓</span></div>
+        <div class="ex-row">"api response": VietNote đúng, Whisper ra "Respond" → hệ ghép bản 1 chép theo "respond" <span class="ng">✗</span></div>
+      </div>
+      <div class="inf"><div class="k">VÌ SAO THẬN TRỌNG</div><p>Chỉ thay ở đoạn qua đủ điều kiện, nên đôi khi bỏ qua cả từ Whisper chép đúng: trên Dev, Whisper một mình có CS-WER 13,27%, hệ ghép 18,36%. Đổi lại, phần tiếng Việt của VietNote được giữ.</p></div>
+    </div>
+    <p class="limit">Giới hạn: cả hai biến thể dùng Full FT làm bản chép đầu. Chưa có đối chứng "VietNote gốc + Whisper" hay "Upper FT + Whisper", nên mức giảm 7,5 điểm là lợi ích của cả hệ.</p>
+  </div>
+</section>
+
+<!-- ================= PART II ================= -->
+<div class="part"><h2>Phần II · LifeMate</h2><p>Trợ lý giọng nói offline: ASR nghe lệnh, agent LLM gọi công cụ trong app. Đo trên 300 mẫu held-out.</p></div>
+
+<!-- S5 -->
+<section class="ins" id="s5">
+  <div class="ins-num">05 · NÚT THẮT</div>
+  <h3>Với trợ lý giọng nói, nâng cấp agent lợi hơn nhiều so với nâng cấp ASR</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">Giữ nguyên bản chép lời, chỉ đổi agent; hoặc giữ agent, thay ASR bằng lời chép chuẩn (như một ASR hoàn hảo).</p>
+      <div class="plain"><b>Nói đơn giản:</b> "tai" đã nghe đủ tốt, "bộ não" mới là chỗ yếu. Lỗi số một của Qwen3-4B là đọc dữ liệu xong rồi dừng, không thực hiện lệnh.</div>
+      <div class="tiles">
+        <div class="tile"><div class="v">44/300</div><div class="l">mẫu đọc xong rồi dừng; nhóm này chiếm 13,0 trong 19,8 điểm chênh lệch</div></div>
+        <div class="tile"><div class="v">29–46%</div><div class="l">trường hợp cần hỏi lại mà agent hỏi lại đúng, ở mọi model</div></div>
+      </div>
+    </div>
+    <figure>
+      <div class="fig-title">Điểm tác vụ tăng thêm khi thay một thành phần</div>
+      <svg viewBox="0 0 600 200" role="img" aria-label="Điểm tăng thêm khi đổi agent so với khi làm ASR hoàn hảo">
+        <!-- x0 = 250, 15 px per point -->
+        <line class="grid" x1="325" y1="22" x2="325" y2="166"/><line class="grid" x1="400" y1="22" x2="400" y2="166"/><line class="grid" x1="475" y1="22" x2="475" y2="166"/><line class="grid" x1="550" y1="22" x2="550" y2="166"/>
+        <line class="axis" x1="250" y1="22" x2="250" y2="166"/>
+        <text class="tick" x="250" y="184" text-anchor="middle">0</text><text class="tick" x="325" y="184" text-anchor="middle">+5</text><text class="tick" x="400" y="184" text-anchor="middle">+10</text><text class="tick" x="475" y="184" text-anchor="middle">+15</text><text class="tick" x="550" y="184" text-anchor="middle">+20</text>
+
+        <text x="12" y="40" font-size="13.5" font-weight="600">Đổi agent sang GPT-4o-mini</text>
+        <text class="t2" x="12" y="57" font-size="12.5">đám mây · 33,8 → 53,7 điểm</text>
+        <g class="mark"><title>Qwen3-4B 33,83 → GPT-4o-mini 53,67 (+19,84, KTC 95% [14,22; 25,54])</title><rect x="250" y="32" width="297.6" height="22" rx="4" fill="var(--s1)"/><rect x="250" y="32" width="6" height="22" fill="var(--s1)"/></g>
+        <text x="554" y="48" font-size="14" font-weight="700">+19,8</text>
+
+        <text x="12" y="88" font-size="13.5" font-weight="600">Đổi agent sang Qwen3.5-4B</text>
+        <text class="t2" x="12" y="105" font-size="12.5">chạy local · 33,8 → 41,3 điểm</text>
+        <g class="mark"><title>Qwen3-4B 33,83 → Qwen3.5-4B 41,32 (+7,49, KTC 95% [2,33; 12,54])</title><rect x="250" y="80" width="112.4" height="22" rx="4" fill="var(--s1)"/><rect x="250" y="80" width="6" height="22" fill="var(--s1)"/></g>
+        <text x="369" y="96" font-size="14" font-weight="700">+7,5</text>
+
+        <text x="12" y="136" font-size="13.5" font-weight="600">Thay ASR bằng lời chép chuẩn</text>
+        <text class="t2" x="12" y="153" font-size="12.5">như ASR hoàn hảo · hai lần đo</text>
+        <g class="mark"><title>ASR → lời chép chuẩn, agent API: +5,39 [0,61; 9,94] và +5,72 [0,87; 10,42] ở hai lần đo</title><rect x="250" y="128" width="85.8" height="22" rx="4" fill="var(--mute)"/><rect x="250" y="128" width="6" height="22" fill="var(--mute)"/></g>
+        <text x="343" y="144" font-size="14" font-weight="700">+5,4 đến +5,7</text>
+      </svg>
+      <figcaption>Hai thanh trên giữ nguyên ASR. Thanh dưới dùng agent API khác, nên chỉ so độ lớn, không quy thành tỉ lệ. GPT-4o-mini là mức trần chạy đám mây, không phải cấu hình offline.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- S6 -->
+<section class="ins" id="s6">
+  <div class="ins-num">06 · FINE-TUNE ASR AN TOÀN</div>
+  <h3>Fine-tune ASR làm mô hình "quên" tiếng Việt chung; trộn 50% với bản gốc giữ được phần lớn lợi ích</h3>
+  <div class="ins-body">
+    <div>
+      <p class="lede">Fine-tune GipFormer trên dữ liệu của bộ kit làm lỗi trong miền giảm một nửa, nhưng làm lỗi tăng trên dữ liệu tiếng Việt chung (FLEURS, VietMed).</p>
+      <div class="plain"><b>Nói đơn giản:</b> trộn một nửa trọng số gốc với một nửa trọng số fine-tune. Mô hình giữ khoảng 84% mức giảm lỗi trong miền, còn lỗi ngoài miền chỉ tăng 0,25 và 0,36 điểm.</div>
+      <div class="tiles">
+        <div class="tile"><div class="v">11 app</div><div class="l">trong tập public chưa từng có trong train</div></div>
+        <div class="tile"><div class="v">64,7%</div><div class="l">mẫu public dùng ít nhất một app mới, nơi từ lạ nhiều gấp 2,4 lần</div></div>
+      </div>
+    </div>
+    <figure>
+      <div class="fig-title">Tỷ lệ lỗi từ (WER) theo mức trộn · thấp hơn là tốt</div>
+      <div class="legend"><span><i class="ln" style="border-color:var(--s1)"></i>Kit, trong miền (957 câu)</span><span><i class="ln" style="border-color:var(--s2)"></i>FLEURS (857 câu)</span><span><i class="ln" style="border-color:var(--s3)"></i>VietMed (3.437 câu)</span></div>
+      <svg viewBox="0 0 600 290" role="img" aria-label="WER theo mức trộn trọng số cho dữ liệu trong miền và ngoài miền">
+        <!-- x = 80 + a*380 ; y = 240 - (v-8)*20 -->
+        <rect x="256" y="34" width="28" height="210" fill="var(--band)"/>
+        <text x="270" y="26" text-anchor="middle" font-size="12.5" font-weight="700">chọn: trộn 50%</text>
+        <line class="grid" x1="80" y1="40" x2="460" y2="40"/><line class="grid" x1="80" y1="80" x2="460" y2="80"/><line class="grid" x1="80" y1="120" x2="460" y2="120"/><line class="grid" x1="80" y1="160" x2="460" y2="160"/><line class="grid" x1="80" y1="200" x2="460" y2="200"/>
+        <line class="axis" x1="80" y1="240" x2="460" y2="240"/>
+        <text class="tick" x="70" y="244" text-anchor="end">8%</text><text class="tick" x="70" y="204" text-anchor="end">10%</text><text class="tick" x="70" y="164" text-anchor="end">12%</text><text class="tick" x="70" y="124" text-anchor="end">14%</text><text class="tick" x="70" y="84" text-anchor="end">16%</text><text class="tick" x="70" y="44" text-anchor="end">18%</text>
+        <text class="tick" x="80" y="258" text-anchor="middle">Gốc</text><text class="tick" x="194" y="258" text-anchor="middle">0,3</text><text class="tick" x="270" y="258" text-anchor="middle">0,5</text><text class="tick" x="346" y="258" text-anchor="middle">0,7</text><text class="tick" x="460" y="258" text-anchor="middle">FT 100%</text>
+        <text class="t2" x="270" y="282" text-anchor="middle" font-size="12.5">Tỷ lệ trọng số fine-tune trong bản trộn</text>
+
+        <!-- VietMed -->
+        <polyline fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" points="80,156.2 194,155.2 270,149 346,134.8 460,92.2"/>
+        <g class="mark"><title>VietMed · Gốc: 12,19%</title><circle cx="80" cy="156.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>VietMed · 0,3: 12,24%</title><circle cx="194" cy="155.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>VietMed · 0,5: 12,55% (+0,36)</title><circle cx="270" cy="149" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>VietMed · 0,7: 13,26%</title><circle cx="346" cy="134.8" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>VietMed · FT 100%: 15,39% (+3,20)</title><circle cx="460" cy="92.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="88" y="146" font-size="12.5" font-weight="600">12,2%</text>
+        <text x="472" y="90" font-size="13" font-weight="700">VietMed</text>
+        <text x="472" y="106" font-size="13">15,4% (+3,2)</text>
+
+        <!-- FLEURS -->
+        <polyline fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" points="80,224 194,223.6 270,219 346,206.8 460,170.6"/>
+        <g class="mark"><title>FLEURS · Gốc: 8,80%</title><circle cx="80" cy="224" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>FLEURS · 0,3: 8,82%</title><circle cx="194" cy="223.6" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>FLEURS · 0,5: 9,05% (+0,25)</title><circle cx="270" cy="219" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>FLEURS · 0,7: 9,66%</title><circle cx="346" cy="206.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>FLEURS · FT 100%: 11,47% (+2,67)</title><circle cx="460" cy="170.6" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="88" y="216" font-size="12.5" font-weight="600">8,8%</text>
+        <text x="472" y="168" font-size="13" font-weight="700">FLEURS</text>
+        <text x="472" y="184" font-size="13">11,5% (+2,7)</text>
+
+        <!-- Kit in-domain -->
+        <polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" points="80,60 194,161.4 270,198.2 346,222 460,225.2"/>
+        <g class="mark"><title>Kit trong miền · Gốc: 17,00%</title><circle cx="80" cy="60" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>Kit trong miền · 0,3: 11,93%</title><circle cx="194" cy="161.4" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>Kit trong miền · 0,5: 10,09% (giữ ~84% mức giảm)</title><circle cx="270" cy="198.2" r="5.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>Kit trong miền · 0,7: 8,90%</title><circle cx="346" cy="222" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <g class="mark"><title>Kit trong miền · FT 100%: 8,74%</title><circle cx="460" cy="225.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+        <text x="88" y="54" font-size="12.5" font-weight="600">17,0%</text>
+        <text x="290" y="194" font-size="12.5" font-weight="700">10,1%</text>
+        <text x="472" y="222" font-size="13" font-weight="700">Kit</text>
+        <text x="472" y="238" font-size="13">8,7%</text>
+      </svg>
+      <figcaption>Giải mã greedy trên CPU. Mức trộn 50% đạt cả hai ngưỡng đặt trước: giữ ≥70% lợi ích trong miền và lỗi ngoài miền tăng không quá 0,5 điểm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Lessons -->
+<div class="part" id="lessons"><h2>Bài học rút ra</h2></div>
+<div class="lessons">
+  <div class="lesson">
+    <div class="k">ĐO ĐẠC</div>
+    <h4>Đừng chỉ nhìn CS-WER gộp</h4>
+    <p>Báo riêng lỗi chèn, lỗi nghe sai và bỏ sót, và tỷ lệ thuật ngữ đúng, trên một tập khác nguồn với dữ liệu train.</p>
+  </div>
+  <div class="lesson">
+    <div class="k">DỮ LIỆU</div>
+    <h4>Cần dữ liệu đúng lĩnh vực, không chỉ thêm giờ</h4>
+    <p>Trên C1, thuật ngữ mô hình chưa từng nghe là nơi nó sai nhiều nhất. Cần thêm câu chêm tiếng Anh về công nghệ, giáo dục, tài chính và hành chính công.</p>
+  </div>
+  <div class="lesson">
+    <div class="k">HỆ THỐNG</div>
+    <h4>Sửa agent trước, giữ ASR không "quên"</h4>
+    <p>Ở trợ lý giọng nói, agent cần biết đọc xong thì thực hiện và biết hỏi lại. Với ASR, trộn 50% trọng số là cách rẻ để giữ kiến thức chung.</p>
+  </div>
+</div>
+<div class="next"><b>Bước tiếp theo:</b>thay GipFormer bằng VietNote trong LifeMate, chạy so sánh ghép cặp trên cùng mẫu, và kiểm tra việc chép đúng tên app và thuật ngữ có giúp agent điền đúng tham số trong giới hạn 30 giây mỗi mẫu không.</div>
+
+<!-- Notes -->
+<div class="notes">
+  <h2>Lưu ý khi đọc số</h2>
+  <ul>
+    <li>Điểm public cao nhất ghi nhận của LifeMate là 52,07, với cấu hình phát triển dùng agent gọi API. Gói Docker offline nộp ngày 16/11 chưa có điểm xác minh.</li>
+    <li>Tỷ lệ chép đúng theo nhóm thuật ngữ đã gặp / chưa gặp trên C1 (77% và 48%) là phân tích làm sau thí nghiệm, chưa có khoảng tin cậy.</li>
+    <li>Nhãn lĩnh vực của dữ liệu VietSuperSpeech do máy suy ra. Câu Dev dài 10–20 giây là do cách dựng tập. Lĩnh vực, mật độ tiếng Anh và độ dài câu được tính lại từ manifest, không có trong báo cáo gốc.</li>
+    <li>Hai hệ ghép dùng VietNote Full FT cho lượt chép đầu. Chưa có đối chứng VietNote gốc + Whisper, nên lợi ích thuộc về cả hệ.</li>
+    <li>300 mẫu held-out của LifeMate đã được dùng trong khoảng 59 thí nghiệm, nên đóng vai trò tập dev. Bản trộn 50% chưa có phép đo ghép cặp ở cấp tác vụ.</li>
+    <li>Nguồn: Zip_Final_Report, GIPBench_LifeMate_Tong_Hop_Report, lifemate/REPORT.md và lifemate/docs/research/e2e-gap-analysis.</li>
+  </ul>
+</div>
+
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var t = document.getElementById("themeToggle");
+  t.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+    t.textContent = dark ? "Chế độ tối" : "Chế độ sáng";
+  });
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

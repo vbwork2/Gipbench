@@ -1,0 +1,6 @@
+[
+  {
+    "name": "cs_wer_delta.png",
+    "caption": "Change in English-span word error rate (CS-WER) for VE03-A plus WiSE-FT relative to pretrained VietNote in four Sherpa-ONNX modes. Points show percentage-point differences and bars show paired 95% cluster-bootstrap intervals. The interim development set was used for model screening. All intervals on the source-disjoint diagnostic set include zero."
+  }
+]

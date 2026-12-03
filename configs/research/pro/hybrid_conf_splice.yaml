@@ -1,0 +1,89 @@
+# Đăng ký trước (L3) cho hybrid v2 `conf_splice` — TODO_pro mục 3.8 / H7. Viết 01/12/2026, trước khi có kết quả.
+id: pro_h7_conf_splice
+hypothesis: >-
+  Cổng ghép theo độ tin cậy (xác suất từ của Whisper, logprob token của VietNote), theo thời gian và theo băng tần
+  giảm các lần chép đè sai (vd instance -> instant) và token Latin phát sinh trên câu thuần Việt, mà vẫn giữ phần lớn
+  lợi ích thuật ngữ của align_splice.
+inputs:
+  vietnote: scripts/experiments/decode_vietnote_tokens.py (offline fp32, beam 4, 4 luồng, batch 1; tokens/timestamps/ys_log_probs)
+  whisper: scripts/experiments/decode_whisper_dev.py --word-timestamps (large-v3 int8, beam 5, language vi)
+backbones: [base, ve02, ve03a]      # ve02 = hệ của hybrid v1; base và ve03a là các đối chứng còn thiếu
+control: align_splice               # cùng cặp đầu vào, cùng quy tắc ghép gốc, không cổng
+# Tham số mặc định chốt TRƯỚC khi nhìn số (dùng cho bàn giao nếu dev CS chưa đủ để chọn):
+default:
+  sim_min: 0.30          # độ giống khung ký tự / phụ âm như align_splice
+  tau_w: 0.30            # xác suất tối thiểu của mọi token en_like mới trong đoạn Whisper
+  tau_ins: 0.50          # với đoạn chèn (VietNote không có gì ở đó)
+  tau_ven: -0.10         # không ghép nếu VietNote đã ra token en_like với logprob nhỏ nhất của từ >= ngưỡng
+  tau_vvi: null          # cổng phía Việt, chọn trên dev_v2_vi_select (xem vi_guard)
+  time_tol: 0.75         # giây; null = tắt kiểm thời gian
+  bw_min_khz: 5.0        # dưới ngưỡng thì chỉ ghép khi xác suất Whisper >= tau_w_narrow
+  tau_w_narrow: 0.80
+  seg_no_speech_max: 0.60    # bỏ từ của đoạn Whisper có no_speech_prob > ngưỡng và avg_logprob < seg_logprob_min
+  seg_logprob_min: -1.0
+  seg_compression_max: 2.4
+  written_form_guard: true   # thêm theo amendment_2026_12_01.selected_2026_12_01 (chọn trên dev_v2_vi_select)
+  vi_dict_guard: null
+vi_guard:                # CHỌN trên dev_v2_vi_select (giọng người, 850 câu, nhãn người)
+  grid: {tau_vvi: [null, -0.20, -0.05]}
+  rule: >-
+    Chọn giá trị nghiêm nhất tối thiểu (null trước) sao cho en_hallucination_per100 của hybrid <= backbone + 0.5
+    và ΔWER so với backbone <= +0.05 điểm trên dev_v2_vi_select.
+en_side_sensitivity:     # CHỈ báo độ nhạy, không chọn, cho tới khi dev CS đã nghe duyệt đủ (dev_cs_select v1)
+  grid: {tau_w: [0.0, 0.30, 0.50], tau_ven: [null, -0.50, -0.10], time_tol: [null, 0.75]}
+  sets: [dev_interim_cs (cùng nguồn, chẩn đoán), dev_cs_v0_select (chưa nghe duyệt), dev_med_diag72 (y khoa, chẩn đoán)]
+amendment_2026_12_01:
+  # Sau khi xem 11 câu bị ghép trên dev_v2_vi_select (cổng tau_vvi không đạt luật vi_guard: token Latin phát sinh
+  # 2,12–2,82 / 100 câu so với khung 0,94): phần lớn là DẠNG VIẾT của Whisper (UBND, TP, kg, hectare, II) và từ mượn
+  # có chính tả Việt chuẩn (vắc xin, héc ta, cấp trên). Thêm hai cổng, chọn lại trên dev_v2_vi_select, XÁC NHẬN trên
+  # dev_v2_vi_report (chưa mở). Ghi rõ đây là thay đổi sau khi nhìn dữ liệu chọn.
+  written_form_guard: "không ghép nếu đoạn Whisper có viết tắt hành chính / đơn vị đo / số La Mã (infer.hybrid.WRITTEN_FORMS)"
+  vi_dict_guard: "multi = không ghép nếu đoạn VietNote có >= 2 âm tiết, không có token en_like và cả cụm có trong Viet74K"
+  grid: {written_form_guard: [false, true], vi_dict_guard: [null, multi], tau_vvi: [null, -0.20]}
+  rule: như vi_guard.rule
+  selected_2026_12_01:
+    # Cấu hình ít chặt nhất đạt luật trên dev_v2_vi_select ở CẢ BA khung (token Latin phát sinh / 100 câu; ΔWER CI95):
+    #   ve02 0,94 -> 1,29, ΔWER +0,01 [0,00; +0,02] | base 0,82 -> 1,18, +0,01 [0,00; +0,02] | ve03a 1,06 -> 1,41, +0,01
+    #   (align_splice cũ: 2,82 / 2,71 / 2,94 và ΔWER +0,06 [+0,02; +0,12]). Nguồn: data/work/vietnote/pro/hybrid_v2/vi_amend_*.
+    written_form_guard: true
+    vi_dict_guard: null
+    tau_vvi: null
+amendment_2_2026_12_01:
+  # Viết sau khi xem en_side_sensitivity trên dev_cs_v0_select (nửa chọn, CHƯA nghe duyệt) và hai tập chẩn đoán
+  # (dev_med_diag72, dev_interim_cs), và sau phân tích từng chỗ ghép ở cấu hình default nhưng tắt tau_ven
+  # (Δ = khoảng cách sửa của cả câu khi chỉ áp chỗ ghép đó; số chỗ ghép tốt hơn / tệ hơn, tổng Δ):
+  #   đoạn VietNote toàn token en_like (Anh thay Anh): cs_v0_select 20 chỗ, 4 / 10, +6 | med72 38, 14 / 16, +1 |
+  #     interim 23, 15 / 7, −11 (nhãn interim theo cách tách từ kiểu Whisper: "start up", "health tech")
+  #   đoạn VietNote là âm tiết Việt (Việt hoá từ Anh): 2, 2 / 0, −3 | 6, 5 / 0, −9 | 30, 19 / 11, −30
+  # Chỗ hại điển hình: campus -> cambridge, impact triangle -> impact trial, boom esports -> booming sports.
+  # Riêng nhóm Anh thay Anh có xác suất Whisper >= 0,9: cs_v0_select −1, med72 −8, interim −2.
+  tau_w_en: "chỉ thay đoạn VietNote toàn token en_like khi xác suất nhỏ nhất của các token en_like mới trong đoạn Whisper >= tau_w_en (null = tắt)"
+  grid: {tau_w_en: [null, 0.80, 0.90, 0.95]}
+  rule: >-
+    Chọn trên dev_cs_v0_select_verified (sau khi nghe duyệt) giá trị có CS-WER S+D thấp nhất; chênh dưới 0,5 điểm
+    coi là hoà và chọn giá trị ít chặt hơn (null trước). Ràng buộc: WER toàn câu không tệ hơn khung quá 0,1 điểm và
+    recall thuật ngữ chưa gặp không thấp hơn tau_w_en = null quá 1 điểm. med72 và interim chỉ báo kèm, không dùng để chọn.
+    Xác nhận một lần trên dev_cs_v0_report_verified.
+  provisional: 0.90   # đoán trước khi quét; bị thay bằng kết quả của rule trên nửa chọn chưa nghe (dưới đây)
+  selected_provisional_2026_12_01:
+    # Rule áp lên dev_cs_v0_select CHƯA nghe duyệt (khung ve03a; S+D, Δ so với khung, CI95; nguồn hybrid_v2/amend2_ve03a):
+    #   null 15,49 (+2,11 [−1,70; +6,49]) | 0,80 13,73 (+0,35 [−2,49; +3,74]) | 0,90 14,08 | 0,95 14,44
+    #   -> thấp nhất 0,80; 0,90 hoà (chênh 0,35 < 0,5) nên giữ giá trị ít chặt hơn 0,80. WER 3,88 = khung; recall chưa gặp 86,47 >= null 84,54.
+    # Báo kèm (không chọn): med72 S+D −10,67 (= null), WER −1,15 [−2,21; −0,23]; interim −3,64 (null −4,73);
+    #   dev_v2_vi_select không đổi (token Latin phát sinh 1,41 / 100 câu, ΔWER +0,01).
+    # Chọn lại theo rule khi có dev_cs_v0_select_verified; bàn giao dùng 0,80 cho tới lúc đó.
+    tau_w_en: 0.80
+  trigger_2026_12_01:
+    # Ghi 01/12, TRƯỚC khi có nhãn nghe duyệt: lần chọn lại theo rule ở trên chạy với luật gọi Whisper của bản triển khai
+    # (hybrid_v2.py --trigger suspects, gipbench.infer.hybrid.whisper_trigger), không phải ghép mọi câu như các lượt quét
+    # trước. dev_cs_v0_select có 98,7% câu nghi (76 / 77) nên kết quả gần như không đổi. Lý do: configs/research/pro/router.yaml
+    # report_read_2026_12_01.trigger_alignment.
+    reselect_with: "--trigger suspects"
+deliverable_2026_12_01:
+  # Cấu hình bàn giao hiện hành = default + các giá trị đã chọn ở trên. Chạy: hybrid_v2.py ... --grid deliverable_2026_12_01.
+  # Đổi khi amendment 2 được chọn lại trên dev_cs_v0_select_verified. Luật gọi Whisper: whisper_trigger (câu nghi).
+  grid: {tau_w_en: [0.80]}
+metrics: [wer, cs_wer_sd, term_recall, term_recall_unseen, en_hallucination_per100, trigger_rate, splice_rate]
+report_sets: [dev_v2_vi_report, dev_cs_v0_report (sau khi nghe duyệt), dev_interim_cs]
+narrowband: [dev_v2_vi_select_8k (giả lập), dev_cs_v0_8k (giả lập)]
+seed: 0

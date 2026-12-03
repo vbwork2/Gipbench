@@ -1,0 +1,11 @@
+# Câu mẫu của demo, theo thứ tự hiển thị. Thay id bằng id khác trong cs_candidates.tsv rồi chạy lại script.
+c1_gg_edu_114640
+c1_gg_edu_113401
+c1_gg_finance_115573
+c1_gg_finance_113058
+c1_gg_tech_114367
+c1_gg_tech_116477
+c1_gg_pubadmin_113526
+c1_gg_pubadmin_114293
+c0_vmc_Med_CS-1879-10
+c0_vmc_Med_CS-2507-2

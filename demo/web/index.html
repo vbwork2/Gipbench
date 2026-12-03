@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="So sánh các hệ nhận dạng tiếng Việt trên câu code-switch Việt–Anh: VietNote, GipFormer 1.5, Whisper và các hệ hybrid.">
+  <title>VietNote · Demo so sánh ASR</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="./" class="brand">VietNote<span>Lab</span></a>
+      <nav class="topbar-nav" aria-label="Mục">
+        <a href="#showcase-title">Câu mẫu</a>
+        <a href="#live-title">Chạy trực tiếp</a>
+        <a href="#bench-title">Số benchmark</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">So sánh ASR Việt–Anh</h1>
+        <p>Nghe câu code-switch mẫu và xem 9 hệ chép lại thế nào, hoặc phát tệp audio của bạn qua các model chạy ngay trên trình duyệt.</p>
+      </div>
+    </section>
+
+    <section class="showcase" aria-labelledby="showcase-title">
+      <div class="section-head">
+        <div>
+          <h2 id="showcase-title">Câu mẫu code-switch</h2>
+          <p class="hint">Transcript tính sẵn từ lượt chấm benchmark: VietNote và GipFormer chạy offline FP32 trên CPU, Whisper large-v3 chạy trên GPU. Thuật ngữ tiếng Anh trong nhãn được tô vàng; ở mỗi hệ, thuật ngữ chép đúng được tô xanh.</p>
+        </div>
+      </div>
+      <div class="picker" role="group" aria-labelledby="picker-label">
+        <span id="picker-label" class="picker-label">Hệ hiển thị</span>
+        <div id="system-picker" class="chips"></div>
+      </div>
+      <div class="showcase-body">
+        <ol id="sample-list" class="sample-list" aria-label="Danh sách câu mẫu"></ol>
+        <article id="sample-view" class="sample-view" tabindex="-1" aria-live="polite">
+          <p class="hint">Đang tải câu mẫu…</p>
+        </article>
+      </div>
+      <p class="hint selection-note">Câu được chọn theo luật cố định: ít nhất 2 thuật ngữ tiếng Anh, 3–10 giây, audio băng rộng và rõ (GipFormer và Whisper cùng chép sát nhãn), và ít nhất một hệ trượt thuật ngữ. Đây là câu minh hoạ, không đại diện cho cả bộ test; số đại diện ở bảng cuối trang.</p>
+    </section>
+
+    <section class="live" aria-labelledby="live-title">
+      <div class="section-head">
+        <div>
+          <h2 id="live-title">Chạy trực tiếp trên trình duyệt</h2>
+          <p class="hint">Model VietNote chạy streaming INT8, GipFormer và Whisper Tiny chạy theo đoạn. Kết quả có thể khác bản tính sẵn ở trên vì khác chế độ giải mã.</p>
+        </div>
+        <p class="privacy">Âm thanh được xử lý trên thiết bị của bạn.</p>
+      </div>
+      <div class="controls" aria-label="Thiết lập phiên âm">
+        <div class="panel source">
+          <h3>Nguồn âm thanh</h3>
+          <div class="source-actions">
+            <label class="button file-button">
+              Chọn tệp audio
+              <input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus">
+            </label>
+            <button id="sample" type="button" class="button secondary">Dùng audio FLEURS</button>
+          </div>
+          <p id="file-info" class="hint">WAV, MP3, M4A, FLAC, OGG · Tối đa 3 phút và 50 MB</p>
+          <audio id="player" controls preload="metadata" hidden></audio>
+        </div>
+        <div class="panel model-panel">
+          <fieldset>
+            <legend>Model so sánh</legend>
+            <div id="models" class="options">
+              <label><input type="checkbox" value="base" checked><span>VietNote gốc</span><small>Streaming</small></label>
+              <label><input type="checkbox" value="ve03a" checked><span>VietNote ve03a</span><small>Streaming · bản bàn giao</small></label>
+              <label><input type="checkbox" value="ve02"><span>VietNote ve02</span><small>Streaming</small></label>
+              <label><input type="checkbox" value="gip15" checked><span>GipFormer 1.5</span><small>Theo đoạn</small></label>
+              <label><input type="checkbox" value="whisper"><span>Whisper Tiny</span><small>Theo đoạn</small></label>
+              <label><input type="checkbox" value="hybrid"><span>Hybrid Align &amp; Splice</span><small>ve03a + Whisper Tiny</small></label>
+            </div>
+          </fieldset>
+          <p class="hint model-note">Mỗi model tải 40–90 MB trọng số ở lần đầu. Chọn 3–4 model để máy không bị chậm.</p>
+        </div>
+      </div>
+      <div class="results" aria-labelledby="results-title">
+        <div class="results-nav">
+          <div>
+            <h3 id="results-title">Transcript theo đoạn</h3>
+            <p id="status" class="hint" role="status">Chọn tệp, dùng audio FLEURS, hoặc bấm “Chạy trực tiếp câu này” ở câu mẫu.</p>
+          </div>
+          <div class="run-actions">
+            <button id="start" class="button primary" type="button" disabled>Bắt đầu phiên âm</button>
+            <button id="stop" class="button secondary" type="button" hidden>Dừng</button>
+          </div>
+        </div>
+        <div id="timeline" class="timeline" hidden>
+          <progress id="progress" max="1" value="0" aria-label="Tiến độ xử lý chung của các model"></progress>
+          <span id="elapsed">0:00</span>
+        </div>
+        <div id="comparison" class="comparison" role="region" aria-label="Bảng transcript so sánh" tabindex="0" hidden></div>
+        <div id="empty" class="empty">
+          <p>Transcript của các model sẽ xuất hiện cạnh nhau.</p>
+          <p class="hint">Bấm mốc thời gian để nghe lại từng đoạn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bench" aria-labelledby="bench-title">
+      <div class="section-head">
+        <div>
+          <h2 id="bench-title">Số trên toàn bộ bộ test</h2>
+          <p class="hint">C1: 1 260 câu code-switch tự nhiên của G-Group (giáo dục, tài chính, công nghệ, hành chính). C0: 270 câu y khoa ViMedCSS từ video không có trong dữ liệu fine-tune. Giải mã offline: VietNote và GipFormer beam 4, Whisper beam 5, VieGem greedy. Thấp hơn là tốt hơn, trừ recall.</p>
+        </div>
+      </div>
+      <div class="bench-table" role="region" aria-label="Bảng số benchmark" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Hệ</th>
+              <th scope="col">C1 WER</th>
+              <th scope="col">C1 CS-WER</th>
+              <th scope="col">C1 CS-WER (S+D)</th>
+              <th scope="col">C1 recall thuật ngữ</th>
+              <th scope="col">C0 CS-WER</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="6">Một model</th></tr>
+            <tr><th scope="row">VietNote gốc</th><td>25,87</td><td>54,59</td><td>40,58</td><td>53,82</td><td>82,35</td></tr>
+            <tr><th scope="row">GipFormer 1.5</th><td>24,66</td><td>70,25</td><td>56,37</td><td>39,57</td><td>105,88</td></tr>
+            <tr><th scope="row">Whisper large-v3 (GPU)</th><td>35,51</td><td>53,91</td><td>41,36</td><td>53,59</td><td>90,12</td></tr>
+            <tr><th scope="row">VieGem-ASR</th><td>34,38</td><td>82,39</td><td>—</td><td>23,52</td><td>84,94</td></tr>
+            <tr><th scope="row">VietNote ve02</th><td>25,10</td><td>54,15</td><td>41,71</td><td>53,16</td><td>80,00</td></tr>
+            <tr><th scope="row">VietNote ve03a</th><td>25,06</td><td>53,29</td><td>41,60</td><td>52,83</td><td>80,94</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="6">Hybrid · VietNote trên CPU + Whisper large-v3 trên GPU</th></tr>
+            <tr><th scope="row">ve02 + Whisper (hybrid v1)</th><td>24,13</td><td>46,61</td><td>36,26</td><td>58,76</td><td>67,53</td></tr>
+            <tr class="pending"><th scope="row">ve03a + Whisper (hybrid v2)</th><td colspan="5">Chấm ở lượt đánh giá cuối</td></tr>
+            <tr class="pending"><th scope="row">Router R2</th><td colspan="5">Chấm ở lượt đánh giá cuối</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint selection-note">Đơn vị %. CS-WER tính trên các từ tiếng Anh; S+D chỉ đếm lỗi thay thế và xoá. GipFormer có thể đã thấy dữ liệu G-Group khi pretrain, nên số C1 của nó có thể bị lợi.</p>
+      <p class="hint selection-note">Cái giá của hybrid v1 so với VietNote gốc: Whisper large-v3 chạy RTF ≈ 0,2 trên GPU; trên câu thuần Việt của G-Group, từ Latin chép thừa tăng từ 3,19 lên 4,51 trên 100 câu; trên VietMed (audio 8 kHz), WER tăng 0,94 điểm vì Whisper kém ở audio băng hẹp.</p>
+    </section>
+
+    <footer>
+      <span>VietNote, GipFormer và Whisper · Sherpa-ONNX</span>
+      <div>
+        <a href="https://github.com/kaisye/vietnote-asr">VietNote ASR</a>
+        <a href="https://huggingface.co/g-group-ai-lab/gipformer1.5-68M-rnnt">GipFormer 1.5</a>
+        <a href="https://huggingface.co/datasets/tensorxt/ViMedCSS">ViMedCSS</a>
+        <a href="https://huggingface.co/g-group-ai-lab">Dữ liệu G-Group</a>
+        <a href="credits.txt">Giấy phép</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

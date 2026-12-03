@@ -1,0 +1,10 @@
+[
+  {
+    "name": "method.png",
+    "caption": "Adaptation and paired evaluation for VietNote and GIPBench."
+  },
+  {
+    "name": "paired_benchmark_deltas.png",
+    "caption": "Paired changes in test error rates for VE03-A versus pretrained."
+  }
+]

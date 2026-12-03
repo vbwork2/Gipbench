@@ -1,0 +1,82 @@
+# Đăng ký trước (L3) cho "router" VietNote / Gipformer — ứng viên "hệ tốt nhất" (TODO_pro mục 4.2w). Viết 01/12/2026.
+# Bối cảnh: bản thử đầu (R1 dưới đây) đã chấm trên nửa chọn: ΔWER dev_v2_vi_select −0,45 [−0,70; −0,19] so với
+# ve03a + hybrid, CS ngang, nhưng token Latin phát sinh 2,24 / 100 câu, vượt cổng phía Việt của hybrid (khung 1,06 + 0,5).
+# Biến thể R2 viết TRƯỚC khi chấm, nhắm đúng các câu Gipformer chèn token Latin.
+id: pro_router_vn_gip
+systems:
+  base_system: "ve03a + hybrid v2 (configs/research/pro/hybrid_conf_splice.yaml, deliverable_2026_12_01)"
+  R1: "câu mà ve03a có token en_like -> ve03a + hybrid; còn lại -> Gipformer 1.5 INT8"
+  R2: "câu mà ve03a HOẶC Gipformer có token en_like -> ve03a + hybrid; còn lại (cả hai thuần Việt) -> Gipformer 1.5 INT8"
+gates_vs_base_system:   # trên nửa chọn; Δ điểm %, CI95 bootstrap ghép cặp theo cụm
+  dev_v2_vi_select_wer: "Δ <= −0,20 và cận trên CI95 < 0"
+  latin_tokens_per100: "<= khung ve03a + 0,5 (cùng luật vi_guard của hybrid)"
+  cs_noninferiority: "dev_interim_cs, dev_cs_v0_select, dev_med_diag72: ΔS+D <= +1,0 và ΔWER <= +0,1"
+rule: >-
+  Chọn luật đạt mọi cổng; cả hai đạt thì chọn luật có WER dev_v2_vi_select thấp hơn (chênh < 0,1 coi là hoà, chọn R2 vì
+  ít token Latin hơn). Không luật nào đạt thì không đưa router vào bàn giao.
+caveats:
+  - "Dữ liệu train của Gipformer 1.5 không công bố (configs/bench/datasets.yaml: unknown với ViMD, Bud500, Speech-MASSIVE,
+    PhoAudiobook; known_possible với 4 bộ G-Group). Nhãn gốc VietSpeech khớp Gipformer trung vị WER 0, gợi ý Gipformer
+    đã học VietSpeech. Lợi trên dev_v2_vi (ViMD valid) và trên E0 có thể không sạch với Gipformer."
+  - "Đưa Gipformer (MIT) vào hệ bàn giao là quyết định của người dùng."
+report: "đọc dev_v2_vi_report MỘT lần cho luật được chọn, sau khi người dùng đồng ý đưa Gipformer vào hệ"
+selected_2026_12_01:
+  # Nửa chọn, so với ve03a + hybrid (ra data/work/vietnote/pro/hybrid_v2/router/*/slices.json):
+  #   R1: dev_v2_vi_select ΔWER −0,45 [−0,70; −0,19]; Latin 2,24 / 100 > 1,56 -> TRƯỢT cổng Latin.
+  #   R2: ΔWER −0,45 [−0,70; −0,20]; Latin 1,06 (= khung ve03a) -> đạt; Trung 11,32 -> 10,13, Bắc 7,38 -> 7,10,
+  #       Nam 8,54 -> 8,67 (+0,13). CS: interim ΔWER +0,01, ΔS+D 0,00; cs_v0_select ΔS+D +0,35 [0,00; +1,71];
+  #       med72 ΔWER −0,05, ΔS+D +0,67 [0,00; +2,56] -> đạt không kém hơn.
+  #   Gipformer nhận 834 / 850 câu thuần Việt, 1–6 câu ở các tập CS.
+  # Lưu ý: bản R2 đầu tiên kiểm en_like trên chữ IN HOA của Gipformer nên không bắt được gì (trùng R1); đã sửa bằng
+  # basic_tokens trước khi chấm lại. Chưa đọc dev_v2_vi_report.
+  rule: R2
+report_read_2026_12_01:
+  # Viết TRƯỚC khi đọc dev_v2_vi_report (người dùng đã đồng ý đưa Gipformer vào chấm cuối, 01/12). Đọc một lần.
+  # Kiểm không nhãn trên dev_v2_vi_report: hyps hybrid với tau_w_en 0,90 / 0,95 trùng 0,80; null khác 0,80 đúng 1 / 841
+  # câu. Cổng tau_w_en chỉ áp cho đoạn VietNote toàn token en_like, nên câu khác đó luôn đi nhánh hybrid của R2
+  # -> Δ(R2 − ve03a+hyb) không phụ thuộc lần chọn lại tau_w_en sau nghe duyệt.
+  # Gipformer trên nửa báo cáo giải mã cùng công cụ và cấu hình với nửa chọn (decode_vietnote_tokens, INT8, beam 4).
+  systems: "ve03a_hyb (tau_w_en 0,80, mốc), ve03a, base, R2, gip15, ve03a_hyb_null (tau_w_en null)"
+  scoring: "gipbench.bench.slices như nửa chọn: strict_v1, catalog train-v1, cụm speaker_cluster, 1000 vòng, seed 0, --by region"
+  confirm_router: "R2 so với ve03a_hyb: ΔWER <= −0,20 và cận trên CI95 < 0; token Latin <= ve03a + 0,5"
+  confirm_hybrid_vi: >-
+    Token Latin phát sinh của ve03a_hyb <= base + 0,5 (TODO_pro 3.8 'Xong khi'). Số xác nhận là của giá trị tau_w_en mà
+    luật amendment 2 chọn trên dev_cs_v0_select_verified (0,80 tới lúc đó; null thì dùng dòng ve03a_hyb_null).
+  cs_side: "nửa báo cáo CS (dev_cs_v0_report) chỉ đọc khi đã có nhãn nghe duyệt"
+  no_decision_from_report: "Không chọn hay chỉnh gì theo nửa báo cáo; trượt thì ghi lại và báo người dùng"
+  # Ghi trước khi đọc: script scripts/experiments/router_dev_eval.py chạy lại trên nửa chọn (ra router/dev_v2_vi_select_rerun)
+  # tái tạo đúng số cũ (R2 −0,45 [−0,70; −0,20], token Latin 1,06). Cùng bảng đó cho thấy trên NỬA CHỌN hybrid ve03a có
+  # token Latin 1,41 / 100 câu so với Base 0,82: đạt luật vi_guard (khung ve03a 1,06 + 0,5) nhưng TRƯỢT mục tiêu Phụ lục A
+  # "<= Base + 0,5" (1,32) 0,09 điểm. R2 (1,06) đạt cả hai. Không có cấu hình đăng ký trước nào khác để sửa; chỉ báo.
+  trigger_alignment:
+    # Ghi TRƯỚC khi đọc nửa báo cáo, nhưng SAU khi đã thấy số token Latin trên nửa chọn ở trên. Nói rõ để không ai hiểu là
+    # chọn vì số đẹp.
+    # Các lượt quét hybrid trên dev đều có Whisper cho MỌI câu và ghép mọi câu. Bản triển khai và chấm cuối chỉ gọi
+    # Whisper cho câu nghi (VietNote ra token en_like): TODO_pro mục 10 ghi từ trước ("G0 và 4 bộ E0 sạch: chỉ câu nghi"),
+    # và run_pro_final_eval.py suspects có trước lần kiểm này. Luật đó giữ nguyên, bất kể số nửa chọn.
+    # Sửa cho thống nhất: luật đặt ở một chỗ (gipbench.infer.hybrid.whisper_trigger); fuse của chấm cuối và
+    # router_dev_eval.py chỉ ghép câu nghi, kể cả khi có Whisper cho mọi câu (C1, C0). Bản ghép mọi câu giữ làm dòng
+    # báo kèm (ve03a_hyb_all, tokens/<khung>+hyb_all).
+    # Nửa chọn chấm lại theo luật câu nghi (ra router/dev_v2_vi_select_suspects; 8 / 850 câu nghi, 1 câu có ghép):
+    #   ve03a_hyb 8,94, token Latin 1,06 (= khung, <= Base 0,82 + 0,5 -> đạt); ve03a_hyb_all 8,95, 1,41 (báo kèm).
+    #   R2 so với ve03a_hyb: ΔWER −0,44 [−0,69; −0,19], token Latin 1,06 -> vẫn đạt cổng.
+    # Hệ được xác nhận ở nửa báo cáo là bản câu nghi (ve03a_hyb và R2 dựng trên nó).
+    rule: "whisper_trigger: câu có ít nhất một token en_like trong hyp VietNote (tách theo khoảng trắng)"
+  result_2026_12_01:
+    # ĐÃ ĐỌC (một lần) dev_v2_vi_report, 841 câu, ra data/work/vietnote/pro/hybrid_v2/router/dev_v2_vi_report/slices.json.
+    # 9 câu nghi, 0 câu có ghép ở bản câu nghi; R2 đưa 824 / 841 câu sang Gipformer.
+    #   WER: ve03a_hyb 9,38 | ve03a 9,38 | base 9,40 | R2 9,18 | gip15 9,13 | ve03a_hyb_all 9,40 (báo kèm)
+    #   Token Latin / 100 câu: ve03a_hyb 1,31 | base 0,83 | R2 1,31 | gip15 1,55 | ve03a_hyb_all 2,02
+    #   R2 so với ve03a_hyb: ΔWER −0,19 [−0,46; +0,09] -> TRƯỢT cổng (cần <= −0,20 và cận trên CI95 < 0).
+    #     Theo vùng: Trung −0,30 [−0,78; +0,15], Nam −0,47 [−1,00; +0,08], Bắc +0,07 [−0,38; +0,49]
+    #     (nửa chọn: Trung −1,18; phần lớn lợi ở nửa chọn không lặp lại).
+    #   Hybrid phía Việt: token Latin 1,31 <= base 0,83 + 0,5 = 1,33 -> ĐẠT (sát ngưỡng; chính khung ve03a đã 1,31).
+    #     Bản ghép mọi câu 2,02 thì trượt: luật câu nghi là cần thiết cho phía Việt.
+    # Theo no_decision_from_report: không đổi gì. Người dùng đã chọn báo cả hai hệ ở chấm cuối, nên R2 vẫn được chấm
+    # trên E0, ghi rõ "không qua xác nhận ở dev_v2_vi_report" và dữ liệu train của Gipformer chưa rõ.
+    router_confirmed: false
+    hybrid_vi_side_confirmed: true
+user_decision_2026_12_01: >-
+  Báo cả hai hệ ở chấm cuối 06/12: "VietNote + Whisper" (thuần VietNote) và router R2 (VietNote + Gipformer + Whisper),
+  ghi rõ dữ liệu train của Gipformer chưa rõ; chọn hệ bàn giao sau khi xem E0. Runner:
+  scripts/experiments/run_pro_final_eval.py router --system ve03a --gip gip15.

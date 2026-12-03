@@ -219,6 +219,11 @@ def _install_checkpoint_hooks(finetune, compact_dir: Path | None, prune_full_ckp
 
     def _post_save(params, model, model_avg, tag: str, keep_filename: str):
         exp_dir = Path(params.exp_dir)
+        if prune_full_ckpts:  # best-*.pt là bản chép của checkpoint vừa lưu: xoá TRƯỚC khi ghi trọng số gọn (01/12,
+            for extra in ("best-train-loss.pt", "best-valid-loss.pt"):  # D: từng đầy ở đây với 3 file 1,16 GB)
+                p = exp_dir / extra
+                if p.is_file():
+                    p.unlink()
         if compact_dir is not None:
             compact_dir.mkdir(parents=True, exist_ok=True)
             m_payload = {

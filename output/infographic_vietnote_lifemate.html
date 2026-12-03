@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VietNote &amp; LifeMate — Tổng hợp Ý chính, Cơ chế &amp; 6 Insight Cốt lõi</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --bg-elev: #FFFFFF;
+    --bg-soft: #F8FAFC;
+    --bg-code: #EDF2F7;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #475569;
+    --line: #E2E8F0;
+    --line-strong: #CBD5E1;
+
+    --indigo: #2B4C7E;
+    --indigo-soft: rgba(43, 76, 126, 0.07);
+    --teal: #147A72;
+    --teal-soft: rgba(20, 122, 114, 0.08);
+    --vermilion: #B94A48;
+    --vermilion-soft: rgba(185, 74, 72, 0.08);
+    --amber: #9A671A;
+    --amber-soft: rgba(154, 103, 26, 0.09);
+    --cobalt: #3B76B8;
+    --cobalt-soft: rgba(59, 118, 184, 0.08);
+    --emerald: #1E7A56;
+    --emerald-soft: rgba(30, 122, 86, 0.08);
+
+    --fill-indigo: #2B4C7E;
+    --fill-cobalt: #3B76B8;
+    --fill-teal: #147A72;
+    --fill-vermilion: #B94A48;
+    --fill-amber: #A67322;
+    --fill-slate: #64748B;
+    --fill-insert: #CBD5E1;
+    --ink-insert: #1E293B;
+
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+    --radius: 12px;
+    --font-sans: "Inter", "Segoe UI", "Roboto", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0F172A;
+    --bg-elev: #162033;
+    --bg-soft: #1C293F;
+    --bg-code: #24344D;
+    --ink: #F1F5F9;
+    --ink-2: #CBD5E1;
+    --muted: #94A3B8;
+    --line: #283750;
+    --line-strong: #3C4F6E;
+
+    --indigo: #93B7EC;
+    --indigo-soft: rgba(147, 183, 236, 0.12);
+    --teal: #5CC8BE;
+    --teal-soft: rgba(92, 200, 190, 0.12);
+    --vermilion: #E58582;
+    --vermilion-soft: rgba(229, 133, 130, 0.13);
+    --amber: #E5B964;
+    --amber-soft: rgba(229, 185, 100, 0.13);
+    --cobalt: #7BB6F0;
+    --cobalt-soft: rgba(123, 182, 240, 0.12);
+    --emerald: #63CF9E;
+    --emerald-soft: rgba(99, 207, 158, 0.12);
+
+    --fill-indigo: #3B5F96;
+    --fill-cobalt: #2F68A3;
+    --fill-teal: #167A72;
+    --fill-vermilion: #B54D4B;
+    --fill-amber: #9E6B1E;
+    --fill-slate: #4B5E78;
+    --fill-insert: #94A3B8;
+    --ink-insert: #0F172A;
+
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 9px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 750;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--teal));
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn, .util-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    font-family: inherit;
+  }
+  .tab-btn:hover, .util-btn:hover {
+    border-color: var(--indigo);
+    color: var(--ink);
+  }
+  .tab-btn.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #FFFFFF;
+  }
+  html[data-theme="dark"] .tab-btn.active {
+    color: #0F172A;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 56px;
+  }
+
+  .hero {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: var(--ink-2);
+    font-size: 14px;
+    max-width: 920px;
+  }
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .kpi-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .kpi-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  .band { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .band.is-hidden { display: none; }
+  .band-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+  .band-title { margin: 0; font-size: 17.5px; font-weight: 750; color: var(--ink); letter-spacing: -0.01em; }
+  .band-tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--indigo-soft); color: var(--indigo); margin-right: 7px; vertical-align: middle; }
+  .band-tag.teal { background: var(--teal-soft); color: var(--teal); }
+  .band-tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .band-tag.emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .band-sub { font-size: 12.5px; color: var(--muted); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .card p, .card ul { margin: 0; font-size: 13px; color: var(--ink-2); }
+  .card ul { padding-left: 17px; }
+  .card li + li { margin-top: 3px; }
+
+  .takeaway {
+    border-left: 3px solid var(--indigo);
+  }
+  .takeaway.vermilion { border-left-color: var(--vermilion); }
+  .takeaway.teal { border-left-color: var(--teal); }
+  .takeaway.amber { border-left-color: var(--amber); }
+
+  .svg-frame {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .svg-cap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .svg-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--font-sans);
+  }
+  svg .mono { font-family: var(--font-mono); }
+
+  .strip {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-2);
+  }
+  .pill.win { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .pill.warn { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+  .pill.dev { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt); }
+
+  .alpha-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .alpha-btns {
+    display: flex;
+    gap: 4px;
+  }
+  .alpha-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .alpha-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+  .alpha-readout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .alpha-readout strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .insight-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--indigo);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .insight-card.c-vermilion { border-top-color: var(--vermilion); }
+  .insight-card.c-teal { border-top-color: var(--teal); }
+  .insight-card.c-cobalt { border-top-color: var(--cobalt); }
+  .insight-card.c-amber { border-top-color: var(--amber); }
+  .insight-card.c-emerald { border-top-color: var(--emerald); }
+  .insight-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .insight-title {
+    margin: 2px 0 6px;
+    font-size: 14px;
+    font-weight: 750;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .insight-body {
+    margin: 0;
+    font-size: 12.8px;
+    color: var(--ink-2);
+  }
+  .insight-proof {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .band-tag.vermilion { background: var(--vermilion-soft); color: var(--vermilion); }
+  .table-wrap { overflow-x: auto; }
+  .eda-table { width: 100%; border-collapse: collapse; font-size: 12.3px; color: var(--ink-2); }
+  .eda-table th, .eda-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .eda-table th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
+  .eda-table td.num { font-family: var(--font-mono); white-space: nowrap; color: var(--ink); }
+  .eda-table tr:last-child td { border-bottom: none; }
+  .tag-same, .tag-diff { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag-same { background: var(--emerald-soft); color: var(--emerald); }
+  .tag-diff { background: var(--vermilion-soft); color: var(--vermilion); }
+  .eda-inventory { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .eda-inventory .lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-code);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .muted { color: var(--muted); }
+  .mt-12 { margin-top: 12px; }
+
+  @media (max-width: 960px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-3, .strip { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .alpha-btns { display: none !important; }
+    body { background: #FFFFFF; color: #0F172A; font-size: 12px; }
+    .wrap { padding: 0; max-width: 100%; }
+    .band, .hero { box-shadow: none; break-inside: avoid; }
+    .band.is-hidden { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>VietNote &times; LifeMate — Executive Infographic</span>
+    </div>
+    <div class="controls">
+      <button class="tab-btn active" data-filter="all" type="button">Tất cả</button>
+      <button class="tab-btn" data-filter="eda" type="button">EDA Dữ liệu</button>
+      <button class="tab-btn" data-filter="part1" type="button">I. VietNote</button>
+      <button class="tab-btn" data-filter="part2" type="button">II. LifeMate</button>
+      <button class="tab-btn" data-filter="insight" type="button">6 Insight chính</button>
+      <button class="util-btn" id="themeToggle" type="button">Chế độ Tối</button>
+      <button class="util-btn" id="printBtn" type="button">In / Xuất PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">TỔNG HỢP CỐT LÕI &bull; VIETNOTE (GIPBENCH) + LIFEMATE (ZAIC 2026)</div>
+    <h1>Từ Nghiên cứu ASR Chêm-từ đến Hệ thống Trợ lý Giọng nói Offline</h1>
+    <p class="hero-sub">
+      Bản cô đọng toàn bộ <strong>hướng tiếp cận, phương pháp, cơ chế hoạt động</strong> và <strong>insight thực nghiệm</strong>:
+      Phần I từ báo cáo VietNote trên GIPBench (Zipformer-78M, Upper FT + WiSE-FT, 9 hệ thống C1) và Phần II từ hệ thống LifeMate đã triển khai đến MVP-5 Docker offline (100% tách biệt môi trường <code>DEV_ONLY</code> với benchmark chính thức).
+    </p>
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-val">−13,64 vs −1,30</div>
+        <div class="kpi-lbl">VietNote C1: CS-WER Dev giảm mạnh nhưng C1 gần đứng yên (Term recall <code>−1,00</code>)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">46,61% / 61,52%</div>
+        <div class="kpi-lbl">Hybrid C1: Fusion đạt CS-WER tốt nhất; +GPT-4o-mini đạt Term recall cao nhất</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">+19,84 vs +5,72</div>
+        <div class="kpi-lbl">LifeMate R-GAP: Nút thắt chính nằm ở LLM (độ lệch gấp <code>3,5×</code> so với ASR&rarr;Oracle)</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-val">52,07 ★ | 11,88 GB</div>
+        <div class="kpi-lbl">Public tốt nhất (<code>DEV_ONLY</code>); Offline local <code>16,53</code>; Docker MVP-5 đã upload</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 01 -->
+  <section class="band" id="b1" data-group="all">
+    <div class="band-head">
+      <h2 class="band-title"><span class="band-tag">01</span>Bản đồ Tổng quan: Hướng tiếp cận &rarr; Phương pháp &rarr; Cơ chế &rarr; Kết quả</h2>
+      <span class="band-sub">Một trục xuyên suốt cho cả 2 nhánh nghiên cứu &amp; triển khai</span>
+    </div>
+    <div class="svg-frame">
+      <svg viewBox="0 0 920 215" role="img" aria-label="Bản đồ 4 cột kết nối VietNote và LifeMate">
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,1 L9,5 L0,9 z" fill="var(--line-strong)"/>
+          </marker>
+        </defs>
+
+        <!-- Column Headers -->
+        <rect x="96" y="8" width="190" height="24" rx="6" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="191" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--indigo)">1. Hướng tiếp cận</text>
+        <rect x="302" y="8" width="190" height="24" rx="6" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="397" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--indigo)">2. Phương pháp</text>
+        <rect x="508" y="8" width="190" height="24" rx="6" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="603" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--indigo)">3. Cơ chế cốt lõi</text>
+        <rect x="714" y="8" width="194" height="24" rx="6" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="811" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--indigo)">4. Kết quả &amp; Insight</text>
+
+        <!-- Lane A Label -->
+        <rect x="10" y="44" width="76" height="74" rx="8" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.2"/>
+        <text x="48" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--indigo)">VietNote</text>
+        <text x="48" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)" class="mono">GIPBench</text>
+        <text x="48" y="106" text-anchor="middle" font-size="10" fill="var(--muted)">17 trang</text>
+
+        <!-- Lane A Cards -->
+        <rect x="96" y="44" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="106" y="63" font-size="11.5" font-weight="700" fill="var(--ink)">ASR chêm-từ Việt–Anh</text>
+        <text x="106" y="80" font-size="10.8" fill="var(--ink-2)">Zipformer-78M Streaming</text>
+        <text x="106" y="96" font-size="10.5" fill="var(--muted)">10h mix (40% CS / 20% HT / 40% Đọc)</text>
+        <text x="106" y="110" font-size="10.2" fill="var(--muted)" class="mono">4.841 câu &bull; RTX 3050 4 GiB</text>
+
+        <line x1="286" y1="81" x2="300" y2="81" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="302" y="44" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="312" y="63" font-size="11.5" font-weight="700" fill="var(--ink)">Upper FT + WiSE-FT + Fusion</text>
+        <text x="312" y="80" font-size="10.8" fill="var(--ink-2)">Cập nhật 59,29M; khóa 18,39M dưới</text>
+        <text x="312" y="96" font-size="10.5" fill="var(--muted)">Trộn trọng số 0,65&middot;FT + 0,35&middot;Base</text>
+        <text x="312" y="110" font-size="10.2" fill="var(--muted)">+ Alignment Fusion / GPT-4o-mini</text>
+
+        <line x1="492" y1="81" x2="506" y2="81" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="508" y="44" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--vermilion)" stroke-width="1.2"/>
+        <text x="518" y="63" font-size="11.5" font-weight="700" fill="var(--vermilion)">Ảo giác metric &amp; Coverage</text>
+        <text x="518" y="80" font-size="10.8" fill="var(--ink-2)">C1: giảm I (−68) che giấu S+D (+30)</text>
+        <text x="518" y="96" font-size="10.5" fill="var(--muted)">Từ vựng khớp 55,6% Dev &rarr; 18,6% C1</text>
+        <text x="518" y="110" font-size="10.2" fill="var(--muted)">ViMedCSS gây nhiễu chéo (339/658)</text>
+
+        <line x1="698" y1="81" x2="712" y2="81" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="714" y="44" width="194" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--teal)" stroke-width="1.2"/>
+        <text x="724" y="63" font-size="11.5" font-weight="700" fill="var(--teal)">Upper FT thắng Dev, Hybrid cứu C1</text>
+        <text x="724" y="80" font-size="10.8" fill="var(--ink-2)">Upper FT C1: CS-WER 53,29% (Rec −1,0)</text>
+        <text x="724" y="96" font-size="10.5" fill="var(--ink-2)">Fusion: 46,61% | LLM: 61,52% Recall</text>
+        <text x="724" y="110" font-size="10.2" fill="var(--muted)">Đánh đổi: tăng chèn giả EN trên VI thuần</text>
+
+        <!-- Lane B Label -->
+        <rect x="10" y="130" width="76" height="74" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.2"/>
+        <text x="48" y="161" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal)">LifeMate</text>
+        <text x="48" y="178" text-anchor="middle" font-size="10.5" fill="var(--muted)" class="mono">ZAIC 2026</text>
+        <text x="48" y="192" text-anchor="middle" font-size="10" fill="var(--muted)">MVP-0..5</text>
+
+        <!-- Lane B Cards -->
+        <rect x="96" y="130" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="106" y="149" font-size="11.5" font-weight="700" fill="var(--ink)">2 Pipeline + 1 ToolEnv / mẫu</text>
+        <text x="106" y="166" font-size="10.8" fill="var(--ink-2)">A Speech (Gipformer) &rarr; B Agent (LLM)</text>
+        <text x="106" y="182" font-size="10.5" fill="var(--muted)">100% offline, &lt;6B tổng, &le;30 giây/mẫu</text>
+        <text x="106" y="196" font-size="10.2" fill="var(--muted)" class="mono">546 tests &bull; 93 thí nghiệm &bull; 8 ADR</text>
+
+        <line x1="286" y1="167" x2="300" y2="167" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="302" y="130" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+        <text x="312" y="149" font-size="11.5" font-weight="700" fill="var(--ink)">Ablation chặt + WiSE-FT ONNX</text>
+        <text x="312" y="166" font-size="10.8" fill="var(--ink-2)">8 cải tiến giữ vs 11 thử nghiệm loại bỏ</text>
+        <text x="312" y="182" font-size="10.5" fill="var(--muted)">Nội suy α=0,5 trên 717+4+2 tensors</text>
+        <text x="312" y="196" font-size="10.2" fill="var(--muted)">Phân tích lỗi R-GAP (300 held-out)</text>
+
+        <line x1="492" y1="167" x2="506" y2="167" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="508" y="130" width="190" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--amber)" stroke-width="1.2"/>
+        <text x="518" y="149" font-size="11.5" font-weight="700" fill="var(--amber)">Quét α=0,5 &amp; Nút thắt Read&rarr;Stop</text>
+        <text x="518" y="166" font-size="10.8" fill="var(--ink-2)">FT α=1 vỡ OOD (từ vựng 1.880; 64,7% mới)</text>
+        <text x="518" y="182" font-size="10.5" fill="var(--muted)">α=0,5 giữ 84% in-domain, OOD chỉ +0,36</text>
+        <text x="518" y="196" font-size="10.2" fill="var(--muted)">44/300 read rồi dừng &rarr; mất 14,67 đ</text>
+
+        <line x1="698" y1="167" x2="712" y2="167" stroke="var(--line-strong)" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="714" y="130" width="194" height="74" rx="8" fill="var(--bg-elev)" stroke="var(--emerald)" stroke-width="1.2"/>
+        <text x="724" y="149" font-size="11.5" font-weight="700" fill="var(--emerald)">Public 52,07 ★ &bull; Docker 11,88 GB</text>
+        <text x="724" y="166" font-size="10.8" fill="var(--ink-2)">Public (DEV_ONLY): 34,64 &rarr; 52,07</text>
+        <text x="724" y="182" font-size="10.5" fill="var(--ink-2)">Offline local: 16,53 | Qwen3.5: +7,49</text>
+        <text x="724" y="196" font-size="10.2" fill="var(--muted)">Cần test BF16 + timing trên GPU &ge;24 GB</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- BAND EDA -->
+  <section class="band" id="beda" data-group="eda">
+    <div class="band-head">
+      <h2 class="band-title"><span class="band-tag amber">EDA</span>Khám phá Dữ liệu: Train, Dev và Tập kiểm tra Khác nhau ở đâu?</h2>
+      <span class="band-sub">VietNote: Bảng 1 &amp; 11 của báo cáo + tính lại từ manifest &bull; LifeMate: Kit v3.2.0</span>
+    </div>
+
+    <div class="eda-inventory">
+      <span class="lbl">Các tập VietNote:</span>
+      <span class="pill">Train 4.841 câu &bull; 10,00 h</span>
+      <span class="pill">Dev CS 323 &bull; 1,18 h</span>
+      <span class="pill">C1 1.260 &bull; 1,31 h</span>
+      <span class="pill">C0 y khoa 658 &bull; 1,30 h</span>
+      <span class="pill">G0 4.400 &bull; 4,47 h</span>
+      <span class="pill">Bộ công khai 9.476 &bull; 20,80 h</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- E1: Training mix composition -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E1: Thành phần dữ liệu fine-tune (theo giờ)</span>
+          <span class="muted">Bảng 1</span>
+        </div>
+        <svg viewBox="0 0 480 244" role="img" aria-label="Thành phần 10 giờ dữ liệu fine-tune theo nhóm và nguồn">
+          <text x="12" y="14" font-size="10.5" fill="var(--ink-2)">Từ <tspan class="mono" font-weight="700">39,67 h</tspan> khả dụng sau sàng lọc &rarr; chọn <tspan class="mono" font-weight="700">10,00 h</tspan> (4.841 câu), tỷ trọng giờ 40 / 20 / 40</text>
+
+          <!-- gridlines: 50 px per hour from x=190 -->
+          <line x1="190" y1="24" x2="190" y2="204" stroke="var(--line-strong)"/>
+          <line x1="240" y1="24" x2="240" y2="204" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="290" y1="24" x2="290" y2="204" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="340" y1="24" x2="340" y2="204" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <text x="190" y="216" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+          <text x="240" y="216" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">1 h</text>
+          <text x="290" y="216" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">2 h</text>
+          <text x="340" y="216" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">3 h</text>
+
+          <!-- Group: CS -->
+          <line x1="84" y1="30" x2="84" y2="84" stroke="var(--indigo)" stroke-width="2"/>
+          <text x="12" y="50" font-size="10.5" font-weight="700" fill="var(--indigo)">CS nội câu</text>
+          <text x="12" y="63" font-size="9.5" fill="var(--muted)" class="mono">4,00 h &bull; 40%</text>
+          <text x="12" y="76" font-size="9.5" fill="var(--muted)" class="mono">1.536 câu</text>
+
+          <text x="92" y="41" font-size="10" fill="var(--ink-2)">VietSuperSpeech</text>
+          <rect x="190" y="30" width="99.5" height="14" rx="3" fill="var(--fill-cobalt)"/>
+          <text x="296" y="41" font-size="9.8" fill="var(--ink-2)" class="mono">1,99 h &bull; 537 câu</text>
+
+          <text x="92" y="61" font-size="10" fill="var(--ink-2)">ViMedCSS (y khoa)</text>
+          <rect x="190" y="50" width="99.2" height="14" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="296" y="61" font-size="9.8" fill="var(--ink-2)" class="mono">1,98 h &bull; 988 câu</text>
+
+          <text x="92" y="81" font-size="10" fill="var(--ink-2)">DataHive CS</text>
+          <rect x="190" y="70" width="2" height="14" fill="var(--fill-slate)"/>
+          <text x="198" y="81" font-size="9.8" fill="var(--ink-2)" class="mono">0,03 h &bull; 11 câu</text>
+
+          <!-- Group: Conversation -->
+          <line x1="84" y1="98" x2="84" y2="152" stroke="var(--teal)" stroke-width="2"/>
+          <text x="12" y="118" font-size="10.5" font-weight="700" fill="var(--teal)">Hội thoại VI</text>
+          <text x="12" y="131" font-size="9.5" fill="var(--muted)" class="mono">2,00 h &bull; 20%</text>
+          <text x="12" y="144" font-size="9.5" fill="var(--muted)" class="mono">1.681 câu</text>
+
+          <text x="92" y="109" font-size="10" fill="var(--ink-2)">VietSpeech</text>
+          <rect x="190" y="98" width="54.2" height="14" rx="3" fill="var(--fill-teal)"/>
+          <text x="251" y="109" font-size="9.8" fill="var(--ink-2)" class="mono">1,08 h &bull; 1.001 câu</text>
+
+          <text x="92" y="129" font-size="10" fill="var(--ink-2)">viVoice</text>
+          <rect x="190" y="118" width="36.1" height="14" rx="3" fill="var(--fill-teal)" opacity="0.75"/>
+          <text x="233" y="129" font-size="9.8" fill="var(--ink-2)" class="mono">0,72 h &bull; 553 câu</text>
+
+          <text x="92" y="149" font-size="10" fill="var(--ink-2)">DataHive</text>
+          <rect x="190" y="138" width="9.8" height="14" rx="2" fill="var(--fill-slate)"/>
+          <text x="206" y="149" font-size="9.8" fill="var(--ink-2)" class="mono">0,20 h &bull; 127 câu</text>
+
+          <!-- Group: Read -->
+          <line x1="84" y1="166" x2="84" y2="200" stroke="var(--amber)" stroke-width="2"/>
+          <text x="12" y="178" font-size="10.5" font-weight="700" fill="var(--amber)">Đọc VI</text>
+          <text x="12" y="191" font-size="9.5" fill="var(--muted)" class="mono">4,00 h &bull; 40%</text>
+          <text x="12" y="204" font-size="9.5" fill="var(--muted)" class="mono">1.624 câu</text>
+
+          <text x="92" y="177" font-size="10" fill="var(--ink-2)">FLEURS vi</text>
+          <rect x="190" y="166" width="167" height="14" rx="3" fill="var(--fill-amber)"/>
+          <text x="363" y="177" font-size="9.8" fill="var(--ink-2)" class="mono">3,34 h &bull; 1.082 câu</text>
+
+          <text x="92" y="197" font-size="10" fill="var(--ink-2)">Common Voice vi</text>
+          <rect x="190" y="186" width="33.2" height="14" rx="3" fill="var(--fill-amber)" opacity="0.75"/>
+          <text x="230" y="197" font-size="9.8" fill="var(--ink-2)" class="mono">0,66 h &bull; 542 câu</text>
+
+          <!-- Footer -->
+          <text x="12" y="236" font-size="10" fill="var(--ink-2)">Nhóm CS: <tspan class="mono" font-weight="700">1.535</tspan> câu có đoạn tiếng Anh &bull; <tspan class="mono" font-weight="700">2.415</tspan> đoạn &bull; <tspan class="mono" font-weight="700">1.095</tspan> thuật ngữ khác nhau</text>
+        </svg>
+        <div class="svg-note">ViMedCSS chiếm gần nửa số giờ CS (<code>1,98 / 4,00 h</code>). Tỷ lệ câu có tiếng Anh trên toàn bộ dữ liệu train là <code>31,71%</code> (1.535/4.841).</div>
+      </div>
+
+      <!-- E2: Duration profile -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E2: Thời lượng câu, train so với các tập đánh giá</span>
+          <span class="muted">p10 &ndash; trung vị &ndash; p90</span>
+        </div>
+        <svg viewBox="0 0 480 236" role="img" aria-label="Phân bố thời lượng câu theo tập dữ liệu">
+          <text x="12" y="16" font-size="10" font-weight="700" fill="var(--muted)">Tập (số câu)</text>
+          <text x="452" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">% &lt;5 s</text>
+
+          <!-- highlight rows: Dev and C1 -->
+          <rect x="8" y="95" width="464" height="22" rx="4" fill="var(--indigo-soft)"/>
+          <rect x="8" y="117" width="464" height="22" rx="4" fill="var(--vermilion-soft)"/>
+
+          <!-- gridlines: x = 150 + 17*s -->
+          <line x1="150" y1="24" x2="150" y2="186" stroke="var(--line-strong)"/>
+          <line x1="218" y1="24" x2="218" y2="186" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="286" y1="24" x2="286" y2="186" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="354" y1="24" x2="354" y2="186" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="422" y1="24" x2="422" y2="186" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="150" y1="186" x2="422" y2="186" stroke="var(--line-strong)"/>
+          <text x="150" y="198" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+          <text x="218" y="198" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">4</text>
+          <text x="286" y="198" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">8</text>
+          <text x="354" y="198" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">12</text>
+          <text x="422" y="198" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">16 s</text>
+          <text x="286" y="214" text-anchor="middle" font-size="9.5" fill="var(--muted)">Vạch: p10&ndash;p90 &bull; chấm và số: trung vị (giây)</text>
+
+          <!-- Train CS: 4.0 / 9.0 / 14.6 -->
+          <text x="12" y="40" font-size="9.8" fill="var(--ink-2)">Train &middot; CS (1.536)</text>
+          <line x1="218" y1="36" x2="398.2" y2="36" stroke="var(--fill-teal)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="303" cy="36" r="4.5" fill="var(--bg-elev)" stroke="var(--fill-teal)" stroke-width="2"/>
+          <text x="303" y="29" text-anchor="middle" font-size="9" font-weight="700" fill="var(--teal)" class="mono">9,0</text>
+          <text x="452" y="40" text-anchor="middle" font-size="10" fill="var(--ink-2)" class="mono">12,6%</text>
+
+          <!-- Train conv: 2.24 / 3.69 / 7.07 -->
+          <text x="12" y="62" font-size="9.8" fill="var(--ink-2)">Train &middot; hội thoại (1.681)</text>
+          <line x1="188.1" y1="58" x2="270.2" y2="58" stroke="var(--fill-teal)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="212.7" cy="58" r="4.5" fill="var(--bg-elev)" stroke="var(--fill-teal)" stroke-width="2"/>
+          <text x="212.7" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="var(--teal)" class="mono">3,7</text>
+          <text x="452" y="62" text-anchor="middle" font-size="10" fill="var(--ink-2)" class="mono">71,4%</text>
+
+          <!-- Train read: 3.64 / 8.37 / 14.94 -->
+          <text x="12" y="84" font-size="9.8" fill="var(--ink-2)">Train &middot; đọc (1.624)</text>
+          <line x1="211.9" y1="80" x2="404" y2="80" stroke="var(--fill-teal)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="292.3" cy="80" r="4.5" fill="var(--bg-elev)" stroke="var(--fill-teal)" stroke-width="2"/>
+          <text x="292.3" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="var(--teal)" class="mono">8,4</text>
+          <text x="452" y="84" text-anchor="middle" font-size="10" fill="var(--ink-2)" class="mono">25,9%</text>
+
+          <line x1="12" y1="91" x2="468" y2="91" stroke="var(--line-strong)" stroke-dasharray="4 3"/>
+
+          <!-- Dev CS: 11.1 / 13.3 / 15.0 -->
+          <text x="12" y="110" font-size="9.8" font-weight="700" fill="var(--indigo)">Dev CS (323)</text>
+          <line x1="338.7" y1="106" x2="405" y2="106" stroke="var(--fill-indigo)" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="376.1" cy="106" r="5" fill="var(--fill-indigo)"/>
+          <text x="376.1" y="101" text-anchor="middle" font-size="9" font-weight="700" fill="var(--indigo)" class="mono">13,3</text>
+          <text x="452" y="110" text-anchor="middle" font-size="10" font-weight="700" fill="var(--indigo)" class="mono">0%</text>
+
+          <!-- C1: 2.41 / 3.54 / 5.37 -->
+          <text x="12" y="132" font-size="9.8" font-weight="700" fill="var(--vermilion)">C1 (1.260)</text>
+          <line x1="191" y1="128" x2="241.3" y2="128" stroke="var(--fill-vermilion)" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="210.2" cy="128" r="5" fill="var(--fill-vermilion)"/>
+          <text x="210.2" y="123" text-anchor="middle" font-size="9" font-weight="700" fill="var(--vermilion)" class="mono">3,5</text>
+          <text x="252" y="132" font-size="9.5" font-weight="700" fill="var(--vermilion)">&larr; trung vị ngắn hơn Dev ~3,8&times;</text>
+          <text x="452" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="var(--vermilion)" class="mono">85,8%</text>
+
+          <!-- C0: 4 / 7 / 11 (rounded seconds) -->
+          <text x="12" y="154" font-size="9.8" fill="var(--amber)">C0 y khoa (658)*</text>
+          <line x1="218" y1="150" x2="337" y2="150" stroke="var(--fill-amber)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="269" cy="150" r="4.5" fill="var(--fill-amber)"/>
+          <text x="269" y="143" text-anchor="middle" font-size="9" font-weight="700" fill="var(--amber)" class="mono">&asymp;7</text>
+          <text x="452" y="154" text-anchor="middle" font-size="10" fill="var(--ink-2)" class="mono">21,7%</text>
+
+          <!-- G0: 2.34 / 3.5 / 5.11 -->
+          <text x="12" y="176" font-size="9.8" fill="var(--ink-2)">G0 tổng hợp (4.400)</text>
+          <line x1="189.8" y1="172" x2="236.9" y2="172" stroke="var(--fill-slate)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="209.5" cy="172" r="4.5" fill="var(--fill-slate)"/>
+          <text x="209.5" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)" class="mono">3,5</text>
+          <text x="452" y="176" text-anchor="middle" font-size="10" fill="var(--ink-2)" class="mono">88,9%</text>
+
+          <text x="12" y="230" font-size="9.5" fill="var(--muted)">* Thời lượng C0 trong manifest làm tròn theo giây, nên các mốc chỉ là xấp xỉ.</text>
+        </svg>
+        <div class="svg-note">Tính lại từ manifest. Dev được dựng từ các đoạn 10&ndash;20 s nên 100% câu nằm trong dải này; đây là do cách dựng tập, không phải đặc điểm của nguồn. C1 là phần G-Group có tiếng Anh của G0.</div>
+      </div>
+    </div>
+
+    <div class="grid-2 mt-12">
+      <!-- E3: Domain butterfly -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E3: Domain của câu CS, train so với C1</span>
+          <span class="muted">% giờ CS &bull; số câu</span>
+        </div>
+        <svg viewBox="0 0 480 242" role="img" aria-label="So sánh domain giữa dữ liệu CS train và C1">
+          <text x="188" y="22" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--teal)">Train CS &middot; 4,00 h</text>
+          <text x="240" y="22" text-anchor="middle" font-size="9.5" fill="var(--muted)">domain</text>
+          <text x="292" y="22" font-size="10.5" font-weight="700" fill="var(--vermilion)">C1 &middot; 1,31 h</text>
+
+          <!-- shade: C1's four domains -->
+          <rect x="8" y="99" width="464" height="86" rx="6" fill="var(--vermilion-soft)"/>
+
+          <line x1="192" y1="30" x2="192" y2="186" stroke="var(--line-strong)"/>
+          <line x1="288" y1="30" x2="288" y2="186" stroke="var(--line-strong)"/>
+
+          <!-- scale 3.2 px per % -->
+          <!-- Y khoa -->
+          <rect x="32.6" y="36" width="159.4" height="14" rx="3" fill="var(--fill-teal)"/>
+          <text x="38" y="47" font-size="9.5" font-weight="700" fill="#FFFFFF" class="mono">49,8% &bull; 990 câu</text>
+          <text x="240" y="47" text-anchor="middle" font-size="10" fill="var(--ink)">Y khoa</text>
+          <text x="294" y="47" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+
+          <!-- Chua phan loai -->
+          <rect x="61.1" y="58" width="130.9" height="14" rx="3" fill="var(--fill-teal)" opacity="0.8"/>
+          <text x="67" y="69" font-size="9.5" font-weight="700" fill="#FFFFFF" class="mono">40,9% &bull; 442</text>
+          <text x="240" y="69" text-anchor="middle" font-size="10" fill="var(--ink)">Chưa phân loại</text>
+          <text x="294" y="69" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+
+          <!-- Linh vuc khac -->
+          <rect x="174.1" y="80" width="17.9" height="14" rx="2" fill="var(--fill-teal)" opacity="0.65"/>
+          <text x="169" y="91" text-anchor="end" font-size="9.5" fill="var(--ink-2)" class="mono">5,6% &bull; 62</text>
+          <text x="240" y="91" text-anchor="middle" font-size="10" fill="var(--ink)">Lĩnh vực khác</text>
+          <text x="294" y="91" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+
+          <!-- Cong nghe -->
+          <rect x="186.6" y="102" width="5.4" height="14" fill="var(--fill-teal)"/>
+          <text x="181" y="113" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--vermilion)" class="mono">1,7% &bull; 18</text>
+          <text x="240" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">Công nghệ</text>
+          <rect x="288" y="102" width="112.3" height="14" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="406" y="113" font-size="9.5" fill="var(--ink-2)" class="mono">35,1% &bull; 465</text>
+
+          <!-- Giao duc -->
+          <rect x="188.2" y="124" width="3.8" height="14" fill="var(--fill-teal)"/>
+          <text x="183" y="135" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--vermilion)" class="mono">1,2% &bull; 13</text>
+          <text x="240" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">Giáo dục</text>
+          <rect x="288" y="124" width="95.4" height="14" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="389" y="135" font-size="9.5" fill="var(--ink-2)" class="mono">29,8% &bull; 346</text>
+
+          <!-- Tai chinh -->
+          <rect x="189.4" y="146" width="2.6" height="14" fill="var(--fill-teal)"/>
+          <text x="184" y="157" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--vermilion)" class="mono">0,8% &bull; 10</text>
+          <text x="240" y="157" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">Tài chính</text>
+          <rect x="288" y="146" width="72.6" height="14" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="367" y="157" font-size="9.5" fill="var(--ink-2)" class="mono">22,7% &bull; 294</text>
+
+          <!-- Hanh chinh cong -->
+          <rect x="190.5" y="168" width="1.5" height="14" fill="var(--fill-teal)"/>
+          <text x="185" y="179" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--vermilion)" class="mono">0,1% &bull; 1</text>
+          <text x="240" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">Hành chính công</text>
+          <rect x="288" y="168" width="39.4" height="14" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="334" y="179" font-size="9.5" fill="var(--ink-2)" class="mono">12,3% &bull; 155</text>
+
+          <!-- Footer -->
+          <text x="240" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--vermilion)">4 domain của C1 chỉ chiếm <tspan class="mono">3,8%</tspan> giờ CS train (<tspan class="mono">42</tspan> câu)</text>
+          <text x="240" y="221" text-anchor="middle" font-size="9.5" fill="var(--muted)">Domain của VSS là nhãn suy luận tự động; &ldquo;chưa phân loại&rdquo; = 82% câu VSS train.</text>
+          <text x="240" y="235" text-anchor="middle" font-size="9.5" fill="var(--muted)">Tài chính gộp nhãn business_finance của DataHive. Domain C1 lấy từ G-Group.</text>
+        </svg>
+        <div class="svg-note">Tính lại từ manifest. &ldquo;Lĩnh vực khác&rdquo; gồm kinh doanh, giải trí, đời sống, hỗn hợp và game (62 câu).</div>
+      </div>
+
+      <!-- E4: Term coverage + English density -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E4: Độ phủ thuật ngữ và mật độ tiếng Anh</span>
+          <span class="muted">Bảng 11 + manifest</span>
+        </div>
+        <svg viewBox="0 0 480 246" role="img" aria-label="Độ phủ thuật ngữ đã gặp trong train và mật độ token tiếng Anh">
+          <text x="12" y="14" font-size="10.5" font-weight="700" fill="var(--ink)">Lượt thuật ngữ đã gặp / chưa gặp trong 4.841 câu fine-tune</text>
+
+          <!-- Dev -->
+          <text x="12" y="38" font-size="11" font-weight="700" fill="var(--indigo)">Dev</text>
+          <text x="12" y="51" font-size="9.5" fill="var(--muted)" class="mono">502 lượt</text>
+          <rect x="72" y="24" width="217.9" height="34" rx="4" fill="var(--fill-teal)"/>
+          <rect x="290.9" y="24" width="173.1" height="34" rx="4" fill="var(--fill-slate)"/>
+          <text x="78" y="38" font-size="9.8" font-weight="700" fill="#FFFFFF">Đã gặp 279 (55,6%)</text>
+          <text x="78" y="51" font-size="9.3" fill="#FFFFFF" class="mono">Recall 83,9 &rarr; 90,3%</text>
+          <text x="297" y="38" font-size="9.8" font-weight="700" fill="#FFFFFF">Chưa gặp 223 (44,4%)</text>
+          <text x="297" y="51" font-size="9.3" fill="#FFFFFF" class="mono">76,2 &rarr; 81,6%</text>
+
+          <!-- C1 -->
+          <text x="12" y="80" font-size="11" font-weight="700" fill="var(--vermilion)">C1</text>
+          <text x="12" y="93" font-size="9.5" fill="var(--muted)" class="mono">2.105 lượt</text>
+          <rect x="72" y="66" width="72.9" height="34" rx="4" fill="var(--fill-teal)"/>
+          <rect x="145.9" y="66" width="318.1" height="34" rx="4" fill="var(--fill-slate)"/>
+          <rect x="145.9" y="66" width="318.1" height="34" rx="4" fill="none" stroke="var(--vermilion)" stroke-width="1.6"/>
+          <text x="77" y="80" font-size="9.5" font-weight="700" fill="#FFFFFF">392 (18,6%)</text>
+          <text x="77" y="93" font-size="9" fill="#FFFFFF" class="mono">76,8&rarr;77,3</text>
+          <text x="152" y="80" font-size="9.8" font-weight="700" fill="#FFFFFF">Chưa gặp 1.713 (81,4%)</text>
+          <text x="152" y="93" font-size="9.3" fill="#FFFFFF" class="mono">Recall 48,6 &rarr; 47,2% (&minus;23 lượt đúng)</text>
+
+          <text x="12" y="116" font-size="9.5" fill="var(--muted)">Recall: Base &rarr; Upper FT &bull; lát cắt phân tích sau thí nghiệm, chưa có CI (Bảng 11)</text>
+          <line x1="12" y1="126" x2="468" y2="126" stroke="var(--line)"/>
+
+          <text x="12" y="144" font-size="10.5" font-weight="700" fill="var(--ink)">Token tiếng Anh / tổng token, trên câu có tiếng Anh</text>
+          <!-- scale 13.2 px per %, x0 = 96 -->
+          <text x="12" y="164" font-size="10" fill="var(--teal)">Train CS</text>
+          <rect x="96" y="154" width="66" height="13" rx="3" fill="var(--fill-teal)"/>
+          <text x="168" y="164" font-size="9.8" fill="var(--ink-2)" class="mono">5,0% &bull; 1,78 token Anh/câu</text>
+
+          <text x="12" y="184" font-size="10" font-weight="700" fill="var(--indigo)">Dev CS</text>
+          <rect x="96" y="174" width="40.9" height="13" rx="3" fill="var(--fill-indigo)"/>
+          <text x="143" y="184" font-size="9.8" fill="var(--ink-2)" class="mono">3,1% &bull; 1,70</text>
+
+          <text x="12" y="204" font-size="10" font-weight="700" fill="var(--vermilion)">C1</text>
+          <rect x="96" y="194" width="249.5" height="13" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="352" y="204" font-size="9.8" font-weight="700" fill="var(--vermilion)" class="mono">18,9% &bull; 2,32</text>
+
+          <text x="12" y="224" font-size="10" fill="var(--amber)">C0 (524 câu)</text>
+          <rect x="96" y="214" width="133.3" height="13" rx="3" fill="var(--fill-amber)"/>
+          <text x="236" y="224" font-size="9.8" fill="var(--ink-2)" class="mono">10,1% &bull; 2,40</text>
+
+          <text x="12" y="242" font-size="9.3" fill="var(--muted)">Mật độ tính lại từ manifest theo nhãn &lt;en&gt;; C0 chỉ tính 524/658 câu có nhãn tiếng Anh.</text>
+        </svg>
+        <div class="svg-note">Trên C1, nhóm thuật ngữ chưa gặp chiếm hơn 4/5 số lượt và là nơi Upper FT mất lượt đúng; nhóm đã gặp chỉ tăng 2 lượt.</div>
+      </div>
+    </div>
+
+    <div class="card mt-12">
+      <h3>Kiểm soát giao nhau: vì sao Dev cho kết quả lạc quan hơn C1</h3>
+      <div class="pill-row">
+        <span class="pill warn">Dev &harr; train: cùng nguồn VietSuperSpeech, chưa xác minh tách hoàn toàn người nói và kênh</span>
+        <span class="pill warn">C0 &harr; ViMedCSS train: 388/658 câu từ video đã có trong train &rarr; lát 270 câu tách video</span>
+        <span class="pill warn">C1 &sub; G0 (cùng audio G-Group); GipFormer có thể đã thấy G-Group khi pretrain</span>
+        <span class="pill">SHA-256 chỉ loại audio trùng nguyên tệp; chưa bảo đảm tách người nói/kênh với VSS, CV vi 27, FLEURS</span>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-12">
+      <div class="card takeaway vermilion">
+        <h3>1. Dev giống train, C1 thì không</h3>
+        <ul>
+          <li>Dev (323 câu) lấy từ cùng nguồn VietSuperSpeech với train, dựng từ đoạn 10&ndash;20 s: trung vị <code>13,3 s</code>, tiếng Anh chỉ chiếm <code>3,1%</code> số token.</li>
+          <li>C1 (1.260 câu) ngắn và dày tiếng Anh: trung vị <code>3,5 s</code> (<code>85,8%</code> dưới 5 s), tiếng Anh chiếm <code>18,9%</code> số token.</li>
+          <li>Vì vậy chọn checkpoint theo Dev không dự báo được C1, đúng như khối 02 cho thấy.</li>
+        </ul>
+      </div>
+      <div class="card takeaway amber">
+        <h3>2. Domain của train CS lệch hẳn so với C1</h3>
+        <ul>
+          <li>Y khoa chiếm <code>49,8%</code> giờ CS train; 15 thuật ngữ hay gặp nhất đều thuộc ngữ cảnh y khoa (<code>hormone</code> 41, <code>colagen</code> 31, <code>amin</code> 25&hellip;; tính lại từ manifest).</li>
+          <li>4 domain của C1 chỉ chiếm <code>3,8%</code> giờ CS train (<code>42</code> câu), và C1 không có câu y khoa nào. Nhãn domain của VSS là suy luận tự động.</li>
+          <li>Hai pool CS chính (ViMedCSS, VSS) cũng chỉ có <code>0,02&ndash;0,20 h</code> cho mỗi domain của C1, dưới mức <code>&ge;2 h</code>/domain (mục tiêu đề xuất, chưa phải chuẩn; <code>reports/data/cs_coverage.md</code>).</li>
+        </ul>
+      </div>
+      <div class="card takeaway teal">
+        <h3>3. Thuật ngữ phân bố đuôi dài, độ phủ thấp</h3>
+        <ul>
+          <li><code>2.415</code> đoạn tiếng Anh ứng với <code>1.095</code> thuật ngữ khác nhau (Bảng 1). Tính lại từ manifest với chuẩn hóa chữ thường: khoảng <code>59%</code> thuật ngữ chỉ xuất hiện một lần.</li>
+          <li>Lượt thuật ngữ đã gặp khi train: Dev <code>55,6%</code>, C1 chỉ <code>18,6%</code>. Đây là nền dữ liệu cho cơ chế lệch miền thứ nhất ở khối 02.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="strip mt-12">
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E5: LifeMate Kit v3.2.0, public lệch ở mức app, không ở âm học</span>
+          <span class="muted">Train 1.545 &bull; Public 634</span>
+        </div>
+        <div class="table-wrap">
+          <table class="eda-table">
+            <thead>
+              <tr><th>Chỉ báo</th><th>Train / held-out</th><th>Public</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Thời lượng câu p10 / p50 / p90 (s)</td><td class="num">4,19 / 6,94 / 10,64</td><td class="num">4,34 / 7,20 / 11,83</td><td><span class="tag-same">Giống</span></td></tr>
+              <tr><td>SNR proxy, trung vị (dB)</td><td class="num">39,6</td><td class="num">39,3</td><td><span class="tag-same">Giống</span></td></tr>
+              <tr><td>Bất đồng gốc &harr; FT (WER chéo, TB / p50)</td><td class="num">0,136 / 0,115</td><td class="num">0,132 / 0,111</td><td><span class="tag-same">Giống</span></td></tr>
+              <tr><td>App trong catalog</td><td class="num">46</td><td class="num">36 (11 chưa có ở train)</td><td><span class="tag-diff">Lệch</span></td></tr>
+              <tr><td>Mẫu cài &ge;1 app mới</td><td class="num">&mdash;</td><td class="num">410/634 (64,7%)</td><td><span class="tag-diff">Lệch</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Held-out 300 mẫu = 957 câu (300 lượt cuối + 657 lượt history)</span>
+          <span class="pill">Lượt cuối: 111/300 có tiếng Anh &bull; 44/300 có chữ số</span>
+          <span class="pill warn">App chỉ có ở public: ecommerce, stocks, parking, translator&hellip; (11)</span>
+          <span class="pill">21 app của train không xuất hiện ở public</span>
+        </div>
+      </div>
+
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ E6: Tỷ lệ token ngoài từ vựng train (OOV)</span>
+          <span class="muted">1.880 âm tiết</span>
+        </div>
+        <svg viewBox="0 0 420 230" role="img" aria-label="Tỷ lệ token ngoài từ vựng train theo nhóm mẫu và theo tập">
+          <text x="10" y="14" font-size="10.5" font-weight="700" fill="var(--ink)">Public: OOV đầu ra của Gipformer gốc</text>
+          <text x="10" y="38" font-size="10" fill="var(--vermilion)" font-weight="700">&ge;1 app mới (410 mẫu)</text>
+          <rect x="150" y="27" width="203.3" height="15" rx="3" fill="var(--fill-vermilion)"/>
+          <text x="359" y="38" font-size="10" font-weight="700" fill="var(--vermilion)" class="mono">4,62%</text>
+          <text x="10" y="60" font-size="10" fill="var(--ink-2)">Chỉ app cũ (còn lại)</text>
+          <rect x="150" y="49" width="85.8" height="15" rx="3" fill="var(--fill-slate)"/>
+          <text x="242" y="60" font-size="10" fill="var(--ink-2)" class="mono">1,95%</text>
+          <text x="300" y="60" font-size="11" font-weight="700" fill="var(--vermilion)">gấp 2,4 lần</text>
+
+          <line x1="10" y1="76" x2="410" y2="76" stroke="var(--line)"/>
+          <text x="10" y="94" font-size="10.5" font-weight="700" fill="var(--ink)">OOV đầu ra: gốc &rarr; FT (FT ra ít từ lạ hơn ở mọi tập)</text>
+
+          <!-- axis: x = 130 + 14*p, p in 0..18 -->
+          <line x1="130" y1="104" x2="130" y2="196" stroke="var(--line-strong)"/>
+          <line x1="200" y1="104" x2="200" y2="196" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="270" y1="104" x2="270" y2="196" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="340" y1="104" x2="340" y2="196" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="130" y1="196" x2="382" y2="196" stroke="var(--line-strong)"/>
+          <text x="130" y="207" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">0</text>
+          <text x="200" y="207" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">5</text>
+          <text x="270" y="207" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">10</text>
+          <text x="340" y="207" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">15%</text>
+
+          <!-- Held-out: 2.57 -> 1.49 -->
+          <text x="10" y="120" font-size="10" fill="var(--ink-2)">Held-out kit</text>
+          <line x1="150.9" y1="116" x2="166" y2="116" stroke="var(--line-strong)" stroke-width="2"/>
+          <circle cx="166" cy="116" r="4.2" fill="var(--bg-elev)" stroke="var(--fill-slate)" stroke-width="2"/>
+          <circle cx="150.9" cy="116" r="4.2" fill="var(--fill-teal)"/>
+          <text x="174" y="120" font-size="9.5" fill="var(--ink-2)" class="mono">2,57 &rarr; 1,49</text>
+
+          <!-- Public: 3.65 -> 2.23 -->
+          <text x="10" y="142" font-size="10" fill="var(--ink-2)">Public</text>
+          <line x1="161.2" y1="138" x2="181.1" y2="138" stroke="var(--line-strong)" stroke-width="2"/>
+          <circle cx="181.1" cy="138" r="4.2" fill="var(--bg-elev)" stroke="var(--fill-slate)" stroke-width="2"/>
+          <circle cx="161.2" cy="138" r="4.2" fill="var(--fill-teal)"/>
+          <text x="189" y="142" font-size="9.5" fill="var(--ink-2)" class="mono">3,65 &rarr; 2,23</text>
+
+          <!-- VietMed: 12.57 -> 11.77 -->
+          <text x="10" y="164" font-size="10" fill="var(--ink-2)">VietMed</text>
+          <line x1="294.8" y1="160" x2="306" y2="160" stroke="var(--line-strong)" stroke-width="2"/>
+          <circle cx="306" cy="160" r="4.2" fill="var(--bg-elev)" stroke="var(--fill-slate)" stroke-width="2"/>
+          <circle cx="294.8" cy="160" r="4.2" fill="var(--fill-teal)"/>
+          <text x="286" y="164" text-anchor="end" font-size="9.5" fill="var(--ink-2)" class="mono">12,57 &rarr; 11,77</text>
+
+          <!-- FLEURS: 17.44 -> 16.68 -->
+          <text x="10" y="186" font-size="10" fill="var(--ink-2)">FLEURS vi</text>
+          <line x1="363.5" y1="182" x2="374.2" y2="182" stroke="var(--line-strong)" stroke-width="2"/>
+          <circle cx="374.2" cy="182" r="4.2" fill="var(--bg-elev)" stroke="var(--fill-slate)" stroke-width="2"/>
+          <circle cx="363.5" cy="182" r="4.2" fill="var(--fill-teal)"/>
+          <text x="355" y="186" text-anchor="end" font-size="9.5" fill="var(--ink-2)" class="mono">17,44 &rarr; 16,68</text>
+
+          <!-- Legend -->
+          <circle cx="136" cy="222" r="4" fill="var(--bg-elev)" stroke="var(--fill-slate)" stroke-width="2"/>
+          <text x="144" y="226" font-size="9.5" fill="var(--ink-2)">Gipformer gốc</text>
+          <circle cx="230" cy="222" r="4" fill="var(--fill-teal)"/>
+          <text x="238" y="226" font-size="9.5" fill="var(--ink-2)">Fine-tune trên kit</text>
+        </svg>
+        <div class="svg-note">OOV = token đầu ra nằm ngoài 1.880 âm tiết (sau chuẩn hóa) của 1.245 mẫu train ngoài held-out. Ngoài miền, việc ra ít từ lạ đi kèm WER tăng; giả thuyết là FT ưu tiên từ quen của kit.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 02 -->
+  <section class="band" id="b2" data-group="part1">
+    <div class="band-head">
+      <h2 class="band-title"><span class="band-tag">02</span>Phần I &mdash; VietNote trên GIPBench: Cơ chế Fine-tune, Ảo giác Metric &amp; Hybrid</h2>
+      <span class="band-sub">Zipformer-78M Streaming &bull; Upper FT + WiSE-FT (0,65/0,35) &bull; Offline FP32 (95% bootstrap 1.000 mẫu)</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- SVG 2: S/D/I Breakdown -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ 1: Vì sao CS-WER giảm nhưng Term Recall tụt trên C1?</span>
+          <span class="muted">Offline FP32</span>
+        </div>
+        <svg viewBox="0 0 480 240" role="img" aria-label="Phân rã S, D, I trên Dev và C1">
+          <!-- Axes -->
+          <line x1="50" y1="28" x2="50" y2="158" stroke="var(--line-strong)"/>
+          <line x1="50" y1="158" x2="462" y2="158" stroke="var(--line-strong)"/>
+          <text x="44" y="161" text-anchor="end" font-size="10" fill="var(--muted)" class="mono">0%</text>
+          <text x="44" y="106" text-anchor="end" font-size="10" fill="var(--muted)" class="mono">30%</text>
+          <text x="44" y="51" text-anchor="end" font-size="10" fill="var(--muted)" class="mono">60%</text>
+          <line x1="50" y1="103" x2="462" y2="103" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="50" y1="48" x2="462" y2="48" stroke="var(--line)" stroke-dasharray="3 3"/>
+
+          <!-- Legend -->
+          <rect x="56" y="8" width="10" height="10" rx="2" fill="var(--fill-vermilion)"/>
+          <text x="70" y="17" font-size="10.5" fill="var(--ink-2)">Thay thế (S)</text>
+          <rect x="148" y="8" width="10" height="10" rx="2" fill="var(--fill-amber)"/>
+          <text x="162" y="17" font-size="10.5" fill="var(--ink-2)">Xóa (D)</text>
+          <rect x="218" y="8" width="10" height="10" rx="2" fill="var(--fill-insert)"/>
+          <text x="232" y="17" font-size="10.5" fill="var(--ink-2)">Chèn (I)</text>
+
+          <!-- DEV group -->
+          <text x="128" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="var(--indigo)">Dev (323 câu &bull; 550 EN)</text>
+          <!-- Dev Base: 39.09% -> 72px (S=32, D=3, I=37) -->
+          <rect x="74" y="126" width="46" height="32" fill="var(--fill-vermilion)"/>
+          <rect x="74" y="123" width="46" height="3" fill="var(--fill-amber)"/>
+          <rect x="74" y="86" width="46" height="37" fill="var(--fill-insert)"/>
+          <text x="97" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" class="mono">39,09%</text>
+          <text x="97" y="109" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-insert)" class="mono">I=110</text>
+          <text x="97" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF" class="mono">S=97</text>
+          <text x="97" y="186" text-anchor="middle" font-size="9.5" fill="var(--muted)">Base (Rec 80,48%)</text>
+
+          <!-- Dev Upper FT: 25.45% -> 47px (S=22, D=3, I=22) -->
+          <rect x="136" y="136" width="46" height="22" fill="var(--fill-vermilion)"/>
+          <rect x="136" y="133" width="46" height="3" fill="var(--fill-amber)"/>
+          <rect x="136" y="111" width="46" height="22" fill="var(--fill-insert)"/>
+          <text x="159" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--teal)" class="mono">25,45%</text>
+          <text x="159" y="125" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink-insert)" class="mono">I=65</text>
+          <text x="159" y="151" text-anchor="middle" font-size="9" font-weight="700" fill="#FFF" class="mono">S=66</text>
+          <text x="159" y="186" text-anchor="middle" font-size="9.5" fill="var(--teal)">Upper (Rec 86,45%)</text>
+
+          <!-- Dev delta pill -->
+          <rect x="115" y="42" width="102" height="20" rx="5" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="166" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="var(--teal)" class="mono">Δ −13,64 | Rec +5,98</text>
+
+          <!-- Divider -->
+          <line x1="234" y1="34" x2="234" y2="178" stroke="var(--line)" stroke-dasharray="4 3"/>
+
+          <!-- C1 group -->
+          <text x="348" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="var(--vermilion)">C1 đa miền (1.260 câu &bull; 2.918 EN)</text>
+          <!-- C1 Base: 54.59% -> 101px (S=65, D=10, I=26) -->
+          <rect x="272" y="93" width="52" height="65" fill="var(--fill-vermilion)"/>
+          <rect x="272" y="83" width="52" height="10" fill="var(--fill-amber)"/>
+          <rect x="272" y="57" width="52" height="26" fill="var(--fill-insert)"/>
+          <text x="298" y="51" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)" class="mono">54,59%</text>
+          <text x="298" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-insert)" class="mono">I=409</text>
+          <text x="298" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF" class="mono">S=1.029</text>
+          <text x="298" y="186" text-anchor="middle" font-size="9.5" fill="var(--muted)">Base (Rec 53,82%)</text>
+
+          <!-- C1 Upper FT: 53.29% -> 97px (S=64, D=12, I=21) -->
+          <rect x="352" y="94" width="52" height="64" fill="var(--fill-vermilion)"/>
+          <rect x="352" y="82" width="52" height="12" fill="var(--fill-amber)"/>
+          <rect x="352" y="61" width="52" height="21" fill="var(--fill-insert)"/>
+          <text x="378" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--vermilion)" class="mono">53,29%</text>
+          <text x="378" y="75" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink-insert)" class="mono">I=341</text>
+          <text x="378" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFF" class="mono">S=1.026</text>
+          <text x="378" y="186" text-anchor="middle" font-size="9.5" fill="var(--vermilion)">Upper (Rec 52,83%)</text>
+
+          <!-- C1 illusion callout -->
+          <rect x="252" y="25" width="214" height="20" rx="5" fill="var(--vermilion-soft)" stroke="var(--vermilion)"/>
+          <text x="359" y="38" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--vermilion)" class="mono">I −68 che giấu D +33 | S+D +1,03 | Rec −1,00</text>
+
+          <!-- Bottom Example Strip -->
+          <rect x="12" y="196" width="456" height="36" rx="7" fill="var(--bg-elev)" stroke="var(--line)"/>
+          <text x="22" y="212" font-size="10.5" font-weight="700" fill="var(--teal)">Dev trúng:</text>
+          <text x="80" y="212" font-size="10.5" fill="var(--ink-2)" class="mono">logistic &rarr; logistics &#10003;</text>
+          <text x="242" y="212" font-size="10.5" font-weight="700" fill="var(--vermilion)">C1 trượt (−21 thuật ngữ):</text>
+          <text x="22" y="226" font-size="10.5" fill="var(--muted)">CS-WER(S+D) C1 tăng 40,58% &rarr; 41,60%</text>
+          <text x="242" y="226" font-size="10.5" fill="var(--ink-2)" class="mono">code &rarr; út &#10007; &bull; online &rarr; bao lai &#10007;</text>
+        </svg>
+      </div>
+
+      <!-- SVG 3: 2D Quadrant of 9 Systems -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ 2: So sánh 9 hệ thống trên C1 (trên-phải là tối ưu)</span>
+          <span class="muted">CS-WER vs Term Recall</span>
+        </div>
+        <svg viewBox="0 0 480 240" role="img" aria-label="Biểu đồ 2D 9 hệ thống trên C1">
+          <!-- Sweet spot shade -->
+          <rect x="275" y="20" width="185" height="90" rx="6" fill="var(--teal-soft)"/>
+          <text x="454" y="33" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--teal)">Vùng tối ưu (CS-WER thấp &amp; Recall cao)</text>
+
+          <!-- Axes -->
+          <line x1="52" y1="20" x2="52" y2="198" stroke="var(--line-strong)"/>
+          <line x1="52" y1="198" x2="462" y2="198" stroke="var(--line-strong)"/>
+          <!-- Y ticks: Recall 20..66 (y=198 - (r-20)*3.8) -->
+          <text x="46" y="201" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">20%</text>
+          <text x="46" y="125" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">40%</text>
+          <text x="46" y="49" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">60%</text>
+          <line x1="52" y1="122" x2="462" y2="122" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="52" y1="46" x2="462" y2="46" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <text x="14" y="112" transform="rotate(-90 14 112)" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-2)">C1 Term Recall (&uarr;)</text>
+
+          <!-- X ticks: CS-WER 85..40 (x=52 + (85-w)*8.0) -->
+          <text x="52" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">85%</text>
+          <text x="172" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">70%</text>
+          <text x="292" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">55%</text>
+          <text x="412" y="212" text-anchor="middle" font-size="9.5" fill="var(--muted)" class="mono">40%</text>
+          <text x="258" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-2)">C1 CS-WER (&rarr; càng phải càng thấp / tốt)</text>
+
+          <!-- 9. VieGem-ASR: 82.39, 23.52 -> (73, 185) -->
+          <circle cx="73" cy="185" r="4.5" fill="var(--fill-slate)"/>
+          <text x="82" y="188" font-size="9.8" fill="var(--ink-2)">VieGem-ASR <tspan class="mono">(82,4 / 23,5)</tspan></text>
+
+          <!-- 8. Qwen3-ASR-0.6B: 74.71, 41.05 -> (134, 118) -->
+          <circle cx="134" cy="118" r="4.5" fill="var(--fill-slate)"/>
+          <text x="64" y="102" font-size="9.8" fill="var(--ink-2)">Qwen3-0.6B <tspan class="mono">(74,7 / 41,1)</tspan></text>
+          <line x1="115" y1="106" x2="131" y2="115" stroke="var(--line-strong)"/>
+
+          <!-- 7. GipFormer 1.5: 70.25, 39.57 -> (170, 124) -->
+          <circle cx="170" cy="124" r="5" fill="var(--fill-amber)"/>
+          <text x="178" y="140" font-size="9.8" font-weight="700" fill="var(--amber)">GipFormer 1.5 <tspan class="mono">(70,3 / 39,6)</tspan></text>
+          <text x="178" y="152" font-size="9" fill="var(--muted)">G0 sạch nhất: 15,21% WER</text>
+
+          <!-- Cluster ring for VietNote + Whisper (x=295..306, y=69..73) -->
+          <circle cx="300" cy="71" r="14" fill="none" stroke="var(--indigo)" stroke-dasharray="2 2"/>
+
+          <!-- 6. Whisper large-v3: 53.91, 53.59 -> (301, 70) -->
+          <circle cx="301" cy="70" r="4.5" fill="var(--fill-amber)"/>
+          <line x1="297" y1="67" x2="255" y2="41" stroke="var(--line-strong)"/>
+          <text x="252" y="42" text-anchor="end" font-size="9.5" fill="var(--amber)">Whisper-v3 (53,9/53,6; G0 27,6%)</text>
+
+          <!-- 5. VietNote Base: 54.59, 53.82 -> (295, 69) -->
+          <circle cx="295" cy="69" r="4.5" fill="var(--fill-slate)"/>
+          <line x1="290" y1="69" x2="225" y2="69" stroke="var(--line-strong)"/>
+          <text x="222" y="72" text-anchor="end" font-size="9.5" fill="var(--ink-2)">VietNote Base (54,6 / 53,8)</text>
+
+          <!-- 4. VietNote Full FT: 54.15, 53.16 -> (299, 72) -->
+          <circle cx="299" cy="72" r="4.5" fill="var(--fill-cobalt)"/>
+          <line x1="295" y1="75" x2="232" y2="92" stroke="var(--line-strong)"/>
+          <text x="229" y="95" text-anchor="end" font-size="9.5" fill="var(--cobalt)">Full FT (54,2 / 53,2; G0 17,6%)</text>
+
+          <!-- 3. VietNote Upper FT: 53.29, 52.83 -> (306, 73) -->
+          <circle cx="306" cy="73" r="5" fill="var(--fill-indigo)"/>
+          <line x1="306" y1="78" x2="316" y2="108" stroke="var(--indigo)"/>
+          <text x="316" y="120" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--indigo)">Upper FT (53,3 / 52,8)</text>
+
+          <!-- 2. Alignment fusion: 46.61, 58.76 -> (359, 51) -->
+          <circle cx="359" cy="51" r="5.5" fill="var(--fill-teal)"/>
+          <text x="369" y="61" font-size="9.8" font-weight="700" fill="var(--teal)">Align Fusion <tspan class="mono">(46,6 / 58,8)</tspan></text>
+
+          <!-- 1. LLM correction: 46.78, 61.52 -> (358, 40) -->
+          <circle cx="358" cy="40" r="5.5" fill="var(--fill-indigo)"/>
+          <text x="368" y="42" font-size="9.8" font-weight="700" fill="var(--indigo)">+GPT-4o-mini <tspan class="mono">(46,8 / 61,5)</tspan></text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-12">
+      <div class="card takeaway">
+        <h3>1. Công thức Fine-tune Nhẹ &amp; Tránh Quên</h3>
+        <ul>
+          <li><code>Upper FT (VE03-A)</code> cập nhật <code>59,29M</code>, khóa <code>18,39M</code> (embedding + enc 0–2), chạy chỉ trong <strong>3 epoch / 2.698 step</strong> trên RTX 3050 4 GiB.</li>
+          <li><code>WiSE-FT (0,65&middot;θ̄<sub>ep1</sub> + 0,35&middot;θ<sub>base</sub>)</code> cắt lỗi chèn tiếng Việt từ <code>2,00 &rarr; 0,67</code> (Full) và <code>1,33</code> (Upper), giữ Dev ở <code>25,45%</code>.</li>
+        </ul>
+      </div>
+      <div class="card takeaway vermilion">
+        <h3>2. Ba Cơ chế gây Lệch Miền trên C1</h3>
+        <ul>
+          <li><strong>Khoảng trống từ vựng:</strong> Dev khớp <code>55,6%</code> tập train vs C1 chỉ <code>18,6%</code> (<code>81,4%</code> unseen &rarr; <code>−23</code> hits). Ngay trên 85 từ dùng chung, recall tăng ở Dev (<code>90,96&rarr;93,98%</code>) nhưng giảm ở C1 (<code>79,52&rarr;77,51%</code>).</li>
+          <li><strong>Nghịch lý Y khoa (ViMedCSS):</strong> Chiếm ~50% giờ CS train nhưng làm <code>C0 CS-WER(S+D) +1,91</code> (<code>66,56&rarr;68,48%</code>) &amp; <code>VietMed SyER +0,35</code> do khác chuẩn gán nhãn trên <code>339/658</code> câu C0.</li>
+          <li><strong>GigaSpeech2 (2.857 token EN):</strong> CS-WER tăng <code>+8,37</code> (<code>35,00&rarr;43,37%</code>) vì token phổ thông; nhưng Full FT giúp giảm <code>SyER</code> (<code>9,67%&rarr;9,03%</code>).</li>
+        </ul>
+      </div>
+      <div class="card takeaway teal">
+        <h3>3. Đánh đổi của Hệ Lai (Hybrid Fusion)</h3>
+        <ul>
+          <li><strong>Alignment Fusion (Full FT + Whisper)</strong> hạ C1 CS-WER xuống <code>46,61%</code>, C1 WER <code>24,13%</code>, tách cụm <code>C0 = 67,53%</code>, GigaSpeech2 <code>8,33%</code>.</li>
+          <li><strong>LLM Correction (+GPT-4o-mini)</strong> đẩy Term recall lên <code>61,52%</code> (cao nhất), C1 WER <code>23,87%</code>.</li>
+          <li><strong>Đánh đổi thực tế:</strong> Trên tiếng Việt thuần G0, Alignment Fusion làm tăng chèn nhầm kiểu tiếng Anh (<code>3,19 &rarr; 4,51 / 100</code> câu) và tăng <code>VietMed SyER</code> (<code>13,77% &rarr; 14,50%</code>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 03 -->
+  <section class="band" id="b3" data-group="part2">
+    <div class="band-head">
+      <h2 class="band-title"><span class="band-tag teal">03</span>Phần II &mdash; LifeMate (ZAIC 2026): Kiến trúc, Nội suy ONNX, Nút thắt R-GAP &amp; Ablation</h2>
+      <span class="band-sub">Kit v3.2.0 (1.545 train / 634 public) &bull; Tách bạch số đo <code>DEV_ONLY</code> với benchmark offline chính thức</span>
+    </div>
+
+    <div class="strip">
+      <div class="card">
+        <h3>Kiến trúc 2 Pipeline &amp; Kiểm chứng Kỹ thuật (MVP-0 &rarr; MVP-5)</h3>
+        <p><strong>Pipeline A (Speech)</strong> (Gipformer 68M + ADR-0007 alternate readings) &rarr; <strong>Integration</strong> (điều phối, <code>1 ToolEnv</code>/mẫu, không reset) &rarr; <strong>Pipeline B (Agent)</strong> (K1/K2/K3 + B-27 + R1). Ràng buộc BTC: <code>&lt;6B</code> tổng, <code>&lt;5B</code> LLM, <code>&le;16.384</code> ctx, <code>&le;30s</code>/mẫu, <code>100%</code> offline (máy chấm RTX 5090 32 GB / CUDA 13.2).</p>
+        <div class="pill-row">
+          <span class="pill">546 tests passed (+3 skip)</span>
+          <span class="pill">93 thực nghiệm (registry)</span>
+          <span class="pill win">Docker MVP-5: zac2026-lifemate:v1</span>
+          <span class="pill">11,88 GB &bull; ~4,09B (Gipformer + Qwen3-4B BF16)</span>
+          <span class="pill warn">Cần verify BF16 + &le;30s trên GPU &ge;24 GB</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Điểm số: Đường Phát triển vs Đường Offline Chính thức</h3>
+        <p>Bộ chấm nội suy <code>leaderboard_fit_v1</code> giảm sai số khớp bảng xếp hạng từ <code>−8,56</code> (công thức thô) xuống còn <code>−0,59</code> (<code>UNVERIFIED</code>: bỏ qua lệnh <code>read</code>, chấm khóa gold / <code>state_hash</code>).</p>
+        <div class="pill-row">
+          <span class="pill dev">DEV_ONLY (gpt-4.1-mini): 34,64 &rarr; 41,61 &rarr; 47,12 &rarr; 52,07 ★ &rarr; 51,52</span>
+          <span class="pill">Mốc Offline Local (02/11): 16,53</span>
+          <span class="pill">Docker upload: 22:43 (16/11), MD5 f82373b1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- SVG 4: Interactive WiSE-FT ONNX -->
+      <div class="svg-frame">
+        <div class="alpha-bar">
+          <span style="font-size:12.5px;font-weight:700;">Biểu đồ 3: Nội suy WiSE-FT ONNX (xấp xỉ trên 717+4+2 tensors)</span>
+          <div class="alpha-btns" id="alphaButtons">
+            <button class="alpha-btn" data-alpha="0" type="button">&alpha;=0</button>
+            <button class="alpha-btn" data-alpha="0.3" type="button">0,3</button>
+            <button class="alpha-btn active" data-alpha="0.5" type="button">0,5 ★</button>
+            <button class="alpha-btn" data-alpha="0.7" type="button">0,7</button>
+            <button class="alpha-btn" data-alpha="1" type="button">1,0</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 480 220" role="img" aria-label="Đường cong đánh đổi WiSE-FT ONNX theo alpha">
+          <!-- Sweet zone -->
+          <rect x="218" y="24" width="52" height="164" rx="5" fill="var(--teal-soft)"/>
+          <text x="244" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--teal)">Vùng đạt Gate</text>
+
+          <!-- Axes (WER 8..18 -> y=188-(w-8)*15.6) -->
+          <line x1="52" y1="24" x2="52" y2="188" stroke="var(--line-strong)"/>
+          <line x1="52" y1="188" x2="454" y2="188" stroke="var(--line-strong)"/>
+          <text x="46" y="191" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">8%</text>
+          <text x="46" y="129" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">12%</text>
+          <text x="46" y="66" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">16%</text>
+          <line x1="52" y1="126" x2="454" y2="126" stroke="var(--line)" stroke-dasharray="3 3"/>
+          <line x1="52" y1="63" x2="454" y2="63" stroke="var(--line)" stroke-dasharray="3 3"/>
+
+          <!-- Active alpha vertical guide -->
+          <line id="alphaMarkerLine" x1="244" y1="24" x2="244" y2="188" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="4 2"/>
+
+          <!-- Held-out 957 (indigo): 17.00(48) -> 11.93(127) -> 10.09(155) -> 8.90(174) -> 8.74(176) -->
+          <polyline fill="none" stroke="var(--fill-indigo)" stroke-width="2.6" points="68,48 152,127 244,155 336,174 428,176"/>
+          <circle cx="68" cy="48" r="4" fill="var(--fill-indigo)"/>
+          <circle cx="152" cy="127" r="4" fill="var(--fill-indigo)"/>
+          <circle cx="244" cy="155" r="5" fill="var(--fill-indigo)"/>
+          <circle cx="336" cy="174" r="4" fill="var(--fill-indigo)"/>
+          <circle cx="428" cy="176" r="4" fill="var(--fill-indigo)"/>
+          <text x="76" y="46" font-size="9.8" font-weight="700" fill="var(--indigo)">Held-out (957): 17,00 &rarr; 10,09 &rarr; 8,74%</text>
+
+          <!-- VietMed 3437 (vermilion): 12.19(123) -> 12.24(122) -> 12.55(117) -> 13.26(106) -> 15.39(73) -->
+          <polyline fill="none" stroke="var(--fill-vermilion)" stroke-width="2.4" points="68,123 152,122 244,117 336,106 428,73"/>
+          <circle cx="68" cy="123" r="3.8" fill="var(--fill-vermilion)"/>
+          <circle cx="152" cy="122" r="3.8" fill="var(--fill-vermilion)"/>
+          <circle cx="244" cy="117" r="4.5" fill="var(--fill-vermilion)"/>
+          <circle cx="336" cy="106" r="3.8" fill="var(--fill-vermilion)"/>
+          <circle cx="428" cy="73" r="4.2" fill="var(--fill-vermilion)"/>
+          <text x="424" y="65" text-anchor="end" font-size="9.8" font-weight="700" fill="var(--vermilion)">VietMed OOD: 12,19 &rarr; 15,39% (+3,20)</text>
+
+          <!-- FLEURS 857 (amber): 8.80(176) -> 8.82(175) -> 9.05(172) -> 9.66(162) -> 11.47(134) -->
+          <polyline fill="none" stroke="var(--fill-amber)" stroke-width="2.2" stroke-dasharray="5 3" points="68,176 152,175 244,172 336,162 428,134"/>
+          <circle cx="68" cy="176" r="3.5" fill="var(--fill-amber)"/>
+          <circle cx="152" cy="175" r="3.5" fill="var(--fill-amber)"/>
+          <circle cx="244" cy="172" r="4" fill="var(--fill-amber)"/>
+          <circle cx="336" cy="162" r="3.5" fill="var(--fill-amber)"/>
+          <circle cx="428" cy="134" r="3.8" fill="var(--fill-amber)"/>
+          <text x="424" y="126" text-anchor="end" font-size="9.5" fill="var(--amber)">FLEURS OOD: 8,80 &rarr; 11,47% (+2,67)</text>
+
+          <!-- X labels -->
+          <text x="68" y="203" text-anchor="middle" font-size="10" fill="var(--muted)" class="mono">0 (Base)</text>
+          <text x="152" y="203" text-anchor="middle" font-size="10" fill="var(--muted)" class="mono">0,3</text>
+          <text x="244" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--teal)" class="mono">0,5 ★</text>
+          <text x="336" y="203" text-anchor="middle" font-size="10" fill="var(--muted)" class="mono">0,7</text>
+          <text x="428" y="203" text-anchor="middle" font-size="10" fill="var(--vermilion)" class="mono">1,0 (FT)</text>
+        </svg>
+        <div class="alpha-readout">
+          <div><span class="muted">Held-out (957)</span><strong id="alphaInDom">10,09% (giữ ~84% lợi ích)</strong></div>
+          <div><span class="muted">FLEURS / VietMed OOD</span><strong id="alphaOutDom">9,05 (+0,25) / 12,55 (+0,36)</strong></div>
+          <div><span class="muted">Trạng thái Gate</span><strong id="alphaGate" style="color:var(--teal);">ĐẠT (&le;+0,5 OOD &amp; &ge;70% gain)</strong></div>
+        </div>
+        <div class="svg-note">Cơ chế vỡ OOD khi &alpha;=1,0 (~78% lỗi thay thế): mô hình co về từ vựng train 1.880 từ, trong khi Public có <code>11/36</code> app mới (<code>64,7%</code> mẫu, OOV <code>2,4×</code>). Lưu ý: <code>onnx_interpolate.py</code> (L2 <code>0,9%</code>, <code>α=0</code> byte-exact <code>652c6a7d…</code>) là xấp xỉ kỹ thuật.</div>
+      </div>
+
+      <!-- SVG 5: R-GAP + Read -> Stop -->
+      <div class="svg-frame">
+        <div class="svg-cap">
+          <span>Biểu đồ 4: Nút thắt R-GAP (300 held-out) &amp; Cơ chế lỗi Read&rarr;Stop</span>
+          <span class="muted">PROXY_LEADERBOARD_FIT_V1</span>
+        </div>
+        <svg viewBox="0 0 480 220" role="img" aria-label="Biểu đồ R-GAP và cơ chế read rồi stop">
+          <!-- Top: R-GAP bars (max 60 = 260px) -->
+          <text x="14" y="20" font-size="10.5" font-weight="700" fill="var(--ink)">So sánh năng lực B Agent trên cùng ASR đầu vào</text>
+
+          <text x="12" y="47" font-size="10.5" fill="var(--ink-2)">Qwen3-4B (nền)</text>
+          <rect x="132" y="34" width="146" height="18" rx="4" fill="var(--fill-slate)"/>
+          <text x="284" y="47" font-size="10.5" font-weight="700" fill="var(--ink)" class="mono">33,83</text>
+
+          <text x="12" y="73" font-size="10.5" fill="var(--teal)" font-weight="700">Qwen3.5-4B</text>
+          <rect x="132" y="60" width="179" height="18" rx="4" fill="var(--fill-teal)"/>
+          <text x="317" y="73" font-size="10.5" font-weight="700" fill="var(--teal)" class="mono">41,32 (+7,49)</text>
+
+          <text x="12" y="99" font-size="10.5" fill="var(--indigo)" font-weight="700">gpt-4o-mini (trần)</text>
+          <rect x="132" y="86" width="232" height="18" rx="4" fill="var(--fill-indigo)"/>
+          <text x="370" y="99" font-size="10.5" font-weight="700" fill="var(--indigo)" class="mono">53,67 (+19,84)</text>
+
+          <!-- Headroom comparison badge -->
+          <rect x="12" y="114" width="456" height="26" rx="6" fill="var(--indigo-soft)" stroke="var(--indigo)"/>
+          <text x="240" y="131" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--indigo)">Dư địa LLM (<tspan class="mono">+19,84</tspan>) lớn gấp <tspan class="mono">3,5×</tspan> dư địa ASR&rarr;Oracle (<tspan class="mono">+5,72</tspan>)</text>
+
+          <!-- Bottom: 3-step failure flow -->
+          <text x="14" y="158" font-size="10.5" font-weight="700" fill="var(--vermilion)">Lỗi #1 của Qwen3-4B: Đọc trạng thái rồi dừng sớm không ghi</text>
+
+          <rect x="12" y="166" width="136" height="46" rx="7" fill="var(--bg-elev)" stroke="var(--line-strong)"/>
+          <text x="80" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">1. LLM gọi read</text>
+          <text x="80" y="201" text-anchor="middle" font-size="9.8" fill="var(--muted)" class="mono">44/300 mẫu (33/44 OK)</text>
+
+          <path d="M150,189 L168,189" stroke="var(--vermilion)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+          <rect x="170" y="166" width="140" height="46" rx="7" fill="var(--bg-elev)" stroke="var(--vermilion)"/>
+          <text x="240" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--vermilion)">2. Dừng / bỏ write</text>
+          <text x="240" y="201" text-anchor="middle" font-size="9.8" fill="var(--muted)">Không thực thi thao tác</text>
+
+          <path d="M312,189 L330,189" stroke="var(--vermilion)" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+          <rect x="332" y="166" width="136" height="46" rx="7" fill="var(--vermilion-soft)" stroke="var(--vermilion)"/>
+          <text x="400" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--vermilion)" class="mono">−14,67 điểm mất</text>
+          <text x="400" y="201" text-anchor="middle" font-size="9.8" fill="var(--ink-2)">Chiếm 13,00đ R-GAP; ask 36,6%</text>
+        </svg>
+        <div class="svg-note">Ask recall nói chung mới đạt <code>29–46%</code> (Qwen3-4B: <code>36,6%</code>), xác nhận nút thắt lớn nhất nằm ở suy luận Agent hơn là ASR.</div>
+      </div>
+    </div>
+
+    <!-- SVG 6: Tornado Diverging Chart -->
+    <div class="svg-frame mt-12">
+      <div class="svg-cap">
+        <span>Biểu đồ 5: Kỷ luật Ablation &mdash; 8 Cải tiến Giữ lại vs 11 Thử nghiệm Loại bỏ</span>
+        <span class="muted">Giữ chỉ khi cải thiện thật trên kiểm chứng nội bộ</span>
+      </div>
+      <svg viewBox="0 0 920 272" role="img" aria-label="Biểu đồ rẽ đôi 8 cải tiến giữ lại và 11 thử nghiệm loại bỏ">
+        <!-- Headers -->
+        <rect x="16" y="8" width="424" height="22" rx="5" fill="var(--vermilion-soft)"/>
+        <text x="228" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="var(--vermilion)">11 THỬ NGHIỆM ĐÃ LOẠI BỎ (Tụt điểm hoặc không đạt cổng)</text>
+        <rect x="480" y="8" width="424" height="22" rx="5" fill="var(--emerald-soft)"/>
+        <text x="692" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emerald)">8 CẢI TIẾN GIỮ LẠI (Xác nhận dương, đưa vào hệ thống)</text>
+
+        <!-- Center divider -->
+        <line x1="460" y1="8" x2="460" y2="262" stroke="var(--line-strong)" stroke-width="1.5"/>
+
+        <!-- LEFT: 11 Dropped rows (y = 42 + i*20, scale max 12 = 170px, bar anchor right x=442) -->
+        <!-- 1. completeness -2.85 -->
+        <text x="18" y="49" font-size="10" fill="var(--ink-2)">completeness_hint</text>
+        <rect x="380" y="38" width="62" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="374" y="49" text-anchor="end" font-size="9.8" font-weight="700" fill="var(--vermilion)" class="mono">−2,85</text>
+
+        <!-- 2. name_rec -1.65 -->
+        <text x="18" y="69" font-size="10" fill="var(--ink-2)">name_recognition prompt</text>
+        <rect x="406" y="58" width="36" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="400" y="69" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−1,65</text>
+
+        <!-- 3. VietASR FT2 -1.58 -->
+        <text x="18" y="89" font-size="10" fill="var(--ink-2)">VietASR FT2 (thay Gip FT)</text>
+        <rect x="408" y="78" width="34" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="402" y="89" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−1,58</text>
+
+        <!-- 4. lean_calls -1.11 -->
+        <text x="18" y="109" font-size="10" fill="var(--ink-2)">lean_calls (cắt context)</text>
+        <rect x="418" y="98" width="24" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="412" y="109" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−1,11</text>
+
+        <!-- 5. K2' -0.99 -->
+        <text x="18" y="129" font-size="10" fill="var(--ink-2)">K2′ state_read</text>
+        <rect x="421" y="118" width="21" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="415" y="129" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−0,99</text>
+
+        <!-- 6. task_list -0.74 -->
+        <text x="18" y="149" font-size="10" fill="var(--ink-2)">task_list prompt</text>
+        <rect x="426" y="138" width="16" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="420" y="149" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−0,74</text>
+
+        <!-- 7. hotwords -0.61 -->
+        <text x="18" y="169" font-size="10" fill="var(--ink-2)">hotwords bias ASR</text>
+        <rect x="429" y="158" width="13" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="423" y="169" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−0,61</text>
+
+        <!-- 8. B-20 -0.52 -->
+        <text x="18" y="189" font-size="10" fill="var(--ink-2)">B-20 intent_guide</text>
+        <rect x="431" y="178" width="11" height="13" rx="3" fill="var(--fill-vermilion)"/>
+        <text x="425" y="189" text-anchor="end" font-size="9.8" fill="var(--vermilion)" class="mono">−0,52</text>
+
+        <!-- 9. B-15/B-25 nudge 0.00/-0.33 -->
+        <text x="18" y="209" font-size="10" fill="var(--ink-2)">B-15 / B-25 retry nudge</text>
+        <rect x="435" y="198" width="7" height="13" rx="2" fill="var(--fill-slate)"/>
+        <text x="429" y="209" text-anchor="end" font-size="9.5" fill="var(--muted)" class="mono">0,00 / −0,33</text>
+
+        <!-- 10. K3 +0.16 extra writes -->
+        <text x="18" y="229" font-size="10" fill="var(--ink-2)">K3 verifier (ghi thừa +47)</text>
+        <rect x="436" y="218" width="6" height="13" rx="2" fill="var(--fill-amber)"/>
+        <text x="430" y="229" text-anchor="end" font-size="9.5" fill="var(--amber)" class="mono">+0,16 (rủi ro ghi)</text>
+
+        <!-- 11. K5 G0=0 & H2 DSP -->
+        <text x="18" y="249" font-size="10" fill="var(--ink-2)">K5 (G0=0) &amp; H2 DSP audio</text>
+        <rect x="436" y="238" width="6" height="13" rx="2" fill="var(--fill-slate)"/>
+        <text x="430" y="249" text-anchor="end" font-size="9.5" fill="var(--muted)">Không cải thiện (loại)</text>
+
+        <!-- RIGHT: 8 Kept rows (y = 44 + i*26, bar anchor left x=480, scale 10.83 = 180px => ~16.6 px/pt) -->
+        <!-- 1. R1 +10.83 -->
+        <rect x="480" y="40" width="180" height="16" rx="4" fill="var(--fill-teal)"/>
+        <text x="666" y="52" font-size="10.2" font-weight="700" fill="var(--teal)" class="mono">+10,83</text>
+        <text x="720" y="52" font-size="10.2" fill="var(--ink)">R1 (B Agent chính xác hóa tên &amp; slot)</text>
+
+        <!-- 2. B-27 +5.94 fit -->
+        <rect x="480" y="66" width="99" height="16" rx="4" fill="var(--fill-indigo)"/>
+        <text x="585" y="78" font-size="10.2" font-weight="700" fill="var(--indigo)" class="mono">+5,94 fit</text>
+        <text x="652" y="78" font-size="10.2" fill="var(--ink)">B-27 (Nắn tham số read/write cho 4B)</text>
+
+        <!-- 3. ADR-0007 +5.89 -->
+        <rect x="480" y="92" width="98" height="16" rx="4" fill="var(--fill-teal)"/>
+        <text x="584" y="104" font-size="10.2" font-weight="700" fill="var(--teal)" class="mono">+5,89</text>
+        <text x="652" y="104" font-size="10.2" fill="var(--ink)">ADR-0007 (Giữ top-k alternate readings)</text>
+
+        <!-- 4. Gip FT +5.85 -> wise05 -->
+        <rect x="480" y="118" width="97" height="16" rx="4" fill="var(--fill-indigo)"/>
+        <text x="583" y="130" font-size="10.2" font-weight="700" fill="var(--indigo)" class="mono">+5,85</text>
+        <text x="652" y="130" font-size="10.2" fill="var(--ink)">Gipformer FT &rarr; trộn WiSE-FT α=0,5</text>
+
+        <!-- 5. ask_on_namesake +5.60 -->
+        <rect x="480" y="144" width="93" height="16" rx="4" fill="var(--fill-teal)"/>
+        <text x="579" y="156" font-size="10.2" font-weight="700" fill="var(--teal)" class="mono">+5,60</text>
+        <text x="652" y="156" font-size="10.2" fill="var(--ink)">ask_on_namesake (Hỏi khi trùng tên)</text>
+
+        <!-- 6. H1c +3.28 -->
+        <rect x="480" y="170" width="55" height="16" rx="4" fill="var(--fill-cobalt)"/>
+        <text x="541" y="182" font-size="10.2" font-weight="700" fill="var(--cobalt)" class="mono">+3,28</text>
+        <text x="652" y="182" font-size="10.2" fill="var(--ink)">H1c (Chuẩn hóa bảo toàn số/tên)</text>
+
+        <!-- 7. B-23 +2.42 fit -->
+        <rect x="480" y="196" width="40" height="16" rx="4" fill="var(--fill-cobalt)"/>
+        <text x="526" y="208" font-size="10.2" font-weight="700" fill="var(--cobalt)" class="mono">+2,42 fit</text>
+        <text x="652" y="208" font-size="10.2" fill="var(--ink)">B-23 (Rà lại đối số trước ToolEnv)</text>
+
+        <!-- 8. B-18 +0.78 -->
+        <rect x="480" y="222" width="14" height="16" rx="3" fill="var(--fill-cobalt)"/>
+        <text x="500" y="234" font-size="10.2" font-weight="700" fill="var(--cobalt)" class="mono">+0,78</text>
+        <text x="652" y="234" font-size="10.2" fill="var(--ink)">B-18 (Sửa regression phân giải intent)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- BAND 04: 6 FINAL INSIGHTS -->
+  <section class="band" id="b4" data-group="insight">
+    <div class="band-head">
+      <h2 class="band-title"><span class="band-tag emerald">04</span>6 Insight Cốt lõi &amp; Hành động Tiếp theo</h2>
+      <span class="band-sub">Đúc kết chiến lược cho cả VietNote ASR &amp; LifeMate Offline Agent</span>
+    </div>
+
+    <div class="grid-3">
+      <article class="insight-card c-vermilion">
+        <div>
+          <div class="insight-num">INSIGHT 01 &bull; VIETNOTE / METRIC</div>
+          <h3 class="insight-title">CS-WER tổng hợp dễ đánh lừa: I giảm che lấp S+D tăng</h3>
+          <p class="insight-body">
+            Trên Dev lỗi giảm sâu, nhưng trên C1 đa miền, mức giảm <code>−68</code> lỗi chèn che giấu việc thay thế &amp; xóa tăng thêm <code>+30</code>, làm Term recall thực tế tụt xuống.
+          </p>
+        </div>
+        <div class="insight-proof">Dev: −13,64 | C1: CS-WER −1,30 nhưng S+D +1,03 &amp; Rec −1,00</div>
+      </article>
+
+      <article class="insight-card c-amber">
+        <div>
+          <div class="insight-num">INSIGHT 02 &bull; VIETNOTE / DỮ LIỆU</div>
+          <h3 class="insight-title">Chất lượng &amp; độ khớp từ vựng thắng kích thước dữ liệu thuần</h3>
+          <p class="insight-body">
+            Tập train chỉ phủ <code>18,6%</code> thuật ngữ C1; dữ liệu y khoa ViMedCSS chiếm nửa tập CS nhưng khác chuẩn nhãn trên <code>339/658</code> câu C0, kéo lùi kết quả y khoa.
+          </p>
+        </div>
+        <div class="insight-proof">85 từ chung: Dev 90,96&rarr;93,98% vs C1 79,52&rarr;77,51% | C0 +1,91</div>
+      </article>
+
+      <article class="insight-card c-indigo">
+        <div>
+          <div class="insight-num">INSIGHT 03 &bull; VIETNOTE / KIẾN TRÚC</div>
+          <h3 class="insight-title">Hybrid Fusion cứu thuật ngữ tốt nhưng đánh đổi tiếng Việt thuần</h3>
+          <p class="insight-body">
+            Kết hợp Full FT + Whisper (hoặc + GPT-4o-mini) giải quyết mạnh bài toán OOV đa miền, đổi lại làm tăng tỷ lệ chèn nhầm từ giống tiếng Anh trên G0 thuần Việt.
+          </p>
+        </div>
+        <div class="insight-proof">Fusion: CS-WER 46,61% | LLM: Rec 61,52% | G0 ins 3,19&rarr;4,51</div>
+      </article>
+
+      <article class="insight-card c-teal">
+        <div>
+          <div class="insight-num">INSIGHT 04 &bull; LIFEMATE / ASR</div>
+          <h3 class="insight-title">WiSE-FT ONNX α=0,5 là điểm cân bằng OOD bắt buộc</h3>
+          <p class="insight-body">
+            Fine-tune 100% (<code>α=1</code>) khiến ASR co cụm về 1.880 từ train và gãy trước 64,7% mẫu có app mới trên Public; <code>α=0,5</code> giữ phần lớn lợi ích mà gần như không hại OOD.
+          </p>
+        </div>
+        <div class="insight-proof">α=0,5: Held-out 10,09% (giữ ~84% gain) | OOD +0,25 / +0,36</div>
+      </article>
+
+      <article class="insight-card c-cobalt">
+        <div>
+          <div class="insight-num">INSIGHT 05 &bull; LIFEMATE / AGENT</div>
+          <h3 class="insight-title">Nút thắt số 1 nằm ở LLM (Read&rarr;Stop &amp; Ask Recall), không phải ASR</h3>
+          <p class="insight-body">
+            Dư địa cải thiện B Agent lớn gấp <code>3,5×</code> so với đưa ASR lên Oracle. Hàng loạt mẫu đã gọi <code>read</code> thành công rồi tự dừng mà không gọi <code>write</code>.
+          </p>
+        </div>
+        <div class="insight-proof">R-GAP: LLM +19,84 vs ASR +5,72 | Read&rarr;Stop: 44/300 (−14,67 đ)</div>
+      </article>
+
+      <article class="insight-card c-emerald">
+        <div>
+          <div class="insight-num">INSIGHT 06 &bull; KỸ THUẬT &amp; BƯỚC TIẾP THEO</div>
+          <h3 class="insight-title">Chỉ giữ cải tiến qua Ablation &bull; Đích kế tiếp: Qwen3.5-4B + Timing</h3>
+          <p class="insight-body">
+            Loại bỏ thẳng 11 thay đổi thụt lùi giữ chất lượng ổn định đến Docker MVP-5. Bước tiếp theo cần đo tổ hợp mới trên phần cứng <code>&ge;24 GB</code> trước khi chốt nộp.
+          </p>
+        </div>
+        <div class="insight-proof">Next: Verify BF16 Qwen3.5-4B + wise05 + B-27 &amp; latency &le;30s/mẫu</div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("themeToggle");
+  var printBtn = document.getElementById("printBtn");
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
+  var bands = Array.prototype.slice.call(document.querySelectorAll(".band[data-group]"));
+
+  function setFilter(filter) {
+    tabBtns.forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-filter") === filter);
+    });
+    bands.forEach(function (band) {
+      var grp = band.getAttribute("data-group");
+      var show = filter === "all" || grp === filter;
+      band.classList.toggle("is-hidden", !show);
+    });
+  }
+
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setFilter(btn.getAttribute("data-filter"));
+    });
+  });
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var isDark = root.getAttribute("data-theme") === "dark";
+      root.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeBtn.textContent = isDark ? "Chế độ Tối" : "Chế độ Sáng";
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+  }
+
+  var alphaData = {
+    "0": {
+      x: 68,
+      inDom: "17,00% (Baseline gốc)",
+      outDom: "8,80 (+0,00) / 12,19 (+0,00)",
+      gate: "CHƯA FT (giữ nguyên OOD)",
+      color: "var(--muted)"
+    },
+    "0.3": {
+      x: 152,
+      inDom: "11,93% (giữ ~61% lợi ích)",
+      outDom: "8,82 (+0,02) / 12,24 (+0,05)",
+      gate: "TRƯỢT GATE (< 70% in-domain gain)",
+      color: "var(--amber)"
+    },
+    "0.5": {
+      x: 244,
+      inDom: "10,09% (giữ ~84% lợi ích)",
+      outDom: "9,05 (+0,25) / 12,55 (+0,36)",
+      gate: "ĐẠT (≤+0,5 OOD & ≥70% gain)",
+      color: "var(--teal)"
+    },
+    "0.7": {
+      x: 336,
+      inDom: "8,90% (giữ ~98% lợi ích)",
+      outDom: "9,66 (+0,86) / 13,26 (+1,07)",
+      gate: "TRƯỢT GATE (OOD > +0,5%)",
+      color: "var(--vermilion)"
+    },
+    "1": {
+      x: 428,
+      inDom: "8,74% (FT hoàn toàn)",
+      outDom: "11,47 (+2,67) / 15,39 (+3,20)",
+      gate: "VỠ OOD (~78% lỗi thay thế)",
+      color: "var(--vermilion)"
+    }
+  };
+
+  var alphaBtns = Array.prototype.slice.call(document.querySelectorAll(".alpha-btn"));
+  var marker = document.getElementById("alphaMarkerLine");
+  var inEl = document.getElementById("alphaInDom");
+  var outEl = document.getElementById("alphaOutDom");
+  var gateEl = document.getElementById("alphaGate");
+
+  alphaBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var a = btn.getAttribute("data-alpha");
+      var d = alphaData[a];
+      if (!d) return;
+      alphaBtns.forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (marker) {
+        marker.setAttribute("x1", String(d.x));
+        marker.setAttribute("x2", String(d.x));
+        marker.setAttribute("stroke", d.color);
+      }
+      if (inEl) inEl.textContent = d.inDom;
+      if (outEl) outEl.textContent = d.outDom;
+      if (gateEl) {
+        gateEl.textContent = d.gate;
+        gateEl.style.color = d.color;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

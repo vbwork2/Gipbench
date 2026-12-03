@@ -1,0 +1,236 @@
+﻿"Ngày","Việc đã làm","Kết quả","Nhận xét/Đánh giá","Next action"
+"30/10/2026","Khởi tạo repo LifeMate.
+Tách phần nhận dạng giọng nói và phần agent xử lý yêu cầu.
+Thống nhất dữ liệu trao đổi và kiểm tra luồng ngoại tuyến.","110 bài kiểm thử chạy thành công.
+Sửa lỗi tạo thư mục tạm khi cài mới.
+Xác nhận MVP-0 chạy được từ một bản sao repo mới.","Hai phần đã có định dạng chung để tích hợp.
+Việc chạy lại từ đầu giúp phát hiện lỗi môi trường.
+Mốc tiếp theo là kiểm tra bằng dữ liệu của cuộc thi.","Tích hợp bộ công cụ chính thức.
+Đối chiếu đầu vào và đầu ra với yêu cầu cuộc thi.
+Chạy thử từ âm thanh đến hành động cuối."
+"01/11/2026","Rà thể lệ và cách tính điểm của LifeMate.
+Tích hợp bộ công cụ cuộc thi vào MVP-1.
+Khảo sát mô hình nhận dạng câu tiếng Việt xen tiếng Anh.","Hoàn tất kiểm tra MVP-1.
+Lập kế hoạch so sánh 3 mô hình nhận dạng giọng nói.
+Bổ sung VietASR và Gipformer vào tài liệu khảo sát.","Một yêu cầu có thể sai ở bước nghe hoặc bước thực hiện hành động.
+Chạy thử toàn bộ luồng giúp quan sát cả hai loại lỗi.
+Tên riêng và từ tiếng Anh cần được theo dõi riêng.","Chạy mẫu thật qua toàn bộ hệ thống.
+So sánh các kiến trúc agent trên cùng đầu vào.
+Ghi lại bản chép lời và hành động của từng mẫu."
+"02/11/2026","Chạy luồng thực tế với 3 kiến trúc agent.
+Thêm chế độ dùng bản chép lời chuẩn để đối chiếu.
+Chuẩn bị môi trường chạy trên laptop, Colab và Kaggle.","Hoàn thành một lượt chạy toàn bộ tập public với agent dùng API.
+Điểm public được ghi nhận là 34,64.
+Bộ chấm nội bộ đã xử lý mẫu vượt giới hạn 30 giây.","Đã có điểm đầu tiên để đối chiếu các lần cải tiến.
+Bản chép lời chuẩn giúp kiểm tra agent khi đầu vào chính xác.
+Thời gian xử lý cũng ảnh hưởng trực tiếp đến điểm.","So sánh kết quả dùng lời chép chuẩn và lời chép tự động.
+Kiểm tra các mẫu quá thời gian.
+Phân nhóm yêu cầu mà agent thực hiện sai."
+"03/11/2026","So sánh agent dùng API với agent chạy local.
+Rà các trường hợp agent đọc thông tin rồi dừng.
+Thử lời nhắc tiếp tục và bổ sung cách xử lý tên trùng.","Bản local đạt 16,53 điểm public.
+Xác định được những mẫu đã đọc đúng nhưng chưa thực hiện hành động.
+Lời nhắc tiếp tục sau bước đọc chưa cho mức cải thiện đủ để áp dụng.","Đọc đúng thông tin mới hoàn thành một phần yêu cầu.
+Agent còn phải chọn đúng hành động và thời điểm thực hiện.
+Một lời nhắc chung chưa giải quyết được mọi trường hợp dừng sớm.","Lưu đầu ra nhận dạng để dùng lại khi so sánh.
+Thử cung cấp nhiều cách chép cho tên dễ nghe nhầm.
+Đo riêng tác động của từng thay đổi."
+"04/11/2026","Bổ sung ví dụ từ tập huấn luyện vào ngữ cảnh của agent.
+Tinh chỉnh Gipformer trên âm thanh của bộ thi.
+Kết hợp bản chép lời từ ba mô hình nhận dạng.","Cấu hình có ví dụ tham khảo đạt 47,12 điểm public.
+Gipformer đã tinh chỉnh đạt 49,49 điểm khi thiếu đầu ra ChunkFormer.
+Khi có đủ ba bản chép lời, điểm đạt 52,07.","Kết quả tốt nhất trong ngày đến từ cấu hình có đủ ba nguồn chép lời.
+Việc thiếu một nguồn đã làm thay đổi kết quả thực tế.
+Cần kiểm tra đầu ra từng mô hình trước mỗi lần nộp.","Giữ 52,07 làm mốc so sánh.
+Thử VietASR đã tinh chỉnh làm nguồn chép lời bổ sung.
+Đo cả lỗi nhận dạng và điểm hoàn thành yêu cầu."
+"05/11/2026","Huấn luyện VietASR thêm 3 epoch.
+Thử sửa tên và mã tiếng Anh dựa trên ngữ cảnh.
+Kiểm tra cơ chế nhắc agent thực hiện thao tác còn thiếu.","Tỷ lệ lỗi từ (WER) của VietASR giảm từ 10,77% xuống 8,83%.
+Cấu hình dùng VietASR mới đạt 50,49 điểm public.
+Một bản sửa cách truyền tên công cụ đạt 51,52 điểm.","Cả hai lượt public đều dưới mốc 52,07.
+WER thấp hơn chưa chuyển thành mức tăng điểm cuối.
+Ở một số mẫu, cơ chế tự nhắc còn đề xuất thêm hành động ngoài yêu cầu.","Giữ cấu hình 52,07 làm đối chứng.
+Rà những yêu cầu thực sự thiếu thông tin.
+Thử cho agent hỏi lại dựa trên dữ kiện đã có."
+"06/11/2026","Rà tài liệu BFCL Audio về xử lý yêu cầu bằng giọng nói.
+Phân tích các tình huống agent cần hỏi lại.
+Thêm cấu hình thử nghiệm hỏi lại dựa trên thông tin đã có.","Có phiên bản agent để thử bằng API.
+Có thể bật hoặc tắt riêng thay đổi này.
+Đã ghi lại các trường hợp cần kiểm tra khi đánh giá.","Hỏi lại có ích khi thiếu dữ kiện ảnh hưởng đến hành động.
+Hỏi thừa cũng có thể khiến một yêu cầu đầy đủ bị dừng giữa chừng.
+Hiệu quả cần được đo trên cùng nhóm mẫu.","Chạy hai cấu hình có và không có bước hỏi lại.
+So sánh theo từng yêu cầu.
+Rà các mẫu tăng điểm và mất điểm."
+"07/11/2026","Đối chiếu cách chấm nội bộ với 7 lần nộp public.
+Rà cách tính điểm cho thao tác đọc và tham số công cụ.
+Ghi phiên bản bộ chấm vào kết quả mỗi lần chạy.","Điểm nội bộ thấp hơn public trung bình 0,59 điểm.
+Với cách tính trước đó, mức chênh là 8,56 điểm.
+Sai lệch lớn nhất trên bảy lần đối chiếu là 1,18 điểm.","Cách tính mới sát các điểm public đã quan sát hơn.
+Bảy lượt nộp vẫn là phạm vi đối chiếu khá nhỏ.
+So sánh thí nghiệm cần dùng cùng phiên bản bộ chấm.","Chấm lại các lượt chạy đã lưu.
+Thống kê nhóm yêu cầu mất nhiều điểm.
+Kiểm tra lại hiệu quả của việc hỏi thêm thông tin."
+"08/11/2026","Tách lỗi thiếu thao tác, thừa thao tác và sai tham số.
+Chấm lại kết quả cũ bằng cách tính mới.
+Chuẩn bị so sánh hai bản Qwen trên 300 mẫu.","Cơ chế hỏi lại tăng 2,42 điểm theo bộ chấm mới.
+Cùng thử nghiệm tăng 0,97 điểm theo cách tính cũ.
+Lượt thử Qwen qua Hugging Face bị dừng vì hết hạn mức.","Mức cải thiện thay đổi theo cách chấm.
+Cần xem những hành động nào thực sự được sửa đúng.
+So sánh hai bản Qwen vẫn còn thiếu kết quả.","Chuyển thử nghiệm Qwen sang Ollama trên máy local.
+Giữ nguyên 300 mẫu và đầu vào nhận dạng.
+Đối chiếu điểm và các trường hợp dừng sớm."
+"09/11/2026","Chạy hai bản Qwen bằng Ollama trên 300 mẫu.
+Phân tích các lần tìm kiếm thiếu kết quả hoặc agent dừng sớm.
+Chuẩn bị chạy Qwen3.5-4B trên Colab.","Qwen3.5-4B đạt 41,32 điểm.
+Qwen3-4B đạt 33,83 điểm, thấp hơn 7,49 điểm.
+Agent dùng gpt-4o-mini đạt 53,67 điểm trong cùng phép so sánh.","Phép đo này chưa áp giới hạn thời gian.
+Nhắc agent tiếp tục sau khi đọc chưa giúp Qwen3.5-4B cải thiện.
+Chạy trên T4 còn gặp giới hạn bộ nhớ.","Giảm số yêu cầu xử lý đồng thời trên T4.
+Kiểm tra lại độ ổn định và thời gian phản hồi.
+Tiếp tục rà các yêu cầu agent tìm sai hoặc bỏ dở."
+"11/11/2026","Đánh giá Gipformer và VietASR trên dữ liệu ngoài bộ thi.
+Dùng FLEURS tiếng Việt và tập kiểm tra VietMed.
+So sánh từng mô hình trước và sau tinh chỉnh.","Hoàn thành 8 phép đánh giá.
+Các bản tinh chỉnh giảm WER trên dữ liệu cùng miền với bộ thi.
+WER tăng khi chuyển sang dữ liệu ngoài miền.","Tinh chỉnh theo bộ thi có đánh đổi về khả năng nhận dạng tiếng Việt ở nguồn khác.
+Điểm trên một bộ dữ liệu chưa thể hiện được đánh đổi này.
+FLEURS và VietMed giúp theo dõi phần chất lượng bị giảm.","Giữ các chỉ số trong miền và ngoài miền trong cùng báo cáo.
+So sánh từng bản tinh chỉnh với mô hình gốc.
+Kiểm tra riêng nhóm câu xen tiếng Anh."
+"12/11/2026","Sửa cách agent xử lý yêu cầu có điều kiện.
+Bổ sung hướng dẫn hoàn thành đủ chuỗi thao tác.
+Kiểm tra căn cứ trước khi dùng một số tiền để hành động.","Trên 300 mẫu, điểm tăng từ 50,67 lên 56,61.
+Mức tăng đạt 5,94 điểm với gpt-4o-mini.
+Khoảng tin cậy 95% của mức tăng là 2,11–10,00 điểm.","Thay đổi cho kết quả tích cực trên tập đánh giá nội bộ.
+Kết quả này gắn với cấu hình agent dùng API.
+Cần đo lại khi đổi mô hình hoặc chuyển sang chạy ngoại tuyến.","Giữ cấu hình mới làm mốc cho agent dùng API.
+Kiểm tra riêng các yêu cầu có điều kiện và liên quan đến số tiền.
+Đối chiếu với agent local trên cùng đầu vào."
+"14/11/2026","Khởi tạo Gipbench từ bản mã nguồn ban đầu.
+Chạy công cụ chuyển đổi trên dữ liệu thật và sửa lỗi khi đọc dữ liệu liên tục.
+Đo độ chính xác của việc tự gắn nhãn từ tiếng Anh.","Tập đối chiếu chính có 161 câu, tập giữ lại có 102 câu.
+Trước khi sửa quy tắc, trên tập giữ lại, 96% đoạn được gắn nhãn là đúng.
+Công cụ tìm được 95% số đoạn tiếng Anh trong tập này.","Hai chỉ số cho biết cả mức gắn nhầm và mức bỏ sót.
+Nhãn đối chiếu ban đầu do mô hình tạo và còn cần người duyệt.
+Từ viết tắt tiếng Việt là nhóm dễ bị nhầm với tiếng Anh.","Làm rõ quy tắc cho từ viết tắt và từ vay mượn.
+Chuẩn bị phiếu duyệt để kiểm tra các trường hợp khó.
+Chuẩn hóa dữ liệu trước khi đưa vào huấn luyện."
+"15/11/2026","Chuẩn hóa cách gắn nhãn theo cách đọc thực tế.
+Lọc câu có tiếng Anh, rà lại ranh giới từng cụm từ và lưu kết quả nhận dạng để tái sử dụng.
+Tách dữ liệu huấn luyện khỏi dữ liệu chỉ dùng để đánh giá.","Thu được 1.133 câu, tương đương 4,15 giờ âm thanh có nhãn tự động.
+Tái dựng được cùng kết quả từ dữ liệu đã lưu.
+Chuẩn bị thêm 14,92 giờ VIVOS và 2,27 giờ Common Voice.","Đã có dữ liệu âm thanh thật để thử tinh chỉnh.
+Nhãn tự động vẫn cần rà ở các thuật ngữ hiếm hoặc dễ nhầm.
+Tỷ lệ dữ liệu từng lĩnh vực cần được theo dõi khi trộn.","Chạy một lượt tinh chỉnh nhỏ trên GPU.
+So sánh với mô hình gốc trên bộ đánh giá nháp.
+Tiếp tục duyệt các thuật ngữ có nhiều cách hiểu."
+"16/11/2026","Chạy thử tinh chỉnh trên GPU và xuất mô hình INT8.
+So sánh Gipformer và VieGem trên các tập đánh giá ban đầu.
+Duyệt nhãn thuật ngữ và tách các trường hợp phụ thuộc ngữ cảnh.","Lượt thử chạy 194 bước với khoảng 2 giờ dữ liệu.
+Đã tổng hợp 429 quyết định duyệt thuật ngữ.
+Riêng từ “ai” có 9 câu cần xem theo ngữ cảnh.","Lượt nhỏ đã kiểm tra được chuỗi huấn luyện, xuất mô hình và chấm điểm.
+Bộ đánh giá lúc này vẫn là bản nháp.
+Ví dụ từ “ai” cho thấy cùng cách viết có thể cần nhãn khác nhau theo câu.","Duyệt nốt 9 câu còn lại.
+Đối chiếu âm thanh tái tạo với dữ liệu đã khóa.
+Chốt phiên bản đầu tiên của bộ đánh giá."
+"17/11/2026","Kiểm tra khả năng tái tạo hai tập G0 và C0 từ nguồn.
+Bổ sung tập C1 cho câu tiếng Việt xen tiếng Anh.
+Đóng gói bộ đánh giá và mở rộng sang các nguồn bên ngoài.","Tái tạo đúng 4.400/4.400 mẫu G0 và 658/658 mẫu C0.
+C1 bổ sung 1.260 câu từ G-Group.
+Bản v1.1 có thêm 11 bộ dữ liệu ngoài, tổng cộng 32.203 câu.","Đã có phiên bản cố định để so sánh các mô hình.
+G0 và C0 đã được kiểm tra đến từng tệp âm thanh.
+Trong nhóm dữ liệu ngoài, 7 bộ mới được khóa theo thông tin mô tả.","Chấm mô hình gốc trên bộ đã khóa.
+Ghi rõ mức xác minh của từng nguồn.
+Chuẩn bị tập phát triển riêng cho việc chọn mô hình."
+"18/11/2026","Hoàn tất lượt chấm VieGem với cấu hình giải mã có mô hình ngôn ngữ.
+Đóng gói tài nguyên để dùng trên Google Drive.
+Chuẩn bị notebook và nhánh mã nguồn cho Colab.","Đã ghi lại kết quả chấm của cấu hình VieGem này.
+Có gói dữ liệu và notebook cho bước tinh chỉnh.
+Nhánh mã nguồn phục vụ Colab đã được đẩy lên repo.","Đã có mốc VieGem để đối chiếu với các lần chạy sau.
+Gói tài nguyên giúp dùng cùng một bộ đầu vào giữa các môi trường.
+Cấu hình quyền truy cập repo trên Colab vẫn cần hoàn tất.","Hoàn tất cấu hình truy cập trên Colab.
+Kiểm tra dữ liệu tải từ Drive.
+Rà trùng lặp âm thanh trước khi chạy tinh chỉnh."
+"19/11/2026","Nghe rà 766 câu tiếng Việt và câu xen tiếng Anh.
+Kiểm tra trùng lặp bằng tín hiệu âm thanh.
+Chuẩn bị dữ liệu X0 và công cụ so sánh các cấu hình E4.","Đã có tập phát triển tạm để theo dõi thay đổi chất lượng.
+Đã đưa 10 phần dữ liệu, từ 000 đến 009, cùng tệp chỉ mục lên Drive.
+Notebook đã có thông báo rõ khi Colab thiếu GPU.","Nghe trực tiếp giúp xử lý các nhãn khó quyết định chỉ từ văn bản.
+Tập tạm phù hợp để phát hiện sớm chất lượng giảm.
+Cần giữ riêng bộ đánh giá đã khóa cho lần đối chiếu cuối.","Chạy X0 trên tập phát triển tiếng Việt.
+So sánh từng bản mô hình với bản gốc.
+Thống kê riêng các từ bị bỏ sót."
+"20/11/2026","Bổ sung cấu hình để chạy riêng thí nghiệm X0 tiếng Việt.
+Cập nhật cách chọn bản mô hình trong quá trình huấn luyện.
+Đồng bộ notebook, hướng dẫn chạy và kiểm thử.","Có quy trình riêng cho một lượt X0 trên tập phát triển tiếng Việt.
+Cấu hình dùng tốc độ học 0,0001.
+Đã bổ sung kiểm thử cho việc chạy và chọn bản mô hình.","Công việc trong ngày tập trung vào chuẩn hóa phép thử.
+Chạy một cấu hình cố định giúp lần sau đối chiếu kết quả dễ hơn.
+Chưa có số đo WER mới được ghi nhận trong ngày.","Chạy cấu hình đã đăng ký.
+Lưu phiên bản dữ liệu và bản mô hình được chấm.
+Đối chiếu WER với mô hình gốc trên cùng tập."
+"23/11/2026","Phân tích lỗi nhận dạng của Gipformer trên dữ liệu FPT.
+Tách dữ liệu theo bản ghi và thử các mức ưu tiên từ khóa.
+Rà riêng tên riêng và những từ mô hình gần nhận đúng.","Đã có kết quả cho cấu hình giải mã ban đầu và lượt đánh giá trên tập giữ lại.
+Việc ưu tiên theo cụm từ sửa được một số tên đã rà.
+Đã chuẩn bị phép kiểm tra độc lập trên ViMD.","Kết quả sửa tên hiện gắn với những trường hợp đã xem.
+Tách theo bản ghi giúp việc đánh giá độc lập rõ ràng hơn.
+Cần kiểm tra xem cùng kiểu lỗi có xuất hiện ở nguồn khác hay không.","Mở rộng phân tích ra toàn bộ tập phát triển FPT.
+Kiểm tra lại trên một nhóm bản ghi mới.
+Thử thay đổi cách giải mã các từ gần được chọn đúng."
+"24/11/2026","Mở rộng phân tích lỗi trên FPT.
+Đối chiếu với tập Việt–Anh và ViMedCSS.
+Thử điều chỉnh điểm giải mã và lớp kết hợp âm thanh với ngữ cảnh.","Trong 174 đoạn Việt–Anh, 71,3% có đáp án đúng gần được mô hình chọn.
+Nhóm lỗi liên quan đến phần mã hóa âm thanh chiếm 4,0%.
+Các cách điều chỉnh đã thử chưa đạt tiêu chí để tiếp tục.","Tập này ưu tiên những đoạn từng được ít nhất một hệ nhận ra.
+Vì vậy, tỷ lệ 71,3% chỉ mô tả nhóm mẫu đã rà.
+Đáp án nằm gần đầu danh sách cũng chưa bảo đảm đổi điểm giải mã sẽ sửa được lỗi.","Khép lại các cách chỉnh đã thử.
+Chạy lại X0 để kiểm tra mức suy giảm tiếng Việt.
+Phân tích lỗi bỏ từ theo độ dài câu."
+"25/11/2026","Đăng ký trước phép thử và chạy lại X0 trên máy local.
+Kiểm tra nguồn dữ liệu dùng để tái lập kết quả.
+Sửa sai lệch khi xuất mô hình VietNote sang INT8.","Ở bước 2.400, WER tiếng Việt tăng 4,07 điểm phần trăm.
+Khoảng ước lượng của mức tăng là 3,67–4,45 điểm phần trăm.
+Lỗi chủ yếu là bỏ từ và xuất hiện nhiều hơn khi câu dài.","Lần chạy lại xác nhận mức suy giảm đã quan sát.
+Lỗi có xu hướng rõ theo độ dài câu.
+Chỉ số WER chung chưa cho thấy nhóm câu nào chịu ảnh hưởng nhiều nhất.","Kiểm tra phân bố thời lượng dữ liệu.
+Đưa nhóm câu dài vào phần đánh giá riêng.
+Chạy thử quy trình VietNote trên Kaggle."
+"26/11/2026","Chạy các lượt thử VietNote trên Kaggle và kiểm tra bộ nhớ với FLEURS.
+Chuẩn bị thử nghiệm VE01 và quy trình xác thực V02A.
+Bổ sung kiểm tra nguồn gốc, giấy phép và thời lượng dữ liệu.","Đã ghi lại kết quả các lượt chạy thử trên Kaggle.
+Có cấu hình V02A để so sánh hai tốc độ học 0,0045 và 0,0015.
+Có công cụ thống kê thời lượng và lọc câu theo độ dài.","Kiểm tra thời lượng giúp theo dõi nhóm câu dài từng gặp lỗi bỏ từ.
+Nguồn gốc và giấy phép đã được đưa vào bước chọn dữ liệu.
+Hai tốc độ học vẫn cần được so sánh trên cùng tập đánh giá.","Chạy hai cấu hình V02A với cùng dữ liệu.
+So sánh WER theo nhóm độ dài câu.
+Kiểm tra riêng câu xen tiếng Anh trước khi chọn cấu hình."
+"27/11/2026","Chuẩn bị dữ liệu cho lượt tinh chỉnh VietNote VE02A từ bốn nhóm âm thanh đã rà quyền sử dụng.
+Chạy thử trên máy local và kiểm tra dữ liệu đầu vào trước epoch đầu tiên.
+Soạn hướng dẫn thu thử hội thoại Việt–Anh có sự đồng thuận của người nói.","Tập huấn luyện có 2.336 mẫu âm thanh riêng biệt, tổng cộng 4,85 giờ.
+Có 1.624 câu tiếng Việt đọc và 11 câu có xen tiếng Anh trong cùng câu.
+Lượt chạy dừng ở bước kiểm tra lô dữ liệu vì các mẫu trong cùng lô có tần số lấy mẫu khác nhau.","Tiếng Việt đọc chiếm 82,51% thời lượng, còn câu Việt–Anh chỉ chiếm 0,54%.
+Dữ liệu còn ít ví dụ cho mục tiêu nhận dạng câu xen tiếng Anh.
+Lượt chạy này dừng trước khi huấn luyện nên chưa có số đo chất lượng mô hình.","Chuẩn hóa tần số lấy mẫu trước khi ghép lô.
+Chạy lại bước kiểm tra dữ liệu rồi mới bắt đầu tinh chỉnh.
+Bổ sung hội thoại Việt–Anh theo hướng dẫn thu thử đã chuẩn bị."
+"28/11/2026","Tinh chỉnh VietNote với 4.841 câu, tương đương khoảng 10 giờ âm thanh.
+Chọn bản VE02 sau epoch đầu và kết hợp với trọng số mô hình gốc.
+Kiểm tra bốn chế độ ngoại tuyến và trực tuyến, ở độ chính xác FP32 và INT8.","Trên 323 câu Việt–Anh, tỷ lệ lỗi từ ở phần xen tiếng Anh giảm từ 39,09% xuống 29,09% ở chế độ ngoại tuyến FP32.
+Tỷ lệ nhận đúng thuật ngữ tăng từ 80,48% lên 84,66%.
+Trên 1.691 câu tiếng Việt, WER thay đổi từ 9,20% xuống 9,14%.","Cả bốn chế độ đều cải thiện trên tập phát triển Việt–Anh.
+Chênh lệch WER tiếng Việt ở chế độ ngoại tuyến FP32 còn nhỏ.
+Cần kiểm tra thêm khả năng nhận dạng thuật ngữ trên dữ liệu khác nguồn.","Chấm bản VE02 trên ba tập đã khóa G0, C0 và C1.
+So sánh với VietNote gốc bằng cùng cách giải mã.
+Thử kết hợp bản chép lời của Whisper cho các thuật ngữ khó."
+"29/11/2026","Kết hợp bản chép lời của VietNote đã tinh chỉnh với Whisper-large-v3.
+So sánh cấu hình kết hợp, bản tinh chỉnh và VietNote gốc trên ba tập đã khóa.
+Tổng hợp kết quả riêng cho tiếng Việt phổ thông, câu xen tiếng Anh và dữ liệu y khoa.
+Viết báo cáo kết quả trên G0, C0, C1 và báo cáo kiểm chứng phương pháp kết hợp VietNote với Whisper.","Trên 1.260 câu C1, tỷ lệ lỗi từ ở phần xen tiếng Anh giảm từ 54,59% xuống 46,61% so với VietNote gốc.
+Trên 658 câu y khoa C0, cùng chỉ số giảm từ 80,57% xuống 71,08%.
+Trên 4.400 câu tiếng Việt G0, WER giảm từ 17,94% xuống 17,46%.","Cấu hình kết hợp cải thiện trên cả ba tập so với VietNote gốc.
+Mức giảm lỗi ở phần xen tiếng Anh lớn hơn mức giảm WER trên tiếng Việt phổ thông.
+Trên 270 câu từ video y khoa chưa gặp, tỷ lệ nhận đúng thuật ngữ tăng từ 19,87% lên 34,70%.","Đo thời gian xử lý và bộ nhớ khi chạy đồng thời hai mô hình.
+Rà các trường hợp Whisper bổ sung đúng hoặc thay sai thuật ngữ.
+So sánh độ chính xác và chi phí chạy trước khi chọn cấu hình triển khai."

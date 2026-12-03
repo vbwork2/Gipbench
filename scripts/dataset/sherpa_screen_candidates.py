@@ -1,6 +1,7 @@
 """Export candidates to ONNX via WSL CPU and screen with Windows Sherpa-ONNX offline_fp32 (beam 4)."""
 
 import argparse
+import os
 import json
 import shutil
 import subprocess
@@ -25,7 +26,7 @@ EVAL_DIR = CORPUS_DIR / "eval"
 
 
 def to_wsl(p: Path | str) -> str:
-    r = Path(p).resolve()
+    r = Path(os.path.abspath(p))  # abspath, không resolve: giữ đường dẫn qua junction (vd seeds_c -> ổ C:)
     drv = r.drive.rstrip(":").lower()
     return f"/mnt/{drv}/{r.relative_to(r.anchor).as_posix()}"
 
@@ -40,7 +41,7 @@ def _export_candidate(ckpt: Path, export_dir: Path) -> None:
         f"PYTHONPATH={to_wsl(REPO / 'src')}",
         WSL_FT_PYTHON, to_wsl(REPO / "scripts/diagnostics/vietnote_reexport.py"),
         "--icefall", to_wsl(ICEFALL_TAR),
-        "--checkpoint", to_wsl(ckpt.resolve()),
+        "--checkpoint", to_wsl(ckpt),
         "--softmax-python", ".venv/gipbench-win/Scripts/python.exe",
         "--out", to_wsl(export_dir),
     ]

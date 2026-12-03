@@ -1,0 +1,16 @@
+# Quyết định của người dùng ngày 01/12/2026 (hỏi qua câu hỏi chọn): cho phép đưa dữ liệu train cục bộ lên Drive RIÊNG của
+# tài khoản công việc (buiquangvinh.work) để train trên Colab. Phạm vi hẹp, không mở rộng sang nơi khác:
+#   - chỉ Drive riêng tư của tài khoản đó + Colab chạy dưới tài khoản đó; không chia sẻ thư mục, không công khai;
+#   - KHÔNG áp cho Kaggle hay nền tảng khác: cổng kaggle_cloud_ok của model/execution/kaggle/bundle.py giữ nguyên;
+#   - chỉ dữ liệu đã được phép train cục bộ (local_train_ok khác false); bench / dev khoá chỉ gửi manifest text nếu cần,
+#     không gửi audio bench;
+#   - người dùng tự upload thư mục gói qua trình duyệt.
+# scripts/colab/pack_vietnote_colab.py đọc file này: thiếu file hoặc allow=false thì chỉ đóng gói dòng có
+# kaggle_cloud_ok=true với license CC-BY-4.0 / CC0-1.0 (như cổng Kaggle).
+decided: 2026-12-01
+decided_by: user
+account: buiquangvinh.work
+allow_private_drive_upload: true
+scope: [google_drive_private, google_colab]
+requires_local_train_ok_not_false: true
+not_for: [kaggle, public_share, hf_hub]

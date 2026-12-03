@@ -1,0 +1,48 @@
+# Đăng ký trước (L3) cho VE05w — bản 1 tuần của VE05/VE07 (TODO_pro mục 4.1, 4.2, 5.1). Viết 01/12/2026, trước khi train.
+id: pro_ve05w_fused
+hypothesis: >-
+  Thêm khoảng 10 giờ lời nói tự nhiên gán nhãn hợp nhất (Gipformer cho tiếng Việt, Whisper cho span Anh, VietNote chỉ
+  bỏ phiếu) vào công thức VE03-A làm giảm WER tiếng Việt tự nhiên (H5: Gipformer tốt hơn VietNote trên dev_v2_vi,
+  nhất là giọng Trung) mà không làm xấu CS.
+arms:
+  A0: ve03a_wise065 (đã có; train trên conventional_real_cs_local 10 giờ)
+  A1: VE03-A recipe trên ve05w_fused (cs_vss tierA 10%, cs_vim 10%, vi_conv 10%, vi_read 20%, fused_natural 50%; không DataHive)
+recipe: configs/model/experiments/vietnote_ve05w_fused.yaml (freeze embed + stack 0–2, lr 5e-4, warm_step 0, 1 epoch, model_avg)
+exposure:   # thêm 01/12 trước khi dựng hỗn hợp và train
+  # A0 = WiSE 0,65 của VE03-A epoch 1 (runs/ve03a_freeze_low_enc/wise/alpha_0.65/epoch-1.pt), tức 10 giờ audio.
+  A1: "ve05w_fused, --epoch-hours 10 (cùng lượng audio với A0: so sánh chỉ khác dữ liệu)"
+  A1b: "ve05w_fused_20h, --epoch-hours 20 (nhánh liều; nếu chỉ A1b đạt cổng thì phải ghi là có thể do thêm bước học)"
+  fused_cfg: >-
+    fused_teacher dùng default của hybrid_conf_splice + tau_w 0,60, tau_ins 0,60, tau_w_en 0,80 (amendment 2, chọn tạm);
+    mọi span Anh của nhãn (ghép hoặc Gipformer tự viết) phải được VietNote gốc bỏ phiếu (trùng hoặc khung ký tự >= 0,5);
+    WER(Gipformer, VietNote) <= 0,20; câu nghi = có token en_like ở một trong hai teacher.
+  labels_amendment_2026_12_01: >-
+    Viết trước khi dựng hỗn hợp. VietSpeech có nhãn gốc (human_or_upstream_unverified), khớp Gipformer WER trung bình
+    4,3% (trung vị 0; 1,3% câu > 0,3). Vì vậy với VietSpeech: nhãn ra LUÔN là nhãn gốc, giữ câu khi WER(nhãn gốc,
+    nhãn hợp nhất) <= 0,15 (fused_teacher --upstream-field text_tagged). Bản đầu dùng nhãn hợp nhất cho 101 câu có ghép
+    Whisper; đọc 12 câu thì nhãn gốc tốt hơn (tên Anh đã đúng, nhãn hợp nhất mang lỗi Việt của Gipformer), nên bỏ. distill_vss không có nhãn người, nên giữ nhãn hợp nhất. Giả thuyết đổi từ
+    "chưng cất Gipformer" sang "thêm lời nói tự nhiên có nhãn sạch (lọc bằng đồng thuận teacher)".
+  confounds: >-
+    A1 (10 giờ) chỉ có khoảng 2 giờ CS trong train, bằng nửa A0 (khoảng 4 giờ; 40% vi_read, 40% CS, 20% vi_conv).
+    Vì vậy cs_guard của A1 bị nhiễu bởi việc giảm CS, không chỉ phản ánh dữ liệu nhãn hợp nhất. A1b (20 giờ) giữ đúng
+    số giờ theo nhóm của A0 (CS 4, vi_read 4, vi_conv 2) và thêm 10 giờ nhãn hợp nhất, tức nhánh "cộng thêm": sạch
+    về nội dung CS, nhưng có gấp đôi số bước học.
+  leakage_check: >-
+    01/12: 0 trùng audio_sha256 / source / speaker / dataset giữa hai pool nhãn hợp nhất (VietSpeech mới, distill_vss)
+    và dev_v2_vi@1 (ViMD valid), dev_interim_cs, dev_diag_cs (cs_v0 + med72), 4 bộ E0 sạch. VietSpeech không có mã
+    người nói nên không kiểm được trùng người nói.
+reporting: >-
+  A1 chọn α tốt nhất trong 3 trên *_select còn A0 là một điểm, nên cổng trên select lạc quan. Con số chính của báo cáo
+  là Δ trên dev_v2_vi_report cho α đã chọn, đọc một lần; CI chứa 0 thì ghi rõ.
+wise_alphas: [0.5, 0.65, 0.8]
+selection_sets: [dev_v2_vi_select (850), dev_cs_v0_select (77, khói tới khi nghe duyệt), dev_interim_cs (chẩn đoán), dev_med_diag72 (chẩn đoán)]
+report_sets: [dev_v2_vi_report (841), dev_cs_v0_report (53, sau nghe duyệt)]
+stage_gate_vs_A0:      # cổng giai đoạn, so với A0 trên *_select; Δ là điểm %, CI95 bootstrap ghép cặp theo cụm
+  dev_v2_vi_wer: "Δ <= -0.20 (CI95 cận trên < 0)"
+  central_wer: "Δ <= 0 (ước lượng điểm), không vùng nào xấu hơn +0.30"
+  en_hallucination_per100: "<= A0 + 0.5"
+  cs_guard: "dev_interim_cs CS-WER(S+D) Δ <= +2.0 và term_recall Δ >= -2.0 (chẩn đoán, không phải bằng chứng tổng quát)"
+decision: >-
+  Đạt cổng thì A1 (α chọn trên select theo dev_v2_vi_wer, ràng buộc các cổng còn lại) là ứng viên một model, chạy 3 seed;
+  không đạt thì giữ ve03a_wise065 làm model bàn giao và báo kết quả âm tính.
+seed: 0

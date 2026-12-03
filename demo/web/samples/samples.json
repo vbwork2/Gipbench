@@ -1,0 +1,979 @@
+{
+ "systems": [
+  {
+   "id": "base",
+   "label": "VietNote gốc",
+   "detail": "Zipformer 78M · offline FP32",
+   "kind": "single",
+   "default": true
+  },
+  {
+   "id": "gip15",
+   "label": "GipFormer 1.5",
+   "detail": "Zipformer 68M · offline FP32",
+   "kind": "single",
+   "default": true
+  },
+  {
+   "id": "whisper",
+   "label": "Whisper large-v3",
+   "detail": "1,55B · GPU INT8 · beam 5",
+   "kind": "single",
+   "default": true
+  },
+  {
+   "id": "viegem",
+   "label": "VieGem-ASR",
+   "detail": "359M · greedy",
+   "kind": "single",
+   "default": false
+  },
+  {
+   "id": "ve02",
+   "label": "VietNote ve02",
+   "detail": "Full FT · offline FP32",
+   "kind": "single",
+   "default": false
+  },
+  {
+   "id": "ve03a",
+   "label": "VietNote ve03a",
+   "detail": "FT đóng băng tầng thấp (A0, bàn giao) · offline FP32",
+   "kind": "single",
+   "default": true
+  },
+  {
+   "id": "ve03a_hyb",
+   "label": "ve03a + Whisper (hybrid v2)",
+   "detail": "Ghép theo độ tin cậy · ngưỡng chưa chốt (06/12)",
+   "kind": "hybrid",
+   "default": true
+  },
+  {
+   "id": "router",
+   "label": "Router R2",
+   "detail": "ve03a + GipFormer + Whisper · chưa xác nhận trên dev",
+   "kind": "hybrid",
+   "default": true
+  },
+  {
+   "id": "align_splice",
+   "label": "ve02 + Whisper (hybrid v1)",
+   "detail": "align_splice, chỉ nhìn chữ",
+   "kind": "hybrid",
+   "default": false
+  }
+ ],
+ "samples": [
+  {
+   "id": "c1_gg_edu_114640",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "114640",
+   "source": "ggroup:edu:114640",
+   "domain": "edu",
+   "duration": 4.396,
+   "audio": "samples/c1_gg_edu_114640.mp3",
+   "reference_tagged": "<en>mentor</en> linh bùi thì có thể là <en>connect</en> với lại <en>contact</en> với lại <en>sparkon</en> để có thêm thông tin",
+   "terms": [
+    "mentor",
+    "connect",
+    "contact",
+    "sparkon"
+   ],
+   "results": {
+    "base": {
+     "text": "mentor link bùi thì có thể là connect với lại contact với lại spark on để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "gip15": {
+     "text": "mentor linh bùi thì có thể là connect với lại cont với lại sportor để có thêm thông tin",
+     "hits": [
+      true,
+      true,
+      false,
+      false
+     ]
+    },
+    "whisper": {
+     "text": "Mentor Linh Bùi thì có thể là connect với lại contact với lại Spark.org để có thêm thông tin.",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "mentor tờ linh bùi thì có thể là con tách với lại con tách với lại spark để có thêm",
+     "hits": [
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "mentor linh bùi thì có thể là connect với lại contact với lại spark on để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "ve03a": {
+     "text": "mentor linh bùi thì có thể là connect với lại contact với lại spark on để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "mentor linh bùi thì có thể là connect với lại contact với lại spark org để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "mentor linh bùi thì có thể là connect với lại contact với lại spark org để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "mentor linh bùi thì có thể là connect với lại contact với lại spark org để có thêm",
+     "hits": [
+      true,
+      true,
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_edu_113401",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "113401",
+   "source": "ggroup:edu:113401",
+   "domain": "edu",
+   "duration": 6.84,
+   "audio": "samples/c1_gg_edu_113401.mp3",
+   "reference_tagged": "để xin tiền <en>financial aid</en> thì các bạn phải vào trang <en>web</en> <en>studentaid</en> gov và điền đơn <en>online</en>",
+   "terms": [
+    "financial aid",
+    "web",
+    "studentaid",
+    "online"
+   ],
+   "results": {
+    "base": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web student a dog gulf và điền đơn online",
+     "hits": [
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "để xin tiền financial a thì các bạn phải vào trang web student a jobov và điền đơn online",
+     "hits": [
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "Để xin tiền Financial Aid thì các bạn phải vào trang web studentaid.gov và điền đơn online.",
+     "hits": [
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    "viegem": {
+     "text": "để xin tiền phaiờ ây thì các bạn phải vào trang web tu đừây golf và điền đơn online",
+     "hits": [
+      false,
+      true,
+      false,
+      true
+     ]
+    },
+    "ve02": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web student a dog gulf và điền đơn online",
+     "hits": [
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web student a dark gulf và điền đơn online",
+     "hits": [
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web studentaid gov và điền đơn online",
+     "hits": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web studentaid gov và điền đơn online",
+     "hits": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "để xin tiền financial aid thì các bạn phải vào trang web studentaid gov và điền đơn online",
+     "hits": [
+      true,
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_finance_115573",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "115573",
+   "source": "ggroup:finance:115573",
+   "domain": "finance",
+   "duration": 3.148,
+   "audio": "samples/c1_gg_finance_115573.mp3",
+   "reference_tagged": "những cái <en>bollinger band</en> hay là <en>rsi</en> chúng ta phải bỏ qua",
+   "terms": [
+    "bollinger band",
+    "rsi"
+   ],
+   "results": {
+    "base": {
+     "text": "những cái polysaccharide hay là rsi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "những cái bollinger band hay là rsi chúng ta phải bỏ qua",
+     "hits": [
+      true,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "những cái bollinger band hay là RFI chúng ta phải bỏ qua",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "những cái bol hay là r chúng ta phải bỏ qua",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "những cái polysaccharide hay là rsi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "những cái polysaccharide hay là rsi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "những cái polysaccharide hay là rsi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      true
+     ],
+     "splices": 0
+    },
+    "router": {
+     "text": "những cái polysaccharide hay là rsi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "những cái polysaccharide hay là rfi chúng ta mình bỏ qua",
+     "hits": [
+      false,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_finance_113058",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "113058",
+   "source": "ggroup:finance:113058",
+   "domain": "finance",
+   "duration": 4.088,
+   "audio": "samples/c1_gg_finance_113058.mp3",
+   "reference_tagged": "<en>dogecoin</en> <en>bitcoin</en> và x của <en>elon musk</en> có thực sự liên quan",
+   "terms": [
+    "dogecoin",
+    "bitcoin",
+    "elon musk"
+   ],
+   "results": {
+    "base": {
+     "text": "doge coin pi coin và x của elon musk có thực sự liên quan",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "doccoin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "Dogecoin, Bitcoin và X của Elon Musk có thực sự liên quan?",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "viegem": {
+     "text": "dock bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    "ve02": {
+     "text": "doge coin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "doge coin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "dogecoin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      true,
+      true,
+      true
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "dogecoin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      true,
+      true,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "dogecoin bitcoin và x của elon musk có thực sự liên quan",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_tech_114367",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "114367",
+   "source": "ggroup:tech:114367",
+   "domain": "tech",
+   "duration": 3.5,
+   "audio": "samples/c1_gg_tech_114367.mp3",
+   "reference_tagged": "<en>body can</en> và <en>comfort can</en> kết nối các <en>ecu</en> cửa xe",
+   "terms": [
+    "body can",
+    "comfort can",
+    "ecu"
+   ],
+   "results": {
+    "base": {
+     "text": "body ken và combo kèn kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "body can và comford can kết nối các ecu cửa xe",
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "Body can và Comfort can kết nối các ECU cửa xe.",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "viegem": {
+     "text": "bodycan và com ford kênh kết nối các acu cửa xe",
+     "hits": [
+      false,
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "body ken và combo kèn kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "body ken và combo kèn kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "body ken và comfort can kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      true,
+      true
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "body ken và comfort can kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      true,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "body ken và comfort can kết nối các ecu cửa xe",
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_tech_116477",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "116477",
+   "source": "ggroup:tech:116477",
+   "domain": "tech",
+   "duration": 3.02,
+   "audio": "samples/c1_gg_tech_116477.mp3",
+   "reference_tagged": "<en>backend</en> sẽ gửi trả lại cho bạn <en>api</en> <en>response</en>",
+   "terms": [
+    "backend",
+    "api",
+    "response"
+   ],
+   "results": {
+    "base": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "Backend sẽ gửi trả lại cho bạn API Respond.",
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "beck sẽ gửi trả lại cho bạn i",
+     "hits": [
+      false,
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ],
+     "splices": 0
+    },
+    "router": {
+     "text": "backend sẽ gửi trả lại cho bạn api response",
+     "hits": [
+      true,
+      true,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "backend sẽ gửi trả lại cho bạn api respond",
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_pubadmin_113526",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "113526",
+   "source": "ggroup:pubadmin:113526",
+   "domain": "pubadmin",
+   "duration": 4.6,
+   "audio": "samples/c1_gg_pubadmin_113526.mp3",
+   "reference_tagged": "bản đồ <en>google maps</en> tôi không <en>wrap</en> vào quy hoạch nữa thì các anh chị sẽ nhìn xem nè",
+   "terms": [
+    "google maps",
+    "wrap"
+   ],
+   "results": {
+    "base": {
+     "text": "bản đồ gu gồ mác tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "gip15": {
+     "text": "bản đồ google maps tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem nè",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "whisper": {
+     "text": "Bản đồ Google Maps tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem nè",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "bản đồ google map tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "bản đồ google mác tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve03a": {
+     "text": "bản đồ google mác tôi không rác vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "bản đồ google maps tôi không rác vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      true,
+      false
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "bản đồ google maps tôi không rác vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      true,
+      false
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "bản đồ google maps tôi không ráp vào quy hoạch nữa thì các anh chị sẽ nhìn xem này",
+     "hits": [
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "c1_gg_pubadmin_114293",
+   "set": "c1",
+   "dataset": "G-Group CS (C1)",
+   "license": "CC-BY-NC-4.0",
+   "upstream_id": "114293",
+   "source": "ggroup:pubadmin:114293",
+   "domain": "pubadmin",
+   "duration": 3.244,
+   "audio": "samples/c1_gg_pubadmin_114293.mp3",
+   "reference_tagged": "cái <en>form</en> này là <en>form</en> ưu đãi giữa <en>asean</en> và",
+   "terms": [
+    "form",
+    "form",
+    "asean"
+   ],
+   "results": {
+    "base": {
+     "text": "cái firm này formal đãi giữa asean và",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "gip15": {
+     "text": "cái phom này là phơm ưu đãi giữa asean và",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "whisper": {
+     "text": "Cái form này là form ưu đãi giữa ASEAN và...",
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    "viegem": {
+     "text": "cái form nàyôi ưu đãi giữa asean và",
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    "ve02": {
+     "text": "cái firm này là form ưu đãi giữa asean và",
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    "ve03a": {
+     "text": "cái firm này formal đãi giữa asean và",
+     "hits": [
+      false,
+      false,
+      true
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "cái firm này là form ưu đãi giữa asean và",
+     "hits": [
+      true,
+      false,
+      true
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "cái firm này là form ưu đãi giữa asean và",
+     "hits": [
+      true,
+      false,
+      true
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "cái firm này là form ưu đãi giữa asean và",
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "id": "c0_vmc_Med_CS-1879-10",
+   "set": "c0",
+   "dataset": "ViMedCSS hard (C0, video chưa gặp)",
+   "license": "CC-BY-4.0",
+   "upstream_id": "Med_CS-1879-10",
+   "source": "youtube:9AZuGt5cLLk",
+   "domain": "medical",
+   "duration": 8.0,
+   "audio": "samples/c0_vmc_Med_CS-1879-10.mp3",
+   "reference_tagged": "Trong khi giải <en>Nobel</en> dành cho những nghiên cứu y học cơ bản thì giải <en>Galien</en> đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị.",
+   "terms": [
+    "Nobel",
+    "Galien"
+   ],
+   "results": {
+    "base": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galian đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "gip15": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galion đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "whisper": {
+     "text": "Trong khi giải Nobel dành cho những nghiên cứu y học cơ bản, thì giải Gallien đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị.",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải gal đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa bệnh",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galian đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "ve03a": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galian đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galian đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ],
+     "splices": 0
+    },
+    "router": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải galian đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "trong khi giải nobel dành cho những nghiên cứu y học cơ bản thì giải gallien đòi hỏi nghiên cứu đó phải được ứng dụng vào việc chữa trị",
+     "hits": [
+      true,
+      false
+     ]
+    }
+   }
+  },
+  {
+   "id": "c0_vmc_Med_CS-2507-2",
+   "set": "c0",
+   "dataset": "ViMedCSS hard (C0, video chưa gặp)",
+   "license": "CC-BY-4.0",
+   "upstream_id": "Med_CS-2507-2",
+   "source": "youtube:lmGCx82TKM8",
+   "domain": "medical",
+   "duration": 10.0,
+   "audio": "samples/c0_vmc_Med_CS-2507-2.mp3",
+   "reference_tagged": "Các chuyên gia cho biết, bệnh nấm đen hay còn gọi là <en>Mucormycosis</en> là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ <en>Mucorales</en> gây ra.",
+   "terms": [
+    "Mucormycosis",
+    "Mucorales"
+   ],
+   "results": {
+    "base": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosit là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mucallas gây ra",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "gip15": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosit là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mucoralas gây ra",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "whisper": {
+     "text": "khăn. Các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosis là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mucoralax gây ra.",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "viegem": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi làup my là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họup công gây này",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve02": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosit là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mucoras gây ra",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve03a": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosit là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mukoras gây ra",
+     "hits": [
+      false,
+      false
+     ]
+    },
+    "ve03a_hyb": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosis là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mukoras gây ra",
+     "hits": [
+      false,
+      false
+     ],
+     "splices": 1
+    },
+    "router": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosis là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mukoras gây ra",
+     "hits": [
+      false,
+      false
+     ],
+     "route": "vn+hyb"
+    },
+    "align_splice": {
+     "text": "các chuyên gia cho biết bệnh nấm đen hay còn gọi là mucomicosis là một bệnh nhiễm trùng hiếm gặp nhưng cực kỳ nguy hiểm do các loại nấm thuộc họ mucoralax gây ra",
+     "hits": [
+      false,
+      false
+     ]
+    }
+   }
+  }
+ ]
+}

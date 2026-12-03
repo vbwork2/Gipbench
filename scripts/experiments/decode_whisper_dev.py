@@ -4,6 +4,11 @@
 Matches GipBench Whisper settings:
   model=large-v3, device=cuda, compute_type=int8, language="vi",
   beam_size=5, vad_filter=False, condition_on_previous_text=False.
+
+--word-timestamps: ghi thêm `words` [{w, start, end, p}] và `segments` [{start, end, avg_logprob, no_speech_prob,
+compression_ratio}] cho cổng độ tin cậy của hybrid (TODO_pro mục 3.8). Bản ghi cũ không có `words` sẽ được giải mã lại.
+--bandlimit-hz 8000: đọc audio 16 kHz, hạ xuống 8 kHz rồi nâng lại 16 kHz trong bộ nhớ (lát băng hẹp giả lập, không
+ghi WAV ra đĩa).
 """
 import argparse
 import json
@@ -33,6 +38,18 @@ def resolve_audio_path(row: Dict, manifest_dir: Path) -> Path:
     return (manifest_dir / p).resolve()
 
 
+def bandlimit(x, target_hz: int, sr: int = 16000):
+    """16 kHz -> target_hz -> 16 kHz bằng resample đa pha (giả lập kênh thoại). Trả float32."""
+    from math import gcd
+
+    import numpy as np
+    from scipy.signal import resample_poly
+
+    g = gcd(sr, target_hz)
+    down = resample_poly(x, target_hz // g, sr // g)
+    return resample_poly(down, sr // g, target_hz // g).astype(np.float32)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--manifest", type=Path, required=True)
@@ -44,7 +61,13 @@ def main() -> None:
     ap.add_argument("--model", default="large-v3")
     ap.add_argument("--language", default="vi")
     ap.add_argument("--beam-size", type=int, default=5)
+    ap.add_argument("--word-timestamps", action="store_true",
+                    help="ghi words [{w,start,end,p}] và segments [{avg_logprob,no_speech_prob,...}]")
+    ap.add_argument("--bandlimit-hz", type=int, default=0,
+                    help="giả lập băng hẹp trong bộ nhớ: 16k -> bandlimit_hz -> 16k (vd 8000); 0 = tắt")
     args = ap.parse_args()
+    if args.word_timestamps and args.reuse_cache:
+        sys.exit("--word-timestamps không dùng được với --reuse-cache (cache không có words)")
 
     manifest_path = args.manifest.resolve()
     manifest_dir = manifest_path.parent
@@ -60,6 +83,8 @@ def main() -> None:
         for rec in read_jsonl(args.out):
             rid = rec.get("id")
             if rid in want_ids and isinstance(rec.get("hyp"), str):
+                if args.word_timestamps and "words" not in rec:
+                    continue  # bản cũ thiếu words: giải mã lại
                 existing[rid] = rec
 
     # Load reuse-cache files for missing IDs (only if non-empty hyp)
@@ -110,7 +135,7 @@ def main() -> None:
     load_s = 0.0
     if pending:
         import torch
-        from faster_whisper import WhisperModel
+        from faster_whisper import WhisperModel, decode_audio
 
         if args.device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("CUDA requested but torch.cuda.is_available() is False")
@@ -127,13 +152,18 @@ def main() -> None:
                 if not ap_path.is_file():
                     raise FileNotFoundError(f"Audio file not found: {ap_path}")
                 td0 = time.perf_counter()
+                audio_in = str(ap_path)
+                if args.bandlimit_hz:
+                    audio_in = bandlimit(decode_audio(str(ap_path), sampling_rate=16000), args.bandlimit_hz)
                 segs, info = model.transcribe(
-                    str(ap_path),
+                    audio_in,
                     language=args.language,
                     beam_size=args.beam_size,
                     vad_filter=False,
                     condition_on_previous_text=False,
+                    word_timestamps=args.word_timestamps,
                 )
+                segs = list(segs)
                 hyp = " ".join(s.text.strip() for s in segs).strip()
                 decode_s = time.perf_counter() - td0
                 audio_s = float(r.get("duration") or getattr(info, "duration", 0.0) or 0.0)
@@ -143,6 +173,13 @@ def main() -> None:
                     "audio_s": round(audio_s, 4),
                     "decode_s": round(decode_s, 4),
                 }
+                if args.word_timestamps:
+                    rec["segments"] = [{"start": round(s.start, 3), "end": round(s.end, 3),
+                                        "avg_logprob": round(s.avg_logprob, 4),
+                                        "no_speech_prob": round(s.no_speech_prob, 4),
+                                        "compression_ratio": round(s.compression_ratio, 4)} for s in segs]
+                    rec["words"] = [{"w": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3),
+                                     "p": round(w.probability, 4)} for s in segs for w in (s.words or [])]
                 existing[rid] = rec
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
@@ -177,6 +214,8 @@ def main() -> None:
         "beam_size": args.beam_size,
         "vad_filter": False,
         "condition_on_previous_text": False,
+        "word_timestamps": bool(args.word_timestamps),
+        "bandlimit_hz": args.bandlimit_hz or None,
     }
     meta_path = args.out.with_suffix(args.out.suffix + ".meta.json")
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,8 +1,9 @@
 """Đọc manifest JSONL của bench (1 utterance / dòng). Đặc tả: xem SCHEMA.md."""
 import hashlib
 import json
+import os
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 
 REQUIRED = ["id", "split", "audio", "duration", "text_tagged", "speaker", "source"]
 META = ["region", "gender", "channel", "domain"]
@@ -62,3 +63,18 @@ def filter_splits(rows: List[Dict], splits: Optional[List[str]]) -> List[Dict]:
         return rows
     s = set(splits)
     return [r for r in rows if r.get("split") in s]
+
+
+def duration_band(duration) -> str:
+    """Phân dải thời lượng câu (giây): <10s, 10-20s, >20s."""
+    d = float(duration or 0)
+    return "<10s" if d < 10 else ("10-20s" if d < 20 else ">20s")
+
+
+def rebase_row(row: Dict, out_dir, *, drop_prefixes: Tuple[str, ...] = ("_",)) -> Dict:
+    """Bỏ trường nội bộ theo tiền tố và tính lại `audio` tương đối theo `out_dir`."""
+    out = {k: v for k, v in row.items() if not any(k.startswith(p) for p in drop_prefixes)}
+    src = row.get("_audio_path")
+    if src:
+        out["audio"] = os.path.relpath(os.path.abspath(src), os.path.abspath(out_dir)).replace(os.sep, "/")
+    return out

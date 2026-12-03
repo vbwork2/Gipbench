@@ -30,6 +30,9 @@ from vnasr.text import normalize_text  # noqa: E402
 sys.path.insert(0, str(REPO / "scripts/diagnostics"))
 from vietnote_diag_ft_eval import score_records  # noqa: E402
 
+sys.path.insert(0, str(REPO / "scripts/dataset"))
+from vietnote_ft_args import finetune_cmd  # noqa: E402
+
 CORPUS_DIR = REPO / "data/work/vietnote/corpus"
 EVAL_DIR = CORPUS_DIR / "eval"
 WSL_FT_PYTHON = "/home/goose/.venvs/gipbench-ft/bin/python"
@@ -187,16 +190,6 @@ def cmd_train(args) -> None:
     mix_dir = (REPO / cfg["corpus"]["mixture_dir"]).resolve()
     _prepare_manifests(mix_dir, work_dir)
 
-    tr = cfg["train"]
-    dur_f = tr.get("duration_filter", {})
-    use_fp16 = "1" if tr.get("use_fp16", True) else "0"
-    freeze_modules = str(tr.get("freeze_modules") or "")
-    encoder_lr_scale = float(tr.get("encoder_lr_scale", 1.0))
-    warm_step = int(tr.get("warm_step", 0))
-    num_epochs = 1 if args.max_steps else int(tr.get("num_epochs", 3))
-    save_every_n = 999999 if args.max_steps else int(tr.get("save_every_n", 450))
-    log_interval = 1 if args.max_steps else 50
-
     pypath = ":".join([
         to_wsl(RECIPE_DIR),
         to_wsl(ICEFALL_ROOT),
@@ -204,52 +197,11 @@ def cmd_train(args) -> None:
         to_wsl(REPO / "models/vietnote78/upstream/src"),
     ])
 
-    cmd = [
-        "wsl", "--cd", to_wsl(REPO), "-e", "env", f"PYTHONPATH={pypath}",
-        WSL_FT_PYTHON, to_wsl(LOGGED_CLI),
-        "--require-cuda",
-        "--min-utt-duration", str(dur_f.get("min_utt_duration", 1.0)),
-        "--max-utt-duration", str(dur_f.get("max_utt_duration", 32.0)),
-        "--warm-step", str(warm_step),
-        "--log-interval", str(log_interval),
-        "--encoder-lr-scale", str(encoder_lr_scale),
-        "--compact-weights-dir", to_wsl(weights_dir),
-        "--prune-full-ckpts",
-        *(["--freeze-modules", freeze_modules] if freeze_modules else []),
-        *(["--max-steps", str(args.max_steps)] if args.max_steps else []),
-        to_wsl(FINETUNE_PY),
-        "--world-size", "1",
-        "--seed", str(tr.get("seed", 0)),
-        "--exp-dir", to_wsl(exp_dir),
-        "--manifest-dir", to_wsl(work_dir / "manifests"),
-        "--bpe-model", to_wsl(BPE_MODEL),
-        "--num-epochs", str(num_epochs),
-        "--start-epoch", "1",
-        "--do-finetune", "1",
-        "--finetune-ckpt", to_wsl(PRETRAINED_PT),
-        "--num-encoder-layers", "2,2,3,4,3,2",
-        "--encoder-dim", "192,256,384,512,384,256",
-        "--feedforward-dim", "512,768,1024,1536,1024,768",
-        "--decoder-dim", "512", "--joiner-dim", "512",
-        "--causal", "1", "--chunk-size", "16,32,64,-1",
-        "--left-context-frames", "64,128,256,-1",
-        "--use-fp16", use_fp16,
-        "--use-mux", "0",
-        "--bucketing-sampler", "1",
-        "--num-buckets", str(tr.get("num_buckets", 8)),
-        "--drop-last", "0",
-        "--num-workers", str(tr.get("num_workers", 2)),
-        "--max-duration", str(tr.get("max_duration", 48)),
-        "--on-the-fly-feats", "1",
-        "--enable-spec-aug", "1",
-        "--enable-musan", "0",
-        "--tensorboard", "0",
-        "--save-every-n", str(save_every_n),
-        "--keep-last-k", "1",
-        "--base-lr", str(tr.get("base_lr", 0.0005)),
-        "--lr-batches", str(tr.get("lr_batches", 100000)),
-        "--lr-epochs", str(tr.get("lr_epochs", 100)),
-    ]
+    # Dòng lệnh dựng ở vietnote_ft_args (dùng chung với runner Colab, scripts/colab/vietnote_colab_train.py)
+    cmd = ["wsl", "--cd", to_wsl(REPO), "-e", "env", f"PYTHONPATH={pypath}"] + finetune_cmd(
+        cfg, python=WSL_FT_PYTHON, logged_cli=to_wsl(LOGGED_CLI), finetune_py=to_wsl(FINETUNE_PY),
+        exp_dir=to_wsl(exp_dir), manifest_dir=to_wsl(work_dir / "manifests"), weights_dir=to_wsl(weights_dir),
+        bpe_model=to_wsl(BPE_MODEL), pretrained_pt=to_wsl(PRETRAINED_PT), max_steps=args.max_steps)
 
     print(f"[TRAIN] {cfg['name']} -> {work_dir} (D: free={free_gib:.2f} GiB)...", flush=True)
     t0 = time.time()
