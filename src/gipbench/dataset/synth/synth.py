@@ -140,6 +140,11 @@ def main():
     ap.add_argument("--keep-sil", type=float, default=0.15, help="giây lặng chừa ở mỗi đầu sau khi cắt")
     ap.add_argument("--peak", type=float, default=0.9, help="đỉnh sau chuẩn hoá (0-1)")
     ap.add_argument("--abort-after-fails", type=int, default=20, help="dừng (mã 3) sau N lỗi liên tiếp; 0 = không dừng")
+    ap.add_argument("--max-clip-frac", type=float, default=0.0,
+                    help="ngưỡng clip_frac tối đa cho phép (0 = tắt lọc clipping ở bước tổng hợp)")
+    ap.add_argument("--workers", type=int, default=1, help="số luồng tổng hợp song song (vd 16 cho vieneu_lite)")
+    ap.add_argument("--bandlimit-prob", type=float, default=0.0,
+                    help="xác suất mô phỏng kênh băng hẹp 8 kHz (0 = giữ wideband)")
     args = ap.parse_args()
     provenance = json.loads(args.provenance.read_text(encoding="utf-8")) if args.provenance else None
     if args.provenance and not isinstance(provenance, dict):
@@ -184,43 +189,72 @@ def main():
         return (r.get("speaker") == f"tts:{backend.name}:{v.id}" and (r.get("tts") or {}).get("tts_text") == ln["tts_text"]
                 and p.exists() and p.stat().st_size > 44)
 
+    def _synth_one(ln, td):
+        sid, v = ln["id"], assign[ln["id"]]
+        raw = os.path.join(td, sid + backend.raw_ext)
+        try:
+            backend.synth(ln["tts_text"], v, raw)
+            x, sr = read_audio(raw)
+            y, st = postprocess(x, sr, TARGET_SR, args.keep_sil, args.peak)
+            if args.max_clip_frac > 0 and st["clip_frac"] > args.max_clip_frac:
+                raise RuntimeError(f"audio bị clipping ({st['clip_frac']:.4f} > {args.max_clip_frac})")
+            if len(y) < 0.2 * TARGET_SR:
+                raise RuntimeError(f"audio quá ngắn ({len(y) / TARGET_SR:.2f} s)")
+            channel = "wideband"
+            if args.bandlimit_prob > 0:
+                h = hashlib.sha256(f"bandlimit|{args.seed}|{sid}".encode("utf-8")).digest()
+                if int.from_bytes(h[:4], "big") / 2**32 < args.bandlimit_prob:
+                    from gipbench.dataset.synth.vieneu_lite import apply_bandlimit_8k
+
+                    y = apply_bandlimit_8k(y, TARGET_SR)
+                    channel = "narrowband_8k_sim"
+            write_wav16(str(out / "audio" / f"{sid}.wav"), y, TARGET_SR)
+            return True, (ln, v, y, st, channel), None
+        except Exception as e:  # noqa: BLE001
+            return False, (ln, v), {"id": sid, "voice": v.id, "error": f"{e.__class__.__name__}: {e}"[:500]}
+        finally:
+            try:
+                os.remove(raw)
+            except OSError:
+                pass
+
     errors, fails, n_done, n_skip = [], 0, 0, 0
     err_path = out / "synth_errors.jsonl"
     mf = open(man_path, "a", encoding="utf-8", newline="\n")
     with tempfile.TemporaryDirectory(prefix="tts_raw_") as td:
+        pending_items = []
         for ln in todo_lines:
-            sid, v = ln["id"], assign[ln["id"]]
+            sid = ln["id"]
             if sid in rows and valid(ln, rows[sid]):
                 n_skip += 1
-                continue
-            raw = os.path.join(td, sid + backend.raw_ext)
-            try:
-                backend.synth(ln["tts_text"], v, raw)
-                x, sr = read_audio(raw)
-                y, st = postprocess(x, sr, TARGET_SR, args.keep_sil, args.peak)
-                if len(y) < 0.2 * TARGET_SR:
-                    raise RuntimeError(f"audio quá ngắn ({len(y) / TARGET_SR:.2f} s)")
-                write_wav16(str(out / "audio" / f"{sid}.wav"), y, TARGET_SR)
-            except Exception as e:  # noqa: BLE001
+            else:
+                pending_items.append(ln)
+
+        if args.workers > 1 and pending_items:
+            from concurrent.futures import ThreadPoolExecutor
+
+            with ThreadPoolExecutor(max_workers=args.workers) as pool:
+                outcomes = list(pool.map(lambda item: _synth_one(item, td), pending_items))
+        else:
+            outcomes = (_synth_one(ln, td) for ln in pending_items)
+
+        for ok, payload, err in outcomes:
+            if not ok:
                 fails += 1
-                rec = {"id": sid, "voice": v.id, "error": f"{e.__class__.__name__}: {e}"[:500]}
-                errors.append(rec)
+                errors.append(err)
                 with open(err_path, "a", encoding="utf-8") as ef:
-                    ef.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                print(f"  LỖI {sid} ({v.id}): {rec['error'][:150]}")
+                    ef.write(json.dumps(err, ensure_ascii=False) + "\n")
+                print(f"  LỖI {err['id']} ({err['voice']}): {err['error'][:150]}")
                 if args.abort_after_fails and fails >= args.abort_after_fails:
                     mf.close()
                     sys.exit(f"DỪNG: {fails} lỗi liên tiếp, backend có vẻ hỏng (kiểm lệnh / engine). Xem {err_path}")
                 continue
-            finally:
-                try:
-                    os.remove(raw)
-                except OSError:
-                    pass
+            ln, v, y, st, channel = payload
+            sid = ln["id"]
             fails = 0
             row = {"id": sid, "split": "train", "audio": f"audio/{sid}.wav", "duration": round(len(y) / TARGET_SR, 3),
                    "text_tagged": ln["text_tagged"], "speaker": f"tts:{backend.name}:{v.id}", "source": f"tts:{sid}",
-                   "region": v.region, "gender": v.gender, "channel": "wideband", "domain": ln.get("domain") or "other",
+                   "region": v.region, "gender": v.gender, "channel": channel, "domain": ln.get("domain") or "other",
                    "dataset": "tts", "synthetic": True, "train_only": True,
                    "en_meta": span_levels(ln["text_tagged"], ln["readings"]),
                    "tts": {"backend": backend.name, "voice": v.id, "tts_text": ln["tts_text"], "readings": ln["readings"],

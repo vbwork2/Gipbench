@@ -1,0 +1,20 @@
+# Pre-registered (L3) A/B config for S2: VieNeu-TTS-lite + tts_lexicon.tsv phoneticized CS readings.
+id: pro_s2_tts_vieneu_v2
+hypothesis: >-
+  Feeding VieNeu-TTS-lite GPU server with tts_lexicon.tsv readings (strong/mid/native) and
+  multi-voice regional assignment, guarded by clipping rejection (max_clip_frac=0.001) and
+  deterministic 8 kHz bandlimit augmentation, raises ASR triage pass rate substantially above the
+  baseline 3/12 (25%) plain-text VieNeu CPU pilot.
+script: data/work/vietnote/tts/script/tts_script.jsonl
+catalog: catalog/train-v1
+arms:
+  arm_a_plain: "plain_text(text_tagged), single voice"
+  arm_b_lexicon: "tts_text via tts_lexicon.tsv + multi-voice regional assignment"
+controls:
+  - identical script rows (seed=0, limit=50)
+  - identical VieNeu-TTS-lite server weights and postprocessing (16 kHz PCM16, peak=0.9)
+  - max_clip_frac: 0.001
+gates:
+  asr_triage_pass_rate: ">= 0.60 on Arm B (vs 0.25 baseline)"
+  human_blind_review: "naturalness >= 3.0/5.0, span correctness >= 90%, zero audible clipping"
+  leak_check: "check_ref_audio against all locked bench/dev manifests == 0 errors"

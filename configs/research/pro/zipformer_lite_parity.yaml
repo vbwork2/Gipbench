@@ -1,0 +1,21 @@
+# Pre-registered (L3) verification config for S1: zipformer-asr-lite VietNote-78M GPU engine.
+id: pro_s1_zipformer_lite_parity
+hypothesis: >-
+  Porting the dotieuthien/zipformer-asr-lite engine (batched PyTorch Kaldi fbank, ORT IO-Binding,
+  PyTorch decoder/joiner with CUDA graph slots, and 30s sliding window with 4s overlap) to
+  VietNote-78M offline FP32 preserves exact greedy transcription parity while eliminating the >45s
+  ONNX Reshape failure and running inside RTX 3050 4 GB VRAM limits.
+inputs:
+  model_dir: models/vietnote78/offline/fp32
+  parity_manifest: data/work/vietnote/torch_checks/parity12.jsonl
+  reference_hyps: data/work/vietnote/torch_checks/pytorch_offline_greedy.jsonl
+  profile: rtx3050_4gb
+controls:
+  - exact FP32 model weights (encoder.onnx, decoder.onnx, joiner.onnx)
+  - deterministic greedy decoding (blank_penalty=0.0)
+  - sliding window window_s=30.0, extra_s=2.0
+gates:
+  parity_diff_count: "== 0 on parity12.jsonl (12/12 exact hyp match)"
+  vn_words_valid: "12/12 rows reconstruct cleanly via gipbench.infer.hybrid.vn_words"
+  long_audio_stability: "0 Reshape errors on >40s utterances (e.g. e0_vietmed_utt_id_test_000865)"
+  vram_budget: "peak GPU memory < 3.2 GiB on rtx3050_4gb profile"

@@ -2,7 +2,7 @@
 from pathlib import Path
 from typing import Dict
 
-ENGINES = ("sherpa_transducer", "viegem", "faster_whisper", "qwen3_asr")
+ENGINES = ("sherpa_transducer", "zipformer_lite", "viegem", "faster_whisper", "qwen3_asr")
 
 
 def build_adapter(cfg: Dict, work_dir: Path):
@@ -10,6 +10,9 @@ def build_adapter(cfg: Dict, work_dir: Path):
     if eng == "sherpa_transducer":
         from gipbench.infer.adapters.sherpa_transducer import SherpaTransducerAdapter
         return SherpaTransducerAdapter(cfg, work_dir)
+    if eng == "zipformer_lite":
+        from gipbench.infer.adapters.zipformer_lite import ZipformerLiteAdapter
+        return ZipformerLiteAdapter(cfg, work_dir)
     if eng == "viegem":
         from gipbench.infer.adapters.viegem import VieGemAdapter
         return VieGemAdapter(cfg)

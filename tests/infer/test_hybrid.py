@@ -3,7 +3,15 @@ chắc, khi VietNote đã ra từ Anh chắc chắn, khi lệch thời gian và 
 
 import unittest
 
-from gipbench.infer.hybrid import fuse_align_splice, fuse_conf_splice, load_hybrid_cfg, vn_words, whisper_trigger
+from gipbench.infer.hybrid import (
+    fuse_align_splice,
+    fuse_conf_splice,
+    is_valid_vi_syllable,
+    load_hybrid_cfg,
+    vn_words,
+    whisper_trigger,
+    whisper_trigger_v21,
+)
 
 
 def vn(words, lps=None, t0=0.0, dt=0.3):
@@ -120,6 +128,29 @@ class TestHybrid(unittest.TestCase):
         cfg = load_hybrid_cfg(preset="deliverable_2026_12_01", overrides={"sim_min": 0.42})
         self.assertEqual(cfg["sim_min"], 0.42)
         self.assertIn("tau_w", cfg)
+
+    def test_is_valid_vi_syllable_and_trigger_v21(self):
+        import tempfile
+        from pathlib import Path
+        from gipbench.infer import hybrid as H
+
+        self.assertTrue(is_valid_vi_syllable("việt"))
+        self.assertTrue(is_valid_vi_syllable("xờ"))
+        self.assertFalse(is_valid_vi_syllable("fast"))
+        self.assertFalse(is_valid_vi_syllable("zalo"))
+        self.assertFalse(is_valid_vi_syllable("gpt"))
+
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "mini_dict.txt"
+            p.write_text("xem\ncái\nnày\nhôm\nnay\ntrời\nđẹp\n", encoding="utf-8")
+            H._VI_DICT = None
+            H._VI_DICT_PATH = None
+            self.assertFalse(whisper_trigger_v21("hôm nay trời đẹp", vi_dict_path=str(p)))
+            self.assertTrue(whisper_trigger_v21("xem cái cờ líp này", vi_dict_path=str(p)))
+            self.assertTrue(whisper_trigger_v21("cài đặt xờ cờ ríp", vi_dict_path=str(p)))
+            self.assertTrue(whisper_trigger_v21("cài đặt bin với script", vi_dict_path=str(p)))
+            H._VI_DICT = None
+            H._VI_DICT_PATH = None
 
 
 if __name__ == "__main__":

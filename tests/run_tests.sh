@@ -18,6 +18,7 @@ run span_metrics python tests/bench/test_span_metrics.py
 run dev_tools python tests/integration/test_dev_tools.py
 run converters python tests/dataset/test_converters.py "$T/converters"
 run tts python tests/dataset/test_tts.py
+run vieneu_lite python tests/dataset/test_vieneu_lite.py
 run hard_mining python tests/dataset/test_hard_mining.py
 for f in tests/model/test_*.py; do [ -f "$f" ] && run "$(basename "$f" .py)" python "$f"; done
 # đánh giá đa bộ dữ liệu (feat/general-asr): chuẩn hoá có phiên bản, chấm điểm, rò rỉ, registry, adapter

@@ -510,7 +510,33 @@ class EdgeBackend(Backend):
         asyncio.run(edge_tts.Communicate(text, str(voice), rate=self.rate).save(str(out_path)))
 
 
-BACKENDS = ("mock", "command", "python", "edge")
+class VieNeuLiteBackend(Backend):
+    """HTTP client for dotieuthien/vieneu-tts-lite GPU streaming server."""
+    name = "vieneu_lite"
+    raw_ext = ".wav"
+
+    def __init__(self, base_url: str = "http://127.0.0.1:8000", timeout: float = 60.0,
+                 sample_rate: int = 48000, max_retries: int = 2, clip_threshold: float = 0.995,
+                 max_clip_frac: float = 0.001, response_format: str = "pcm", speed: float = 1.0, **opts):
+        super().__init__(**opts)
+        from gipbench.dataset.synth.vieneu_lite import VieNeuLiteClient
+
+        self.client = VieNeuLiteClient(
+            base_url=str(base_url),
+            timeout=float(timeout),
+            response_format=str(response_format),
+            sample_rate=int(sample_rate),
+            max_retries=int(max_retries),
+            clip_threshold=float(clip_threshold),
+            max_clip_frac=float(max_clip_frac),
+            speed=float(speed),
+        )
+
+    def synth(self, text, voice, out_path):
+        self.client.synthesize_to_wav(text, str(voice), str(out_path))
+
+
+BACKENDS = ("mock", "command", "python", "edge", "vieneu_lite")
 
 
 def coerce(v: str):
@@ -533,4 +559,6 @@ def make_backend(name: str, command: str = "", python_fn: str = "", opts: Option
         return PythonBackend(python_fn=python_fn, **opts)
     if name == "edge":
         return EdgeBackend(**opts)
+    if name == "vieneu_lite":
+        return VieNeuLiteBackend(timeout=timeout, **opts)
     raise SystemExit(f"backend '{name}' không có; chọn: {', '.join(BACKENDS)}")

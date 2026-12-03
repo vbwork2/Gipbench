@@ -20,6 +20,7 @@ from gipbench.core.align import align, char_edit_distance
 from gipbench.core.paths import REPO
 from gipbench.core.scoring import en_like
 from gipbench.core.textnorm import basic_tokens
+from gipbench.core.viet_syllable import parse_syllable, split_tone
 
 DEFAULT_CFG_YAML = REPO / "configs/research/pro/hybrid_conf_splice.yaml"
 
@@ -42,6 +43,9 @@ WRITTEN_FORMS = {
     "ii", "iii", "iv", "vii", "viii", "ix", "xii", "xiii", "xiv", "xvi", "xvii", "xviii", "xix", "xx", "xxi",
 }
 _VI_DICT = None
+_VI_DICT_PATH = None
+_VI_VOWEL_CHARS = set("aăâeêioôơuưy")
+_FORBIDDEN_VI_CHARS = set("fjwz")
 
 
 def whisper_trigger(vn_hyp: Optional[str]) -> bool:
@@ -49,6 +53,56 @@ def whisper_trigger(vn_hyp: Optional[str]) -> bool:
     token en_like (tách theo khoảng trắng; khung VietNote ra chữ thường). Chỉ câu nghi mới gọi Whisper và mới được ghép;
     câu không nghi giữ nguyên khung, kể cả khi có sẵn Whisper (C1 / C0 chạy Whisper trên mọi câu chỉ để tiết kiệm công)."""
     return any(en_like(t) for t in (vn_hyp or "").split())
+
+
+def is_valid_vi_syllable(tok: str) -> bool:
+    """Check whether ``tok`` conforms to basic Vietnamese syllable phonotactics."""
+    if not tok:
+        return False
+    base, _ = split_tone(tok.lower())
+    if not base or not base.isalpha() or any(ch in _FORBIDDEN_VI_CHARS for ch in base):
+        return False
+    parsed = parse_syllable(base)
+    if parsed is None:
+        return False
+    _, nucleus, _ = parsed
+    return bool(nucleus) and len(nucleus) <= 3 and all(ch in _VI_VOWEL_CHARS for ch in nucleus)
+
+
+def whisper_trigger_v21(
+    vn_hyp: Optional[str],
+    *,
+    vi_dict_path: Optional[str] = None,
+    min_oov_run: int = 2,
+) -> bool:
+    """Opt-in Hybrid v2.1 trigger catching both ``en_like`` tokens and Vietnamese-transliterated foreign spans."""
+    if whisper_trigger(vn_hyp):
+        return True
+    toks = basic_tokens(vn_hyp or "")
+    if not toks:
+        return False
+    for tok in toks:
+        if tok.isalpha() and not is_valid_vi_syllable(tok):
+            return True
+
+    resolved_path = vi_dict_path
+    if resolved_path is None:
+        cand = REPO / DEFAULT_CFG["vi_dict_path"]
+        if cand.is_file():
+            resolved_path = str(cand)
+    if resolved_path is None:
+        return False
+
+    lex = vi_dict(resolved_path)
+    run = 0
+    for tok in toks:
+        if tok.isalpha() and dict_key(tok) not in lex:
+            run += 1
+            if run >= min_oov_run:
+                return True
+        else:
+            run = 0
+    return False
 
 
 def load_hybrid_cfg(yaml_path: Optional[Path] = None, *, preset: Optional[str] = None,
@@ -67,18 +121,20 @@ def load_hybrid_cfg(yaml_path: Optional[Path] = None, *, preset: Optional[str] =
 
 
 def vi_dict(path: str):
-    """Tập từ / cụm tiếng Việt (Viet74K) sau basic_tokens, nạp một lần."""
-    global _VI_DICT
-    if _VI_DICT is None:
-        p = Path(path)
-        if not p.is_absolute():
-            p = REPO / p
+    """Tập từ / cụm tiếng Việt (Viet74K) sau basic_tokens, nạp một lần (theo path)."""
+    global _VI_DICT, _VI_DICT_PATH
+    p = Path(path)
+    if not p.is_absolute():
+        p = REPO / p
+    norm_p = str(p.resolve())
+    if _VI_DICT is None or _VI_DICT_PATH != norm_p:
         _VI_DICT = set()
         with open(p, encoding="utf-8") as f:
             for line in f:
                 t = dict_key(line.strip())
                 if t:
                     _VI_DICT.add(t)
+        _VI_DICT_PATH = norm_p
     return _VI_DICT
 
 

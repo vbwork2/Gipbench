@@ -1,0 +1,17 @@
+# Pre-registered (L3) experiment config for S4: Hybrid v2.1 non-Vietnamese / OOV-run Whisper trigger.
+id: pro_s4_hybrid_v21_trigger
+hypothesis: >-
+  Extending whisper_trigger with phonotactic validation (is_valid_vi_syllable) and consecutive
+  OOV-syllable detection (min_oov_run=2 against Viet74K) recovers the ~5% code-switched utterances
+  transliterated into Vietnamese syllables (e.g., 'cờ líp', 'xờ cờ ríp') that en_like-only misses,
+  without breaching the pure-Vietnamese Latin hallucination ceiling.
+backbone: ve03a_wise065 (offline FP32, beam 4)
+hybrid_cfg: configs/research/pro/hybrid_conf_splice.yaml (deliverable_2026_12_01)
+control: gipbench.infer.hybrid.whisper_trigger (en_like-only)
+selection_sets: [dev_v2_vi_select, dev_cs_select]
+report_sets: [dev_v2_vi_report, dev_cs_report]
+gates:
+  dev_v2_vi_en_hallucination_per100: "<= Base + 0.5 (strict ceiling)"
+  dev_v2_vi_wer_delta: "<= +0.05 pp"
+  dev_cs_report_sd: "<= control CS-WER (S+D) with CI95 improvement on non-en_like CS slice"
+seed: 0
