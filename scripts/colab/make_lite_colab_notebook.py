@@ -119,7 +119,15 @@ for pkg in ("torchaudio", "torchvision"):
 constraints.write_text("\n".join(pins) + "\n", encoding="utf-8")
 
 def pip_install(*pkgs):
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-c", str(constraints), *pkgs], check=True)
+    r = subprocess.run(
+        [sys.executable, "-m", "pip", "install", "-c", str(constraints), *pkgs],
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode != 0:
+        print(r.stdout[-3000:])
+        print(r.stderr[-3000:], file=sys.stderr)
+        raise subprocess.CalledProcessError(r.returncode, r.args)
 
 pip_install("onnxruntime-gpu", "onnx", "soundfile", "soxr", "pyyaml", "sentencepiece")
 import onnxruntime as ort
@@ -131,8 +139,24 @@ VIENEU_REPO = Path("/content/vieneu-tts-lite")
 if not VIENEU_REPO.exists():
     subprocess.run(["git", "clone", "--depth", "1", "https://github.com/dotieuthien/vieneu-tts-lite.git", str(VIENEU_REPO)], check=True)
 
-pip_install("vieneu[cuda]==3.8.3", "transformers==4.57.6", "fastapi==0.120.2", "uvicorn==0.38.0", "requests==2.32.5")
-print("Installed vieneu-tts-lite dependencies OK")
+# Install vieneu runtime deps without torch==2.8.0 (from [cuda] extra) or CPU onnxruntime
+pip_install(
+    "sea-g2p>=0.9.1",
+    "kaldi-native-fbank>=1.20",
+    "safetensors",
+    "librosa>=0.11.0",
+    "tokenizers>=0.20",
+    "huggingface_hub",
+    "transformers==4.57.6",
+    "fastapi==0.120.2",
+    "uvicorn==0.38.0",
+    "requests==2.32.5",
+)
+subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "vieneu==3.8.3"], check=True)
+import vieneu, vieneu_utils, transformers
+ort_after = ort.get_available_providers()
+assert "CUDAExecutionProvider" in ort_after, f"Lost CUDAExecutionProvider: {ort_after}"
+print("Installed vieneu-tts-lite dependencies OK | vieneu 3.8.3 | transformers", transformers.__version__)
 """
 )
 
