@@ -1,0 +1,74 @@
+# Experiment configuration: DeepJoinerMLP & Code-Switching Neuron Probing on VietNote-78M
+
+seed: 42
+
+model:
+  audit_path: configs/model_audit.json
+  checkpoint_path: models/vietnote78/pytorch/pretrained.pt
+  bpe_model_path: models/vietnote78/bpe.model
+  icefall_dir: models/vietnote78/upstream/icefall/icefall-9c966762e058bd7ba79d9da71e42fc06b64b703e
+  mlp_dim: 2048
+  num_layers: 2
+  dropout: 0.1
+  modality_dropout: 0.1
+  init_res_scale: 1.0
+
+training:
+  output_dir: exp/deepjoiner
+  lambda_l1: 5.0e-5
+  simple_loss_scale: 0.5
+  prune_range: 5
+  max_utt_sec: 20.0
+  min_utt_sec: 0.5
+  min_vi_replay_ratio: 0.50
+  grad_clip_norm: 5.0
+  stage1:
+    epochs: 6
+    lr: 1.0e-3
+    output_linear_lr_scale: 0.1
+    weight_decay: 1.0e-4
+    batch_size: 3
+    grad_accum: 5
+  stage2:
+    epochs: 2
+    unfreeze_encoder_stacks: 1
+    encoder_lr_scale: 0.1
+    lr: 5.0e-4
+    weight_decay: 1.0e-4
+    batch_size: 1
+    grad_accum: 16
+
+splits:
+  output_dir: exp/deepjoiner/splits
+  sources:
+    vi_dev: data/dev/dev_v2_vi.jsonl
+    vi_test: data/dl/evalsets/vimd/rows.jsonl
+    en_vi_accent: data/work/vietnote/corpus/pools/strategy_accented_en_l2arctic/manifest.jsonl
+    cs_train_vimedcss: data/pools/vimedcss_train_v4/manifest.jsonl
+    cs_train_vss: data/pools/vss_cs_v4/manifest.jsonl
+    cs_probing: data/dev/dev_interim_cs.jsonl
+    cs_test_v1: data/benchmarks/code_switch_v1_1/manifest.jsonl
+    cs_test_ggroup: data/benchmarks/cs_ggroup_v1/manifest.jsonl
+  counts:
+    train_vi_accent: 640
+    train_cs_vimedcss: 150
+    train_cs_vss: 150
+    train_en_vi_accent: 200
+    probing_vi_per_region: 30
+    probing_en_vi_accent: 80
+    probing_cs_mix: 100
+    test_vi_per_region: 40
+    test_en_vi_accent: 80
+    test_cs_v1: 60
+    test_cs_ggroup: 60
+
+probing:
+  output_dir: exp/deepjoiner/probing
+  k_values: [1, 4, 8, 16, 32, 64]
+  alphas: [0.25, 0.5, 1.0, 1.5]
+  accent_protect_quantile: 0.80
+  deletion_instability_delta_pct: 1.5
+
+evaluation:
+  results_dir: results
+  chunk_frames: 16

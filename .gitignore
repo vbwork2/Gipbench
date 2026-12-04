@@ -1,7 +1,12 @@
 data/
-models/
+models/*
+!models/__init__.py
+!models/deep_joiner.py
+!models/vietnote_loader.py
 exp/
-results/
+results/*
+!results/comparison_report.md
+!results/metrics.csv
 reports/**/*.html
 *.onnx
 *.pt
