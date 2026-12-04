@@ -1,0 +1,19 @@
+Model,Track_Config,Overall_WER,Sub_Rate,Del_Rate,Ins_Rate,CS_EN_WER,LCR_strict,LCR_extended,VI_North,VI_Central,VI_South,VI_Macro,Mean_Blank_Logit_Drift,RTF,P95_Chunk_ms,Stability_Flag,p_Overall_vs_Base,p_CS_vs_Base,p_CS_vs_RandomK
+vietnote78,Row 1: Track A (Baseline) - No Hook,15.77,8.42,4.56,2.79,41.78,3.83,7.29,7.34,12.39,7.67,9.13,+0.0000,0.0218,21.88,STABLE,—,—,—
+vietnote78,"Row 2: Track A + Best Encoder Steering (steering, a=0.25, lock=False)",15.72,8.36,4.56,2.80,41.96,3.65,7.10,7.34,12.19,7.56,9.03,-0.0277,0.0219,22.17,STABLE,0.3020,0.2758,0.5840
+vietnote78,"Row 2: Track A + Best Encoder Steering (steering, a=0.25, lock=True)",15.70,8.36,4.82,2.52,41.78,3.83,7.38,7.13,11.92,8.12,9.06,-0.0278,0.0286,28.77,STABLE,0.6306,1.0000,1.0000
+vietnote78,"Row 3: Track A + Best Base Joiner (mean_ablation, K=1, lock=False)",40.15,15.20,18.75,6.21,60.47,6.45,13.83,31.97,37.87,32.14,33.99,+0.5564,0.0271,29.75,BLANK-UNSTABLE,<0.0001,<0.0001,<0.0001
+vietnote78,"Row 3: Track A + Best Base Joiner (mean_ablation, K=1, lock=True)",24.84,9.49,11.04,4.31,48.78,4.21,10.28,15.78,22.32,16.30,18.13,+0.2484,0.0311,30.39,BLANK-UNSTABLE,<0.0001,<0.0001,<0.0001
+vietnote78,"Row 4: Track A + Random-K Base Joiner (5 seeds, K=1, mean_ablation)",16.11 ± 0.65,8.37 ± 0.12,5.04 ± 0.96,2.70 ± 0.20,42.07 ± 0.60,3.72 ± 0.27,7.10 ± 0.21,7.45 ± 0.38,12.69 ± 0.69,8.43 ± 1.16,9.52 ± 0.74,+0.5821,0.0244,25.05,STABLE,0.7212,1.0000,—
+vietnote78,Row 5: Track B (DeepJoinerMLP + VI_MONO KL) - No Hook,15.70,7.75,5.47,2.48,35.14,3.46,6.36,7.81,13.23,9.66,10.23,+0.0000,0.0371,36.38,STABLE,0.8278,<0.0001,—
+vietnote78,"Row 6: Track B + DeepJoinerMLP (zero_ablation [BEST]: zero_ablation, K=16, lock=False)",15.72,7.76,5.48,2.48,35.23,3.36,5.98,7.65,13.23,9.66,10.18,+0.0309,0.0413,39.13,STABLE,0.7550,0.8302,0.8302
+vietnote78,"Row 6: Track B + DeepJoinerMLP (mean_ablation: mean_ablation, K=4, lock=False)",15.69,7.78,5.46,2.45,35.33,3.46,6.36,7.76,13.18,9.66,10.20,+0.0048,0.0418,39.62,STABLE,0.9086,0.2744,0.2744
+vietnote78,"Row 6: Track B + DeepJoinerMLP (steering: steering, K=32, a=0.25, lock=False)",15.72,7.76,5.48,2.48,35.14,3.46,6.36,7.81,13.23,9.66,10.23,-0.0003,0.0441,41.19,STABLE,0.7336,1.0000,1.0000
+vietnote78,"Row 6: Track B + DeepJoinerMLP (conditional_gate: conditional_gate, K=32, a=0.25, th=1.173, lock=False)",15.70,7.75,5.47,2.48,35.14,3.46,6.36,7.81,13.23,9.66,10.23,+0.0019,0.0560,53.94,STABLE,1.0000,1.0000,1.0000
+vietnote78,"Row 6: Track B + DeepJoinerMLP (Accent-Protected Top-K: steering, K=16, a=0.5, accent_prot, lock=False)",15.72,7.76,5.48,2.48,35.14,3.46,6.36,7.81,13.23,9.66,10.23,+0.0093,0.0460,45.55,STABLE,0.7336,1.0000,1.0000
+vietnote78,"Row 6: Track B + Best DeepJoinerMLP (zero_ablation, K=16, lock=True)",15.64,7.75,5.40,2.50,35.14,3.46,6.08,7.55,13.23,9.40,10.06,+0.0303,0.0721,68.73,STABLE,0.4958,1.0000,1.0000
+vietnote78,"Row 7: Track B + Random-K DeepJoinerMLP (5 seeds, K=16, zero_ablation)",15.65 ± 0.04,7.71 ± 0.04,5.47 ± 0.02,2.47 ± 0.02,35.14 ± 0.07,3.61 ± 0.05,6.45 ± 0.00,7.69 ± 0.09,13.19 ± 0.04,9.63 ± 0.03,10.17 ± 0.04,+0.0051,0.0452,44.49,STABLE,0.1376,1.0000,—
+vietnote78,"Row 8: Track B + Encoder Steering (steering, a=1.0, lock=False)",15.81,7.62,5.80,2.39,34.67,3.27,6.54,7.81,13.65,9.91,10.46,+2.5254,0.0430,46.50,STABLE,0.3696,0.4432,0.4432
+vietnote78,"Row 8: Track B + Encoder Steering (steering, a=1.0, lock=True)",34.78,9.05,2.85,22.88,37.57,5.61,8.51,31.34,37.50,32.96,33.93,+2.3521,0.0541,47.12,STABLE,<0.0001,0.0320,0.0320
+vietnote78,"Row 9: Track B + Joint (Encoder + DeepJoiner, lock=False)",15.72,7.74,5.50,2.48,35.61,3.65,6.36,7.60,13.29,9.50,10.13,+1.3067,0.0366,35.98,STABLE,0.8446,0.1680,0.1680
+vietnote78,"Row 9: Track B + Joint (Encoder + DeepJoiner, lock=True)",15.49,8.02,4.54,2.94,34.95,3.92,6.92,7.39,13.71,7.97,9.69,+1.2679,0.0569,49.60,STABLE,0.3654,0.8524,0.8524

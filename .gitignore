@@ -3,10 +3,15 @@ models/*
 !models/__init__.py
 !models/deep_joiner.py
 !models/vietnote_loader.py
+!models/backbone_loader.py
 exp/
 results/*
 !results/comparison_report.md
 !results/metrics.csv
+!results/metrics_iter1.csv
+!results/comparison_report_iter1.md
+!results/*_metrics.csv
+!results/comparison_report_iter2.md
 reports/**/*.html
 *.onnx
 *.pt

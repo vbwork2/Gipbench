@@ -1,4 +1,4 @@
-"""Phase 3.1: Decode the Probing Set and align/tag (utt_id, t, u) decoding events."""
+"""Phase 3.1 (Iter 2): Decode Probing Set, expand CS_FAIL_PHONETIC taxonomy, and export top-30 errors."""
 
 import argparse
 from collections import Counter
@@ -14,11 +14,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from models.vietnote_loader import (
+from models.backbone_loader import (
+    encode_text_for_model,
     get_fbank_extractor,
     greedy_decode_utterance,
     load_audio_16k,
-    load_vietnote_model,
+    load_backbone_model,
 )
 from probing.data_utils import (
     levenshtein_align,
@@ -26,8 +27,8 @@ from probing.data_utils import (
     load_split,
     normalize_words,
     parse_reference_words,
-    word_has_vi_diacritic,
 )
+from probing.vi_lexicon import classify_cs_error
 
 
 def map_hyp_tokens_to_word_spans(
@@ -44,7 +45,7 @@ def map_hyp_tokens_to_word_spans(
 
     for u, (tid, frame_t) in enumerate(zip(token_ids, token_frames)):
         piece = sp.id_to_piece(int(tid))
-        starts_word = piece.startswith("\u2581") or not raw_groups and not cur_pieces
+        starts_word = piece.startswith("\u2581") or (not raw_groups and not cur_pieces)
         if starts_word and cur_pieces:
             raw_groups.append(
                 {
@@ -91,12 +92,15 @@ def align_and_tag_utterance(
     row: Dict[str, Any],
     decode_out,
     sp,
-    token_taxonomy: Optional[List[str]],
+    audit_cfg: Dict[str, Any],
     blank_id: int,
     max_blank_steps: int,
     rng: random.Random,
+    error_pairs: Counter,
+    cs_sub_buckets: Counter,
 ) -> List[Dict[str, Any]]:
-    """Tag decoding events into CS_FAIL_PHONETIC, CS_PASS, VI_MONO_STEP, BLANK_STEP."""
+    """Tag decoding events into CS_FAIL_PHONETIC (extended), CS_FAIL_SUBWORD_EN, CS_PASS, VI_MONO_STEP, BLANK_STEP."""
+    token_taxonomy = audit_cfg.get("token_taxonomy")
     ref_pairs = parse_reference_words(row)
     ref_words = [w for w, _ in ref_pairs]
     hyp_spans = map_hyp_tokens_to_word_spans(decode_out.token_ids, decode_out.token_frames, sp)
@@ -109,16 +113,22 @@ def align_and_tag_utterance(
     region = row.get("region", "unk")
 
     for idx, (r_idx, h_idx, op) in enumerate(ops):
-        if r_idx is None or h_idx is None:
+        if r_idx is None:
             continue
         ref_word, is_en = ref_pairs[r_idx]
-        span = hyp_spans[h_idx]
-        t_frame = int(span["t"])
-        u_step = int(span["u"])
-        ctx = list(decode_out.trace[t_frame].ctx) if t_frame < len(decode_out.trace) else [-1, blank_id]
-
         if is_en:
+            if op == "DEL" or h_idx is None:
+                cs_sub_buckets["CS_FAIL_DELETION"] += 1
+                error_pairs[(ref_word, "<DEL>", "CS_FAIL_DELETION")] += 1
+                continue
+
+            span = hyp_spans[h_idx]
+            t_frame = int(span["t"])
+            u_step = int(span["u"])
+            ctx = list(decode_out.trace[t_frame].ctx) if t_frame < len(decode_out.trace) else [-1, blank_id]
+
             if op == "OK":
+                cs_sub_buckets["CS_PASS"] += 1
                 events.append(
                     {
                         "utt_id": row["id"],
@@ -126,6 +136,7 @@ def align_and_tag_utterance(
                         "stratum": stratum,
                         "region": region,
                         "bucket": "CS_PASS",
+                        "sub_bucket": "CS_PASS",
                         "t": t_frame,
                         "u": u_step,
                         "ctx": ctx,
@@ -139,10 +150,16 @@ def align_and_tag_utterance(
                 for nb in (idx - 1, idx + 1):
                     if 0 <= nb < len(ops) and ops[nb][2] == "INS" and ops[nb][1] is not None:
                         cand_words.append(hyp_spans[ops[nb][1]]["word"])
-                has_vi = any(word_has_vi_diacritic(cw, sp, token_taxonomy) for cw in cand_words)
-                # Treat explicit VI-diacritic substitutions (or phonetic non-EN substitutions in S_EN_VI_ACCENT / S_CS_MIX)
-                ref_bpe = sp.encode(ref_word)
-                if has_vi and ref_bpe:
+                cs_cls = classify_cs_error(ref_word, cand_words, sp=sp, token_taxonomy=token_taxonomy)
+                cs_sub_buckets[cs_cls] += 1
+                hyp_disp = " ".join(cand_words)
+                error_pairs[(ref_word, hyp_disp, cs_cls)] += 1
+
+                ref_bpe = encode_text_for_model(sp, ref_word, audit_cfg)
+                if not ref_bpe:
+                    continue
+
+                if cs_cls in ("CS_FAIL_PHONETIC_ACCENTED", "CS_FAIL_PHONETIC_UNACCENTED"):
                     events.append(
                         {
                             "utt_id": row["id"],
@@ -150,17 +167,40 @@ def align_and_tag_utterance(
                             "stratum": stratum,
                             "region": region,
                             "bucket": "CS_FAIL_PHONETIC",
+                            "sub_bucket": cs_cls,
                             "t": t_frame,
                             "u": u_step,
                             "ctx": ctx,
                             "ref_word": ref_word,
-                            "hyp_word": span["word"],
+                            "hyp_word": hyp_disp,
+                            "y_vi_wrong": int(span["first_token_id"]),
+                            "y_en_true": int(ref_bpe[0]),
+                        }
+                    )
+                elif cs_cls == "CS_FAIL_SUBWORD_EN":
+                    events.append(
+                        {
+                            "utt_id": row["id"],
+                            "audio": row["audio"],
+                            "stratum": stratum,
+                            "region": region,
+                            "bucket": "CS_FAIL_SUBWORD_EN",
+                            "sub_bucket": cs_cls,
+                            "t": t_frame,
+                            "u": u_step,
+                            "ctx": ctx,
+                            "ref_word": ref_word,
+                            "hyp_word": hyp_disp,
                             "y_vi_wrong": int(span["first_token_id"]),
                             "y_en_true": int(ref_bpe[0]),
                         }
                     )
         else:
-            if op == "OK":
+            if op == "OK" and h_idx is not None:
+                span = hyp_spans[h_idx]
+                t_frame = int(span["t"])
+                u_step = int(span["u"])
+                ctx = list(decode_out.trace[t_frame].ctx) if t_frame < len(decode_out.trace) else [-1, blank_id]
                 events.append(
                     {
                         "utt_id": row["id"],
@@ -168,6 +208,7 @@ def align_and_tag_utterance(
                         "stratum": stratum,
                         "region": region,
                         "bucket": "VI_MONO_STEP",
+                        "sub_bucket": "VI_MONO_STEP",
                         "t": t_frame,
                         "u": u_step,
                         "ctx": ctx,
@@ -192,6 +233,7 @@ def align_and_tag_utterance(
                     "stratum": stratum,
                     "region": region,
                     "bucket": "BLANK_STEP",
+                    "sub_bucket": "BLANK_STEP",
                     "t": int(tr.t),
                     "u": int(tr.u),
                     "ctx": list(tr.ctx),
@@ -202,34 +244,41 @@ def align_and_tag_utterance(
 
 
 def run_align_events(
+    model_tag: str,
     track: str,
     checkpoint: Optional[Path],
     cfg: Dict[str, Any],
     device: str = "cuda",
     max_blank_steps: int = 4,
 ) -> Path:
+    m_entry = cfg["models"][model_tag]
     m_cfg = cfg["model"]
     probing_path = REPO_ROOT / cfg["splits"]["output_dir"] / "probing.jsonl"
     probing_rows = load_split(probing_path)
 
     dev = torch.device(device if (device != "cuda" or torch.cuda.is_available()) else "cpu")
-    model, sp, audit_cfg = load_vietnote_model(
+    ckpt = checkpoint or (
+        m_entry["checkpoint_path"]
+        if track == "track_a"
+        else (REPO_ROOT / cfg["training"]["output_dir"] / model_tag / "checkpoints/deep_joiner_best.pt")
+    )
+    model, sp, audit_cfg = load_backbone_model(
+        model_tag=model_tag,
         track=track,
-        checkpoint=checkpoint or m_cfg["checkpoint_path"],
-        audit_path=m_cfg["audit_path"],
+        checkpoint=ckpt,
+        audit_path=m_entry["audit_path"],
         device=dev,
-        mlp_dim=int(m_cfg["mlp_dim"]),
-        num_layers=int(m_cfg["num_layers"]),
-        dropout=float(m_cfg["dropout"]),
     )
     model.eval()
     fbank = get_fbank_extractor(dev)
     blank_id = int(audit_cfg["blank_id"])
     ctx_size = int(audit_cfg["context_size"])
-    token_taxonomy = audit_cfg.get("token_taxonomy")
 
     rng = random.Random(int(cfg["seed"]))
     all_events: List[Dict[str, Any]] = []
+    error_pairs: Counter = Counter()
+    cs_sub_buckets: Counter = Counter()
+
     for row in probing_rows:
         wav = load_audio_16k(REPO_ROOT / row["audio"])
         out = greedy_decode_utterance(
@@ -247,14 +296,17 @@ def run_align_events(
                 row,
                 out,
                 sp,
-                token_taxonomy,
+                audit_cfg,
                 blank_id=blank_id,
                 max_blank_steps=max_blank_steps,
                 rng=rng,
+                error_pairs=error_pairs,
+                cs_sub_buckets=cs_sub_buckets,
             )
         )
 
-    out_dir = REPO_ROOT / cfg["probing"]["output_dir"] / track
+    probe_root = REPO_ROOT / cfg["probing"]["output_dir"] / model_tag
+    out_dir = probe_root / track
     out_dir.mkdir(parents=True, exist_ok=True)
     events_path = out_dir / "events.jsonl"
     events_path.write_text(
@@ -263,27 +315,51 @@ def run_align_events(
     )
 
     counts = dict(Counter(ev["bucket"] for ev in all_events))
+    sub_counts = dict(cs_sub_buckets)
     by_stratum = {}
     for s in ("S_VI_ACCENT", "S_EN_VI_ACCENT", "S_CS_MIX"):
         by_stratum[s] = dict(Counter(ev["bucket"] for ev in all_events if ev["stratum"] == s))
-    summary = {"track": track, "total_events": len(all_events), "counts": counts, "by_stratum": by_stratum}
+    summary = {
+        "model_tag": model_tag,
+        "track": track,
+        "total_events": len(all_events),
+        "counts": counts,
+        "cs_sub_buckets": sub_counts,
+        "by_stratum": by_stratum,
+    }
     (out_dir / "event_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"[{track}] Aligned {len(all_events)} events -> {events_path}: {counts}")
+
+    top30_path = probe_root / "cs_error_top30.json"
+    top30_data = json.loads(top30_path.read_text(encoding="utf-8")) if top30_path.is_file() else {}
+    top30_data[track] = {
+        "cs_sub_buckets": sub_counts,
+        "top30_errors": [
+            {"ref": r, "hyp": h, "bucket": b, "count": int(c)}
+            for (r, h, b), c in error_pairs.most_common(30)
+        ],
+    }
+    top30_path.write_text(json.dumps(top30_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print(
+        f"[{model_tag}/{track}] Aligned {len(all_events)} events -> {events_path} | "
+        f"counts={counts} | cs_sub_buckets={sub_counts}"
+    )
     return events_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "configs/deepjoiner_experiment.yaml")
+    parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--track", choices=["track_a", "track_b"], required=True)
     parser.add_argument("--checkpoint", type=Path, default=None)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
     cfg = load_experiment_config(args.config)
-    run_align_events(args.track, args.checkpoint, cfg, device=args.device)
+    run_align_events(args.model_tag, args.track, args.checkpoint, cfg, device=args.device)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,8 @@ import unicodedata
 import numpy as np
 import yaml
 
+from probing.vi_lexicon import classify_cs_error
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 _EN_SPAN_RE = re.compile(r"<en>(.*?)</en>", re.DOTALL)
@@ -133,10 +135,18 @@ def compute_corpus_metrics(
     records: Sequence[Dict[str, Any]],
     sp=None,
     token_taxonomy: Optional[Sequence[str]] = None,
-) -> Dict[str, Any]:
-    """Compute all 6 mandatory Phase 4 evaluation metrics over decoded records."""
+    return_utterance_stats: bool = False,
+) -> Any:
+    """Compute all mandatory metrics + extended LCR + optional per-utterance alignment stats."""
     tot_sub = tot_del = tot_ins = tot_ref = 0
-    en_ref = en_err = en_lcr = 0
+    en_ref = en_err = 0
+    cs_counts = {
+        "CS_PASS": 0,
+        "CS_FAIL_PHONETIC_ACCENTED": 0,
+        "CS_FAIL_PHONETIC_UNACCENTED": 0,
+        "CS_FAIL_SUBWORD_EN": 0,
+        "CS_FAIL_DELETION": 0,
+    }
     region_stats: Dict[str, List[int]] = {
         "North": [0, 0],
         "Central": [0, 0],
@@ -146,6 +156,7 @@ def compute_corpus_metrics(
     total_infer_s = 0.0
     chunk_lats: List[float] = []
     drifts: List[float] = []
+    utt_stats: List[Dict[str, Any]] = []
 
     for rec in records:
         ref_pairs = parse_reference_words(rec)
@@ -164,19 +175,53 @@ def compute_corpus_metrics(
                 region_stats[reg][0] += sub_n + del_n + ins_n
                 region_stats[reg][1] += len(ref_words)
 
+        cs_s = cs_d = cs_i = cs_n = 0
+        cs_correct_bools: List[bool] = []
         for idx, (r_idx, h_idx, op) in enumerate(ops):
             if r_idx is not None and ref_pairs[r_idx][1]:
                 en_ref += 1
-                if op != "OK":
+                cs_n += 1
+                if op == "OK":
+                    cs_counts["CS_PASS"] += 1
+                    cs_correct_bools.append(True)
+                else:
                     en_err += 1
-                    if op == "SUB" and h_idx is not None:
-                        cand_words = [hyp_words[h_idx]]
-                        # Also inspect immediately adjacent insertions (e.g., 1 EN word -> 2 VI syllables).
+                    cs_correct_bools.append(False)
+                    if op == "DEL":
+                        cs_d += 1
+                        cs_counts["CS_FAIL_DELETION"] += 1
+                    else:
+                        cs_s += 1
+                        cand_words: List[str] = []
+                        if h_idx is not None:
+                            cand_words.append(hyp_words[h_idx])
                         for nb in (idx - 1, idx + 1):
                             if 0 <= nb < len(ops) and ops[nb][2] == "INS" and ops[nb][1] is not None:
                                 cand_words.append(hyp_words[ops[nb][1]])
-                        if any(word_has_vi_diacritic(cw, sp, token_taxonomy) for cw in cand_words):
-                            en_lcr += 1
+                        cs_cls = classify_cs_error(
+                            ref_pairs[r_idx][0], cand_words, sp=sp, token_taxonomy=token_taxonomy
+                        )
+                        cs_counts[cs_cls] += 1
+
+        if return_utterance_stats:
+            utt_stats.append(
+                {
+                    "utt_id": rec["id"],
+                    "stratum": rec.get("stratum", ""),
+                    "region": rec.get("region", "unk"),
+                    "ref_words": ref_words,
+                    "hyp_words": hyp_words,
+                    "S": int(sub_n),
+                    "D": int(del_n),
+                    "I": int(ins_n),
+                    "N": int(len(ref_words)),
+                    "cs_S": int(cs_s),
+                    "cs_D": int(cs_d),
+                    "cs_I": int(cs_i),
+                    "cs_N": int(cs_n),
+                    "per_cs_word_correct_bools": cs_correct_bools,
+                }
+            )
 
         total_audio_s += float(rec.get("duration", 0.0))
         total_infer_s += (float(rec.get("encode_ms", 0.0)) + float(rec.get("decode_ms", 0.0))) / 1000.0
@@ -185,9 +230,16 @@ def compute_corpus_metrics(
             drifts.append(float(rec["mean_blank_logit_drift"]))
 
     overall_wer = 100.0 * (tot_sub + tot_del + tot_ins) / max(1, tot_ref)
+    sub_rate = 100.0 * tot_sub / max(1, tot_ref)
     deletion_rate = 100.0 * tot_del / max(1, tot_ref)
+    ins_rate = 100.0 * tot_ins / max(1, tot_ref)
     cs_en_wer = 100.0 * en_err / max(1, en_ref)
-    lcr = 100.0 * en_lcr / max(1, en_ref)
+    lcr_strict = 100.0 * cs_counts["CS_FAIL_PHONETIC_ACCENTED"] / max(1, en_ref)
+    lcr_extended = (
+        100.0
+        * (cs_counts["CS_FAIL_PHONETIC_ACCENTED"] + cs_counts["CS_FAIL_PHONETIC_UNACCENTED"])
+        / max(1, en_ref)
+    )
 
     vi_wer_by_region = {
         reg: (100.0 * errs / max(1, refs)) if refs > 0 else 0.0
@@ -198,15 +250,20 @@ def compute_corpus_metrics(
     p95_chunk_ms = float(np.percentile(chunk_lats, 95)) if chunk_lats else 0.0
     mean_drift = float(np.mean(drifts)) if drifts else 0.0
 
-    return {
+    metrics = {
         "Overall_WER": round(overall_wer, 3),
+        "Sub_Rate": round(sub_rate, 3),
+        "Del_Rate": round(deletion_rate, 3),
+        "Ins_Rate": round(ins_rate, 3),
         "Sub": int(tot_sub),
         "Del": int(tot_del),
         "Ins": int(tot_ins),
         "Ref_Words": int(tot_ref),
         "CS_EN_WER": round(cs_en_wer, 3),
         "CS_EN_Ref_Words": int(en_ref),
-        "LCR": round(lcr, 3),
+        "LCR": round(lcr_strict, 3),
+        "LCR_strict": round(lcr_strict, 3),
+        "LCR_extended": round(lcr_extended, 3),
         "VI_Accent_North_WER": round(vi_wer_by_region["North"], 3),
         "VI_Accent_Central_WER": round(vi_wer_by_region["Central"], 3),
         "VI_Accent_South_WER": round(vi_wer_by_region["South"], 3),
@@ -216,6 +273,9 @@ def compute_corpus_metrics(
         "RTF": round(rtf, 4),
         "P95_Chunk_Latency_ms": round(p95_chunk_ms, 3),
     }
+    if return_utterance_stats:
+        return metrics, utt_stats
+    return metrics
 
 
 def _load_manifest_rows(rel_path: str) -> Tuple[Path, List[Dict[str, Any]]]:

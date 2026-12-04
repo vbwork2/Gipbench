@@ -131,12 +131,13 @@ class DeepJoinerMLP(nn.Module):
                 block._last_l1 = None
         return self
 
-    def forward(
+    def forward_with_base(
         self,
         encoder_out: torch.Tensor,
         decoder_out: torch.Tensor,
         project_input: bool = True,
-    ) -> torch.Tensor:
+    ):
+        """Return (logits, z0) so Stage 1 KL distillation reuses z0 at zero extra Encoder cost."""
         assert encoder_out.ndim == decoder_out.ndim, (
             encoder_out.shape,
             decoder_out.shape,
@@ -166,7 +167,16 @@ class DeepJoinerMLP(nn.Module):
             h = block(h)
 
         z_out = z0 + self.res_scale * self.out_proj(h)
-        return self.output_linear(z_out)
+        return self.output_linear(z_out), z0
+
+    def forward(
+        self,
+        encoder_out: torch.Tensor,
+        decoder_out: torch.Tensor,
+        project_input: bool = True,
+    ) -> torch.Tensor:
+        logits, _ = self.forward_with_base(encoder_out, decoder_out, project_input=project_input)
+        return logits
 
     def get_l1_sparsity_loss(self) -> torch.Tensor:
         """Return mean L1 sparsity across SwiGLU activations during training, else 0."""

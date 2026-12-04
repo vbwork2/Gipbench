@@ -1,15 +1,29 @@
-# Experiment configuration: DeepJoinerMLP & Code-Switching Neuron Probing on VietNote-78M
+# Experiment configuration: DeepJoinerMLP & Code-Switching Neuron Probing (Iteration 2)
 
 seed: 42
 
+models:
+  vietnote78:
+    model_dir: models/vietnote78
+    audit_path: configs/model_audit_vietnote78.json
+    checkpoint_path: models/vietnote78/pytorch/pretrained.pt
+    bpe_model_path: models/vietnote78/bpe.model
+    icefall_dir: models/vietnote78/upstream/icefall/icefall-9c966762e058bd7ba79d9da71e42fc06b64b703e
+  gipformer15:
+    model_dir: models/gip15
+    audit_path: configs/model_audit_gipformer15.json
+    checkpoint_path: models/gip15/model.pt
+    bpe_model_path: models/gip15/bpe.model
+    icefall_dir: models/vietnote78/upstream/icefall/icefall-9c966762e058bd7ba79d9da71e42fc06b64b703e
+
 model:
-  audit_path: configs/model_audit.json
+  audit_path: configs/model_audit_vietnote78.json
   checkpoint_path: models/vietnote78/pytorch/pretrained.pt
   bpe_model_path: models/vietnote78/bpe.model
   icefall_dir: models/vietnote78/upstream/icefall/icefall-9c966762e058bd7ba79d9da71e42fc06b64b703e
   mlp_dim: 2048
   num_layers: 2
-  dropout: 0.1
+  dropout: 0.15
   modality_dropout: 0.1
   init_res_scale: 1.0
 
@@ -17,24 +31,30 @@ training:
   output_dir: exp/deepjoiner
   lambda_l1: 5.0e-5
   simple_loss_scale: 0.5
+  kl_temp: 2.0
+  ablation_lambda_kl: [0.5, 1.0]
+  ablation_mlp_dims: [1024, 2048]
+  fallback_lambda_kl: 2.0
+  freeze_output_linear_stage1: true
+  probing_vi_max_regression_pct: 0.30
   prune_range: 5
   max_utt_sec: 20.0
   min_utt_sec: 0.5
   min_vi_replay_ratio: 0.50
   grad_clip_norm: 5.0
   stage1:
-    epochs: 6
-    lr: 1.0e-3
-    output_linear_lr_scale: 0.1
-    weight_decay: 1.0e-4
-    batch_size: 3
-    grad_accum: 5
+    epochs: 8
+    lr: 5.0e-4
+    output_linear_lr_scale: 0.0
+    weight_decay: 1.0e-2
+    batch_size: 4
+    grad_accum: 4
   stage2:
-    epochs: 2
+    epochs: 0
     unfreeze_encoder_stacks: 1
     encoder_lr_scale: 0.1
-    lr: 5.0e-4
-    weight_decay: 1.0e-4
+    lr: 2.0e-4
+    weight_decay: 1.0e-2
     batch_size: 1
     grad_accum: 16
 
@@ -66,8 +86,13 @@ probing:
   output_dir: exp/deepjoiner/probing
   k_values: [1, 4, 8, 16, 32, 64]
   alphas: [0.25, 0.5, 1.0, 1.5]
+  random_k_seeds: [42, 43, 44, 45, 46]
   accent_protect_quantile: 0.80
   deletion_instability_delta_pct: 1.5
+
+stats:
+  bootstrap_iters: 10000
+  bootstrap_seed: 2026
 
 evaluation:
   results_dir: results

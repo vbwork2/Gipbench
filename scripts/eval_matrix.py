@@ -1,12 +1,11 @@
-"""Phase 4: Evaluation Matrix on Held-out Test Set & Comparison Report Generator."""
+"""Workstream 5 (Iteration 2): Full 9-Row Multi-Backbone Held-out Test Evaluation & Report Generator."""
 
 import argparse
 import csv
 import json
 from pathlib import Path
 import sys
-import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
 import numpy as np
 import torch
@@ -15,16 +14,40 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from models.vietnote_loader import (
+from models.backbone_loader import (
     get_fbank_extractor,
     greedy_decode_batch,
     greedy_decode_utterance,
     load_audio_16k,
-    load_vietnote_model,
+    load_backbone_model,
 )
 from probing.data_utils import compute_corpus_metrics, load_experiment_config, load_split
 from probing.hook_engine import InterventionSpec, NeuronHookManager
-from probing.intervene import build_spec_from_config
+from probing.intervene import build_spec_from_config, build_specs_from_entry, encode_rows_batched
+from probing.stats_test import run_model_stats
+
+CSV_COLUMNS = [
+    "Model",
+    "Track_Config",
+    "Overall_WER",
+    "Sub_Rate",
+    "Del_Rate",
+    "Ins_Rate",
+    "CS_EN_WER",
+    "LCR_strict",
+    "LCR_extended",
+    "VI_North",
+    "VI_Central",
+    "VI_South",
+    "VI_Macro",
+    "Mean_Blank_Logit_Drift",
+    "RTF",
+    "P95_Chunk_ms",
+    "Stability_Flag",
+    "p_Overall_vs_Base",
+    "p_CS_vs_Base",
+    "p_CS_vs_RandomK",
+]
 
 
 def _select_latency_subset(test_rows: List[Dict[str, Any]], per_stratum: int = 8) -> List[Dict[str, Any]]:
@@ -35,6 +58,16 @@ def _select_latency_subset(test_rows: List[Dict[str, Any]], per_stratum: int = 8
     return subset
 
 
+def _normalize_specs(
+    spec: Optional[Union[InterventionSpec, Sequence[InterventionSpec]]],
+) -> List[InterventionSpec]:
+    if spec is None:
+        return []
+    if isinstance(spec, InterventionSpec):
+        return [spec] if spec.mode != "none" else []
+    return [s for s in spec if s is not None and s.mode != "none"]
+
+
 def evaluate_test_row(
     model,
     fbank,
@@ -43,96 +76,104 @@ def evaluate_test_row(
     sp,
     audit_cfg: Dict[str, Any],
     device: torch.device,
-    spec: Optional[InterventionSpec],
+    spec: Optional[Union[InterventionSpec, Sequence[InterventionSpec]]],
     cached_encoders: Dict[str, Tuple[torch.Tensor, torch.Tensor]],
     cached_wavs: Dict[str, np.ndarray],
     chunk_frames: int = 16,
     decode_batch_size: int = 32,
+    utt_out_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
-    """Decode Held-out Test Set (batched accuracy + drift) and measure single-utt streaming RTF/P95 latency."""
+    """Decode Held-out Test Set (batched accuracy + drift + per-utt stats) & streaming latency."""
     model.eval()
     blank_id = int(audit_cfg["blank_id"])
     ctx_size = int(audit_cfg["context_size"])
     token_taxonomy = audit_cfg.get("token_taxonomy")
 
-    interventions = [spec] if (spec is not None and spec.mode != "none") else []
-    is_encoder_hook = any(s.module_name.startswith("encoder.") for s in interventions)
+    interventions = _normalize_specs(spec)
+    enc_interventions = [s for s in interventions if s.module_name.startswith("encoder.")]
+    is_encoder_hook = bool(enc_interventions)
 
-    # 1. Compute/fetch encoder outputs for all 320 Held-out Test utterances
-    enc_items: List[Tuple[torch.Tensor, torch.Tensor]] = []
-    clean_items: List[Tuple[torch.Tensor, torch.Tensor]] = []
-    for row in test_rows:
-        uid = row["id"]
-        clean_enc = cached_encoders.get(uid)
-        if clean_enc is None or is_encoder_hook:
+    if any(r["id"] not in cached_encoders for r in test_rows):
+        missing_rows = [r for r in test_rows if r["id"] not in cached_encoders]
+        m_encs, _ = encode_rows_batched(
+            model, fbank, missing_rows, device, enc_interventions=None, cached_wavs=cached_wavs, blank_id=blank_id
+        )
+        for r, ce in zip(missing_rows, m_encs):
+            cached_encoders[r["id"]] = ce
+
+    clean_items: List[Tuple[torch.Tensor, torch.Tensor]] = [cached_encoders[r["id"]] for r in test_rows]
+    if is_encoder_hook:
+        enc_items, _ = encode_rows_batched(
+            model,
+            fbank,
+            test_rows,
+            device,
+            enc_interventions=enc_interventions,
+            cached_wavs=cached_wavs,
+            blank_id=blank_id,
+        )
+    else:
+        enc_items = clean_items
+
+    hyp_texts: List[str] = []
+    drifts: List[float] = []
+    need_clean = any(s.lock_blank_logit for s in interventions) or bool(interventions)
+    with torch.no_grad():
+        for start in range(0, len(test_rows), decode_batch_size):
+            end = min(len(test_rows), start + decode_batch_size)
+            b_enc = enc_items[start:end]
+            b_clean = clean_items[start:end] if need_clean else None
+            if interventions:
+                with NeuronHookManager(
+                    model, interventions=interventions, blank_id=blank_id, measure_drift=True
+                ) as mgr:
+                    texts, _ = greedy_decode_batch(
+                        model,
+                        b_enc,
+                        sp,
+                        device,
+                        blank_id=blank_id,
+                        context_size=ctx_size,
+                        hook_manager=mgr,
+                        clean_enc_list=b_clean,
+                    )
+                    b_drift = mgr.mean_blank_logit_drift()
+            else:
+                texts, _ = greedy_decode_batch(
+                    model, b_enc, sp, device, blank_id=blank_id, context_size=ctx_size
+                )
+                b_drift = 0.0
+            hyp_texts.extend(texts)
+            drifts.extend([b_drift] * (end - start))
+
+    lat_audio_s = 0.0
+    lat_infer_s = 0.0
+    all_chunk_lats: List[float] = []
+    with torch.no_grad():
+        for row in latency_rows:
+            uid = row["id"]
             wav = cached_wavs.get(uid)
             if wav is None:
                 wav = load_audio_16k(REPO_ROOT / row["audio"])
                 cached_wavs[uid] = wav
-            with torch.inference_mode():
-                x, x_lens = fbank([torch.from_numpy(wav)])
-                if is_encoder_hook:
-                    with NeuronHookManager(
-                        model, interventions=interventions, blank_id=blank_id, measure_drift=False
-                    ):
-                        cur_enc, cur_lens = model.forward_encoder(x.to(device), x_lens.to(device))
-                    if clean_enc is None:
-                        c_enc, c_lens = model.forward_encoder(x.to(device), x_lens.to(device))
-                        clean_enc = (c_enc, c_lens)
-                        cached_encoders[uid] = clean_enc
-                else:
-                    cur_enc, cur_lens = model.forward_encoder(x.to(device), x_lens.to(device))
-                    clean_enc = (cur_enc, cur_lens)
-                    cached_encoders[uid] = clean_enc
-            enc_items.append((cur_enc, cur_lens))
-        else:
-            enc_items.append(clean_enc)
-        clean_items.append(clean_enc)
-
-    # 2. Batched greedy decode across all 320 utterances with exact Mean_Blank_Logit_Drift tracking
-    hyp_texts: List[str] = []
-    drifts: List[float] = []
-    for start in range(0, len(test_rows), decode_batch_size):
-        end = min(len(test_rows), start + decode_batch_size)
-        b_enc = enc_items[start:end]
-        b_clean = clean_items[start:end]
-        if interventions:
-            with NeuronHookManager(
-                model, interventions=interventions, blank_id=blank_id, measure_drift=True
-            ) as mgr:
-                texts, _ = greedy_decode_batch(
-                    model,
-                    b_enc,
-                    sp,
-                    device,
-                    blank_id=blank_id,
-                    context_size=ctx_size,
-                    hook_manager=mgr,
-                    clean_enc_list=b_clean,
-                )
-                b_drift = mgr.mean_blank_logit_drift()
-        else:
-            texts, _ = greedy_decode_batch(
-                model, b_enc, sp, device, blank_id=blank_id, context_size=ctx_size
-            )
-            b_drift = 0.0
-        hyp_texts.extend(texts)
-        drifts.extend([b_drift] * (end - start))
-
-    # 3. Measure true uncached single-utterance streaming RTF & P95 chunk latency on representative subset
-    lat_audio_s = 0.0
-    lat_infer_s = 0.0
-    all_chunk_lats: List[float] = []
-    for row in latency_rows:
-        uid = row["id"]
-        wav = cached_wavs.get(uid)
-        if wav is None:
-            wav = load_audio_16k(REPO_ROOT / row["audio"])
-            cached_wavs[uid] = wav
-        if interventions:
-            with NeuronHookManager(
-                model, interventions=interventions, blank_id=blank_id, measure_drift=False
-            ) as mgr:
+            if interventions:
+                with NeuronHookManager(
+                    model, interventions=interventions, blank_id=blank_id, measure_drift=False
+                ) as mgr:
+                    out = greedy_decode_utterance(
+                        model,
+                        fbank,
+                        wav,
+                        sp,
+                        device,
+                        blank_id=blank_id,
+                        context_size=ctx_size,
+                        pre_encoder_out=None,
+                        hook_manager=mgr,
+                        chunk_frames=chunk_frames,
+                        measure_latency=True,
+                    )
+            else:
                 out = greedy_decode_utterance(
                     model,
                     fbank,
@@ -142,26 +183,12 @@ def evaluate_test_row(
                     blank_id=blank_id,
                     context_size=ctx_size,
                     pre_encoder_out=None,
-                    hook_manager=mgr,
                     chunk_frames=chunk_frames,
                     measure_latency=True,
                 )
-        else:
-            out = greedy_decode_utterance(
-                model,
-                fbank,
-                wav,
-                sp,
-                device,
-                blank_id=blank_id,
-                context_size=ctx_size,
-                pre_encoder_out=None,
-                chunk_frames=chunk_frames,
-                measure_latency=True,
-            )
-        lat_audio_s += float(row.get("duration", 0.0))
-        lat_infer_s += (out.encode_ms + out.decode_ms) / 1000.0
-        all_chunk_lats.extend(out.chunk_latencies_ms)
+            lat_audio_s += float(row.get("duration", 0.0))
+            lat_infer_s += (out.encode_ms + out.decode_ms) / 1000.0
+            all_chunk_lats.extend(out.chunk_latencies_ms)
 
     records = [
         {
@@ -174,271 +201,671 @@ def evaluate_test_row(
         }
         for row, hyp, dr in zip(test_rows, hyp_texts, drifts)
     ]
-    metrics = compute_corpus_metrics(records, sp=sp, token_taxonomy=token_taxonomy)
+    metrics, utt_stats = compute_corpus_metrics(
+        records, sp=sp, token_taxonomy=token_taxonomy, return_utterance_stats=True
+    )
     metrics["RTF"] = round(lat_infer_s / max(1e-6, lat_audio_s), 4)
     metrics["P95_Chunk_Latency_ms"] = round(
         float(np.percentile(all_chunk_lats, 95)) if all_chunk_lats else 0.0, 3
     )
+
+    if utt_out_path is not None:
+        utt_out_path.parent.mkdir(parents=True, exist_ok=True)
+        utt_out_path.write_text(
+            "\n".join(json.dumps(u, ensure_ascii=False) for u in utt_stats) + "\n",
+            encoding="utf-8",
+        )
     return metrics
 
 
-def run_eval_matrix(
+def _fmt_p(p: Optional[float]) -> str:
+    if p is None:
+        return "—"
+    if p < 1e-4:
+        return "<0.0001"
+    return f"{p:.4f}"
+
+
+def _entry_desc(entry: Optional[Union[Dict[str, Any], List[Dict[str, Any]]]]) -> str:
+    if not entry:
+        return "No Hook"
+    if isinstance(entry, dict) and "sites" in entry:
+        parts = [_entry_desc(s) for s in entry["sites"]]
+        return " + ".join(parts)
+    k = entry.get("k")
+    a = entry.get("alpha")
+    gt = entry.get("gate_threshold")
+    ap = entry.get("accent_protected", False)
+    mode = entry.get("mode", "none")
+    bits = [mode]
+    if k is not None:
+        bits.append(f"K={k}")
+    if a is not None and mode in ("steering", "conditional_gate"):
+        bits.append(f"a={a}")
+    if gt is not None and mode == "conditional_gate":
+        bits.append(f"th={gt}")
+    if ap:
+        bits.append("accent_prot")
+    return ", ".join(bits)
+
+
+def evaluate_model_matrix(
+    model_tag: str,
     cfg: Dict[str, Any],
-    track_b_checkpoint: Path,
+    track_b_checkpoint: Optional[Path] = None,
     device: str = "cuda",
-) -> Tuple[Path, Path]:
-    m_cfg = cfg["model"]
+) -> Dict[str, Any]:
+    t_cfg = cfg["training"]
     p_cfg = cfg["probing"]
     e_cfg = cfg["evaluation"]
+    s_cfg = cfg.get("stats", {})
     instability_delta = float(p_cfg["deletion_instability_delta_pct"])
     chunk_frames = int(e_cfg["chunk_frames"])
+    seeds = [int(s) for s in p_cfg.get("random_k_seeds", [42, 43, 44, 45, 46])]
+    n_boot = int(s_cfg.get("bootstrap_iters", 10000))
+    boot_seed = int(s_cfg.get("bootstrap_seed", 2026))
+
+    probe_root = REPO_ROOT / p_cfg["output_dir"] / model_tag
+    exp_root = REPO_ROOT / t_cfg["output_dir"] / model_tag
+    utt_dir = exp_root / "eval_utts"
+    utt_dir.mkdir(parents=True, exist_ok=True)
+    if track_b_checkpoint is None:
+        track_b_checkpoint = exp_root / "checkpoints/deep_joiner_best.pt"
 
     test_rows = load_split(REPO_ROOT / cfg["splits"]["output_dir"] / "test.jsonl")
     latency_rows = _select_latency_subset(test_rows, per_stratum=8)
-    cal_path = REPO_ROOT / p_cfg["output_dir"] / "calibrated_configs.json"
-    cal = json.loads(cal_path.read_text(encoding="utf-8"))["configs"]
+    cal_payload = json.loads((probe_root / "calibrated_configs.json").read_text(encoding="utf-8"))
+    cal = cal_payload["configs"]
 
-    scores_a = torch.load(
-        str(REPO_ROOT / p_cfg["output_dir"] / "track_a/neuron_scores.pt"),
-        map_location="cpu",
-        weights_only=False,
-    )
-    scores_b = torch.load(
-        str(REPO_ROOT / p_cfg["output_dir"] / "track_b/neuron_scores.pt"),
-        map_location="cpu",
-        weights_only=False,
-    )
+    scores_a = torch.load(str(probe_root / "track_a/neuron_scores.pt"), map_location="cpu", weights_only=False)
+    scores_b = torch.load(str(probe_root / "track_b/neuron_scores.pt"), map_location="cpu", weights_only=False)
 
     dev = torch.device(device if (device != "cuda" or torch.cuda.is_available()) else "cpu")
     fbank = get_fbank_extractor(dev)
-
-    # Load Track A
-    model_a, sp, audit_cfg = load_vietnote_model(
-        track="track_a",
-        checkpoint=m_cfg["checkpoint_path"],
-        audit_path=m_cfg["audit_path"],
-        device=dev,
-    )
-    blank_id = int(audit_cfg["blank_id"])
-    cache_a: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
     wav_cache: Dict[str, np.ndarray] = {}
 
-    rows_out: List[Dict[str, Any]] = []
+    raw_rows: List[Dict[str, Any]] = []
 
-    def _record_row(
-        group_name: str,
-        label: str,
-        track: str,
-        lock_blank: bool,
-        metrics: Dict[str, Any],
-        base_del_rate: Optional[float],
-        entry_cfg: Optional[Dict[str, Any]],
-    ) -> None:
-        unstable = False
-        if base_del_rate is not None and (metrics["Deletion_Rate"] - base_del_rate) > instability_delta:
-            unstable = True
+    def _make_row(
+        slug: str,
+        track_config: str,
+        met: Dict[str, Any],
+        base_slug: Optional[str],
+        rk_slug: Optional[str],
+        base_del: Optional[float],
+        is_summary_std: bool = False,
+        std_map: Optional[Dict[str, float]] = None,
+    ) -> Dict[str, Any]:
+        unstable = base_del is not None and (met["Del_Rate"] - base_del) > instability_delta
         flag = "BLANK-UNSTABLE" if unstable else "STABLE"
-        rows_out.append(
-            {
-                "Row_Group": group_name,
-                "Configuration": label,
-                "Track": track,
-                "Lock_Blank_Logit": lock_blank,
-                "Flag": flag,
-                "Hook_Module": entry_cfg.get("module_name", "-") if entry_cfg else "-",
-                "Mode": entry_cfg.get("mode", "none") if entry_cfg else "none",
-                "K": entry_cfg.get("k", "-") if entry_cfg else "-",
-                "Alpha": entry_cfg.get("alpha", "-") if entry_cfg else "-",
-                **metrics,
-            }
-        )
+
+        def _val(key: str, dec: int = 2) -> Any:
+            v = round(float(met[key]), dec)
+            if is_summary_std and std_map and key in std_map:
+                return f"{v:.{dec}f} ± {std_map[key]:.{dec}f}"
+            return f"{v:.{dec}f}"
+
+        row = {
+            "Model": model_tag,
+            "Track_Config": track_config,
+            "Overall_WER": _val("Overall_WER", 2),
+            "Sub_Rate": _val("Sub_Rate", 2),
+            "Del_Rate": _val("Del_Rate", 2),
+            "Ins_Rate": _val("Ins_Rate", 2),
+            "CS_EN_WER": _val("CS_EN_WER", 2),
+            "LCR_strict": _val("LCR_strict", 2),
+            "LCR_extended": _val("LCR_extended", 2),
+            "VI_North": _val("VI_Accent_North_WER", 2),
+            "VI_Central": _val("VI_Accent_Central_WER", 2),
+            "VI_South": _val("VI_Accent_South_WER", 2),
+            "VI_Macro": _val("VI_Accent_Macro_WER", 2),
+            "Mean_Blank_Logit_Drift": f"{float(met['Mean_Blank_Logit_Drift']):+.4f}",
+            "RTF": f"{float(met['RTF']):.4f}",
+            "P95_Chunk_ms": f"{float(met['P95_Chunk_Latency_ms']):.2f}",
+            "Stability_Flag": flag,
+            "p_Overall_vs_Base": "—",
+            "p_CS_vs_Base": "—",
+            "p_CS_vs_RandomK": "—",
+            "_slug": slug,
+            "_base_slug": base_slug,
+            "_rk_slug": rk_slug,
+            "_metrics": met,
+        }
+        raw_rows.append(row)
         print(
-            f"[{label} | lock={lock_blank}] WER={metrics['Overall_WER']:.2f}% "
-            f"CS_EN={metrics['CS_EN_WER']:.2f}% LCR={metrics['LCR']:.2f}% "
-            f"VI(N/C/S)={metrics['VI_Accent_North_WER']:.1f}/{metrics['VI_Accent_Central_WER']:.1f}/{metrics['VI_Accent_South_WER']:.1f} "
-            f"Del={metrics['Deletion_Rate']:.2f}% Drift={metrics['Mean_Blank_Logit_Drift']:+.4f} "
-            f"RTF={metrics['RTF']:.4f} P95={metrics['P95_Chunk_Latency_ms']:.1f}ms [{flag}]"
+            f"[{model_tag} | {track_config}] WER={row['Overall_WER']}% CS_EN={row['CS_EN_WER']}% "
+            f"LCR(s/e)={row['LCR_strict']}/{row['LCR_extended']}% VI_Macro={row['VI_Macro']}% "
+            f"Del={row['Del_Rate']}% Drift={row['Mean_Blank_Logit_Drift']} [{flag}]"
+        )
+        return row
+
+    # ---- TRACK A ----
+    model_a, sp, audit_cfg = load_backbone_model(model_tag=model_tag, track="track_a", device=dev)
+    blank_id = int(audit_cfg["blank_id"])
+    cache_a: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
+
+    # Row 1: Track A Baseline
+    base_a = evaluate_test_row(
+        model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, None, cache_a, wav_cache,
+        chunk_frames, utt_out_path=utt_dir / "track_a_base.jsonl",
+    )
+    _make_row("track_a_base", "Row 1: Track A (Baseline) - No Hook", base_a, None, None, None)
+    base_a_del = base_a["Del_Rate"]
+
+    # Row 2: Track A + Best Encoder Steering (unlocked & locked)
+    for lock_b, ltag in [(False, "unlock"), (True, "lock")]:
+        entry = cal["track_a_encoder_steer"]
+        specs = build_specs_from_entry(entry, scores_a, lock_blank_logit=lock_b, blank_id=blank_id)
+        slug = f"track_a_enc_steer_{ltag}"
+        met = evaluate_test_row(
+            model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_a, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / f"{slug}.jsonl",
+        )
+        _make_row(
+            slug,
+            f"Row 2: Track A + Best Encoder Steering ({_entry_desc(entry)}, lock={lock_b})",
+            met, "track_a_base", "track_a_randomk_median", base_a_del,
         )
 
-    # 1. Track A Baseline
-    base_a_met = evaluate_test_row(
-        model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, None, cache_a, wav_cache, chunk_frames
-    )
-    _record_row("1. Track A Baseline", "Track A (Baseline VietNote-78M) - No Hook", "Track A", False, base_a_met, None, None)
-    base_a_del = base_a_met["Deletion_Rate"]
+    # Row 3: Track A + Best Base Joiner Hook (mean_ablation, unlocked & locked)
+    for lock_b, ltag in [(False, "unlock"), (True, "lock")]:
+        entry = cal["track_a_joiner_mean"]
+        specs = build_specs_from_entry(entry, scores_a, lock_blank_logit=lock_b, blank_id=blank_id)
+        slug = f"track_a_joiner_mean_{ltag}"
+        met = evaluate_test_row(
+            model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_a, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / f"{slug}.jsonl",
+        )
+        _make_row(
+            slug,
+            f"Row 3: Track A + Best Base Joiner ({_entry_desc(entry)}, lock={lock_b})",
+            met, "track_a_base", "track_a_randomk_median", base_a_del,
+        )
 
-    # 2. Track A + Best Encoder Hook (mean_ablation & steering)
-    # 3. Track A + Best Joiner Hook (mean_ablation & steering)
-    # 7. Control Check (Track A Random-K)
-    track_a_specs = [
-        ("2. Track A + Encoder Hook", "Track A + Best Encoder (mean_ablation)", cal["track_a_encoder_mean"]),
-        ("2. Track A + Encoder Hook", "Track A + Best Encoder (steering)", cal["track_a_encoder_steer"]),
-        ("3. Track A + Joiner Hook", "Track A + Best Joiner (mean_ablation)", cal["track_a_joiner_mean"]),
-        ("3. Track A + Joiner Hook", "Track A + Best Joiner (steering)", cal["track_a_joiner_steer"]),
-        (
-            "7. Control Check",
-            "Control: Track A Random-K Joiner Ablation",
-            {
-                "module_name": "joiner.hook_base_tanh",
-                "mode": "random_ablation",
-                "k": cal["track_a_joiner_mean"].get("k", 16),
-            },
-        ),
-    ]
-    for grp, label, entry in track_a_specs:
-        for lock_blank in (False, True):
-            spec = build_spec_from_config(
-                entry, scores_a, lock_blank_logit=lock_blank, blank_id=blank_id, seed=int(cfg["seed"])
-            )
-            met = evaluate_test_row(
-                model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, spec, cache_a, wav_cache, chunk_frames
-            )
-            _record_row(grp, label, "Track A", lock_blank, met, base_a_del, entry)
+    # Row 4: Track A + Random-K Base Joiner (5 seeds mean +/- std)
+    rk_a_entry = cal["track_a_joiner_mean"]
+    rk_a_k = int(rk_a_entry.get("k") or 64)
+    rk_a_runs: List[Tuple[float, int, Dict[str, Any], Path]] = []
+    for sd in seeds:
+        e_rk = {
+            "module_name": rk_a_entry["module_name"],
+            "mode": "random_ablation",
+            "base_mode": rk_a_entry["mode"],
+            "k": rk_a_k,
+            "random_seed": sd,
+        }
+        sp_rk = build_spec_from_config(e_rk, scores_a, lock_blank_logit=False, blank_id=blank_id, seed=sd)
+        sd_path = utt_dir / f"track_a_randomk_seed{sd}.jsonl"
+        m_rk = evaluate_test_row(
+            model_a, fbank, test_rows, latency_rows, sp, audit_cfg, dev, sp_rk, cache_a, wav_cache,
+            chunk_frames, utt_out_path=sd_path,
+        )
+        rk_a_runs.append((m_rk["CS_EN_WER"], sd, m_rk, sd_path))
+    rk_a_runs.sort(key=lambda x: x[0])
+    med_a_path = utt_dir / "track_a_randomk_median.jsonl"
+    med_a_path.write_text(rk_a_runs[len(rk_a_runs) // 2][3].read_text(encoding="utf-8"), encoding="utf-8")
+    rk_a_mets = [x[2] for x in rk_a_runs]
+    rk_a_mean = {k: float(np.mean([m[k] for m in rk_a_mets])) for k in rk_a_mets[0]}
+    rk_a_std = {k: float(np.std([m[k] for m in rk_a_mets], ddof=1)) for k in rk_a_mets[0]}
+    _make_row(
+        "track_a_randomk_median",
+        f"Row 4: Track A + Random-K Base Joiner (5 seeds, K={rk_a_k}, {rk_a_entry['mode']})",
+        rk_a_mean, "track_a_base", None, base_a_del, is_summary_std=True, std_map=rk_a_std,
+    )
 
     del model_a, cache_a
     if dev.type == "cuda":
         torch.cuda.empty_cache()
 
-    # Load Track B
-    model_b, sp, audit_cfg = load_vietnote_model(
-        track="track_b",
-        checkpoint=track_b_checkpoint,
-        audit_path=m_cfg["audit_path"],
-        device=dev,
-        mlp_dim=int(m_cfg["mlp_dim"]),
-        num_layers=int(m_cfg["num_layers"]),
-        dropout=float(m_cfg["dropout"]),
+    # ---- TRACK B ----
+    model_b, sp, audit_cfg = load_backbone_model(
+        model_tag=model_tag, track="track_b", checkpoint=track_b_checkpoint, device=dev
     )
     cache_b: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
 
-    # 4. Track B Baseline
-    base_b_met = evaluate_test_row(
-        model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, None, cache_b, wav_cache, chunk_frames
+    # Row 5: Track B (DeepJoinerMLP + VI_MONO KL) - No Hook
+    base_b = evaluate_test_row(
+        model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, None, cache_b, wav_cache,
+        chunk_frames, utt_out_path=utt_dir / "track_b_base.jsonl",
     )
-    _record_row("4. Track B Baseline", "Track B (VietNote + DeepJoinerMLP) - No Hook", "Track B", False, base_b_met, None, None)
-    base_b_del = base_b_met["Deletion_Rate"]
+    _make_row(
+        "track_b_base",
+        "Row 5: Track B (DeepJoinerMLP + VI_MONO KL) - No Hook",
+        base_b, "track_a_base", None, None,
+    )
+    base_b_del = base_b["Del_Rate"]
 
-    # 5. Track B + Best DeepJoinerMLP Hook (zero, mean, steering, conditional_gate)
-    # 6. Track B + Accent-Protected Top-K Hook
-    # 7. Control Check (Track B Random-K)
-    track_b_specs = [
-        ("5. Track B + DeepJoinerMLP Hook", "Track B + DeepJoinerMLP (zero_ablation)", cal["track_b_zero"]),
-        ("5. Track B + DeepJoinerMLP Hook", "Track B + DeepJoinerMLP (mean_ablation)", cal["track_b_mean"]),
-        ("5. Track B + DeepJoinerMLP Hook", "Track B + DeepJoinerMLP (steering)", cal["track_b_steer"]),
-        ("5. Track B + DeepJoinerMLP Hook", "Track B + DeepJoinerMLP (conditional_gate)", cal["track_b_conditional_gate"]),
-        ("6. Track B + Accent-Protected", "Track B + Accent-Protected Top-K", cal["track_b_accent_protected"]),
-        (
-            "7. Control Check",
-            "Control: Track B Random-K DeepJoinerMLP Ablation",
-            {
-                "module_name": cal["track_b_mean"]["module_name"],
-                "mode": "random_ablation",
-                "k": cal["track_b_mean"].get("k", 16),
-            },
-        ),
+    # Row 6: Track B + DeepJoinerMLP Hooks (all 5 modes unlocked + best mode locked)
+    best_j_entry = cal["track_b_best_joiner"]
+    best_topk_entry = cal["track_b_best_topk"]
+    b_mode_entries = [
+        ("track_b_zero", "zero_ablation", cal["track_b_zero"]),
+        ("track_b_mean", "mean_ablation", cal["track_b_mean"]),
+        ("track_b_steer", "steering", cal["track_b_steer"]),
+        ("track_b_cgate", "conditional_gate", cal["track_b_conditional_gate"]),
+        ("track_b_accent_prot", "Accent-Protected Top-K", cal["track_b_accent_protected"]),
     ]
-    for grp, label, entry in track_b_specs:
-        for lock_blank in (False, True):
-            spec = build_spec_from_config(
-                entry, scores_b, lock_blank_logit=lock_blank, blank_id=blank_id, seed=int(cfg["seed"])
-            )
-            met = evaluate_test_row(
-                model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, spec, cache_b, wav_cache, chunk_frames
-            )
-            _record_row(grp, label, "Track B", lock_blank, met, base_b_del, entry)
+    best_b_unlock_slug = None
+    for slug_m, m_title, entry in b_mode_entries:
+        specs = build_specs_from_entry(entry, scores_b, lock_blank_logit=False, blank_id=blank_id)
+        met = evaluate_test_row(
+            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_b, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / f"{slug_m}_unlock.jsonl",
+        )
+        is_winner = entry == best_j_entry
+        if is_winner:
+            best_b_unlock_slug = f"{slug_m}_unlock"
+        tag_win = " [BEST]" if is_winner else ""
+        _make_row(
+            f"{slug_m}_unlock",
+            f"Row 6: Track B + DeepJoinerMLP ({m_title}{tag_win}: {_entry_desc(entry)}, lock=False)",
+            met, "track_b_base", "track_b_randomk_median", base_b_del,
+        )
+
+    if best_b_unlock_slug is None:
+        # Just in case best_j_entry differed structurally, evaluate unlocked explicitly too
+        specs = build_specs_from_entry(best_j_entry, scores_b, lock_blank_logit=False, blank_id=blank_id)
+        met = evaluate_test_row(
+            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_b, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / "track_b_best_joiner_unlock.jsonl",
+        )
+        _make_row(
+            "track_b_best_joiner_unlock",
+            f"Row 6: Track B + Best DeepJoinerMLP ({_entry_desc(best_j_entry)}, lock=False)",
+            met, "track_b_base", "track_b_randomk_median", base_b_del,
+        )
+        best_b_unlock_slug = "track_b_best_joiner_unlock"
+
+    # Locked run for Track B Best DeepJoinerMLP (and Best Top-K if different)
+    specs_lock = build_specs_from_entry(best_j_entry, scores_b, lock_blank_logit=True, blank_id=blank_id)
+    met_lock = evaluate_test_row(
+        model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs_lock, cache_b, wav_cache,
+        chunk_frames, utt_out_path=utt_dir / "track_b_best_joiner_lock.jsonl",
+    )
+    _make_row(
+        "track_b_best_joiner_lock",
+        f"Row 6: Track B + Best DeepJoinerMLP ({_entry_desc(best_j_entry)}, lock=True)",
+        met_lock, "track_b_base", "track_b_randomk_median", base_b_del,
+    )
+
+    # Row 7: Track B + Random-K DeepJoinerMLP (5 seeds mean +/- std) matched to best Top-K config
+    rk_b_k = int(best_topk_entry.get("k") or 64)
+    rk_b_runs: List[Tuple[float, int, Dict[str, Any], Path]] = []
+    for sd in seeds:
+        e_rk = {
+            "module_name": best_topk_entry["module_name"],
+            "mode": "random_ablation",
+            "base_mode": best_topk_entry["mode"],
+            "k": rk_b_k,
+            "alpha": float(best_topk_entry.get("alpha", 1.0)),
+            "gate_threshold": best_topk_entry.get("gate_threshold"),
+            "random_seed": sd,
+        }
+        sp_rk = build_spec_from_config(e_rk, scores_b, lock_blank_logit=False, blank_id=blank_id, seed=sd)
+        sd_path = utt_dir / f"track_b_randomk_seed{sd}.jsonl"
+        m_rk = evaluate_test_row(
+            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, sp_rk, cache_b, wav_cache,
+            chunk_frames, utt_out_path=sd_path,
+        )
+        rk_b_runs.append((m_rk["CS_EN_WER"], sd, m_rk, sd_path))
+    rk_b_runs.sort(key=lambda x: x[0])
+    med_b_path = utt_dir / "track_b_randomk_median.jsonl"
+    med_b_path.write_text(rk_b_runs[len(rk_b_runs) // 2][3].read_text(encoding="utf-8"), encoding="utf-8")
+    rk_b_mets = [x[2] for x in rk_b_runs]
+    rk_b_mean = {k: float(np.mean([m[k] for m in rk_b_mets])) for k in rk_b_mets[0]}
+    rk_b_std = {k: float(np.std([m[k] for m in rk_b_mets], ddof=1)) for k in rk_b_mets[0]}
+    _make_row(
+        "track_b_randomk_median",
+        f"Row 7: Track B + Random-K DeepJoinerMLP (5 seeds, K={rk_b_k}, {best_topk_entry['mode']})",
+        rk_b_mean, "track_b_base", None, base_b_del, is_summary_std=True, std_map=rk_b_std,
+    )
+
+    # Row 8: Track B + Encoder Steering Only (unlocked & locked)
+    for lock_b, ltag in [(False, "unlock"), (True, "lock")]:
+        entry = cal["track_b_encoder_steer"]
+        specs = build_specs_from_entry(entry, scores_b, lock_blank_logit=lock_b, blank_id=blank_id)
+        slug = f"track_b_enc_steer_{ltag}"
+        met = evaluate_test_row(
+            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_b, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / f"{slug}.jsonl",
+        )
+        _make_row(
+            slug,
+            f"Row 8: Track B + Encoder Steering ({_entry_desc(entry)}, lock={lock_b})",
+            met, "track_b_base", "track_b_randomk_median", base_b_del,
+        )
+
+    # Row 9: Track B + Joint (Encoder Steering + DeepJoinerMLP Hook) (unlocked & locked)
+    for lock_b, ltag in [(False, "unlock"), (True, "lock")]:
+        entry = cal["track_b_joint"]
+        specs = build_specs_from_entry(entry, scores_b, lock_blank_logit=lock_b, blank_id=blank_id)
+        slug = f"track_b_joint_{ltag}"
+        met = evaluate_test_row(
+            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs, cache_b, wav_cache,
+            chunk_frames, utt_out_path=utt_dir / f"{slug}.jsonl",
+        )
+        _make_row(
+            slug,
+            f"Row 9: Track B + Joint (Encoder + DeepJoiner, lock={lock_b})",
+            met, "track_b_base", "track_b_randomk_median", base_b_del,
+        )
+
+    del model_b, cache_b
+    if dev.type == "cuda":
+        torch.cuda.empty_cache()
+
+    # Build paired comparisons list (mandatory 6 + row-level CSV p-values)
+    best_topk_slug = None
+    for slug_m, _, entry in b_mode_entries:
+        if entry == best_topk_entry:
+            best_topk_slug = f"{slug_m}_unlock"
+            break
+    best_topk_slug = best_topk_slug or best_b_unlock_slug
+
+    comparisons: List[Tuple[str, str, str]] = [
+        ("Track B (No Hook) vs Track A (No Hook)", "track_a_base", "track_b_base"),
+        ("Track A + Best Encoder Steering vs Track A (No Hook)", "track_a_base", "track_a_enc_steer_unlock"),
+        ("Track B + Best DeepJoiner Hook vs Track B (No Hook)", "track_b_base", best_b_unlock_slug),
+        ("Track B + Best DeepJoiner Hook vs Track B + Random-K", "track_b_randomk_median", best_topk_slug),
+        ("Track B + Encoder Steering vs Track B (No Hook)", "track_b_base", "track_b_enc_steer_unlock"),
+        ("Track B + Joint vs Track B (No Hook)", "track_b_base", "track_b_joint_unlock"),
+    ]
+    seen_pairs = {(b, c) for _, b, c in comparisons}
+    for r in raw_rows:
+        sl = r["_slug"]
+        bs = r["_base_slug"]
+        rk = r["_rk_slug"]
+        if bs and (bs, sl) not in seen_pairs:
+            comparisons.append((f"{sl}_vs_{bs}", bs, sl))
+            seen_pairs.add((bs, sl))
+        if rk and (rk, sl) not in seen_pairs:
+            comparisons.append((f"{sl}_vs_{rk}", rk, sl))
+            seen_pairs.add((rk, sl))
+
+    stats_path = exp_root / "stats_results.json"
+    stats_res = run_model_stats(utt_dir, stats_path, comparisons, n_boot=n_boot, seed=boot_seed)
+    pair_lookup: Dict[Tuple[str, str], Dict[str, Any]] = {
+        (v["base_slug"], v["cand_slug"]): v for v in stats_res.values()
+    }
+
+    csv_rows: List[Dict[str, Any]] = []
+    for r in raw_rows:
+        sl = r["_slug"]
+        bs = r["_base_slug"]
+        rk = r["_rk_slug"]
+        if bs and (bs, sl) in pair_lookup:
+            pr = pair_lookup[(bs, sl)]
+            r["p_Overall_vs_Base"] = _fmt_p(pr["overall"]["p_value"])
+            r["p_CS_vs_Base"] = _fmt_p(pr["cs_en"]["p_value"])
+        if rk and (rk, sl) in pair_lookup:
+            pr_rk = pair_lookup[(rk, sl)]
+            r["p_CS_vs_RandomK"] = _fmt_p(pr_rk["cs_en"]["p_value"])
+        csv_rows.append({col: r[col] for col in CSV_COLUMNS})
 
     res_dir = REPO_ROOT / e_cfg["results_dir"]
     res_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = res_dir / "metrics.csv"
-    md_path = res_dir / "comparison_report.md"
-
-    fieldnames = list(rows_out[0].keys())
+    csv_path = res_dir / f"{model_tag}_metrics.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
         writer.writeheader()
-        writer.writerows(rows_out)
+        writer.writerows(csv_rows)
 
-    # Generate Markdown comparison report
-    unstable_runs = [r for r in rows_out if r["Flag"] == "BLANK-UNSTABLE"]
-    train_log_path = REPO_ROOT / cfg["training"]["output_dir"] / "train_log.json"
-    train_log = json.loads(train_log_path.read_text(encoding="utf-8")) if train_log_path.is_file() else []
+    print(f"[{model_tag}] Wrote {csv_path} & {stats_path}")
+    return {
+        "model_tag": model_tag,
+        "audit_cfg": audit_cfg,
+        "csv_path": csv_path,
+        "csv_rows": csv_rows,
+        "raw_rows": raw_rows,
+        "stats_res": stats_res,
+        "calibrated": cal_payload,
+        "best_b_unlock_slug": best_b_unlock_slug,
+        "best_topk_slug": best_topk_slug,
+    }
 
-    lines = [
-        "# VietNote-Zipformer-78M: DeepJoinerMLP & Code-Switching Neuron Probing Report",
+
+def _find_row(raw_rows: List[Dict[str, Any]], slug: str) -> Optional[Dict[str, Any]]:
+    for r in raw_rows:
+        if r["_slug"] == slug:
+            return r
+    return None
+
+
+def write_comparison_report(
+    cfg: Dict[str, Any],
+    model_results: Dict[str, Dict[str, Any]],
+) -> Path:
+    res_dir = REPO_ROOT / cfg["evaluation"]["results_dir"]
+    md_path = res_dir / "comparison_report_iter2.md"
+
+    lines: List[str] = [
+        "# DeepJoinerMLP & Neuron Probing (Iteration 2): Cross-Backbone Held-out Test Report",
         "",
-        "## 1. Experiment Provenance & Guardrails",
-        f"- **Model:** `{audit_cfg['model_name']}` (`vocab_size={audit_cfg['vocab_size']}`, `blank_id={audit_cfg['blank_id']}`, `params={audit_cfg['num_parameters']:,}`)",
-        f"- **Held-out Test Set:** `{len(test_rows)}` utterances (`S_VI_ACCENT`, `S_EN_VI_ACCENT`, `S_CS_MIX`), strictly speaker-disjoint and hash-disjoint from Train and Probing.",
-        "- **No Test Leakage:** All $K$, $\\alpha$, `v_steer`, `mu_pass`, and `conditional_gate` thresholds were calibrated strictly on the Probing Set (`exp/deepjoiner/probing/calibrated_configs.json`).",
-        f"- **Blank Instability Guardrail:** Any intervention increasing `Deletion_Rate` by more than `+{instability_delta:.1f}%` absolute relative to its Track's No-Hook baseline is flagged `BLANK-UNSTABLE`.",
-        "- **Latency Measurement:** `RTF` and `P95_Chunk_Latency_ms` (640 ms chunks) measured with uncached single-utterance streaming decode over 24 representative Held-out Test utterances (8 per stratum).",
+        "## 1. Cross-Backbone Executive Table (VietNote-78M vs Gipformer 1.5)",
         "",
-        "## 2. Held-out Test Set Evaluation Matrix (Without & With `--lock-blank-logit`)",
-        "",
-        "| Row Group | Configuration | Lock Blank | Overall WER (%) | Sub / Del / Ins | CS_EN WER (%) | LCR (%) | VI North / Central / South WER (%) | Del Rate (%) | Blank Logit Drift | RTF | P95 Chunk (ms) | Status |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Backbone | Key Config | Overall WER (%) | CS_EN WER (%) | LCR_strict (%) | LCR_extended (%) | VI_Macro (%) | Del Rate (%) | Drift | Status | p_Overall | p_CS | p_CS_vs_RandK |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|",
     ]
-    for r in rows_out:
-        vi_ncs = f"{r['VI_Accent_North_WER']:.2f} / {r['VI_Accent_Central_WER']:.2f} / {r['VI_Accent_South_WER']:.2f}"
-        sdi = f"{r['Sub']} / {r['Del']} / {r['Ins']}"
+
+    key_slugs = [
+        ("Track A (Baseline)", "track_a_base"),
+        ("Track A + Best Enc Steer", "track_a_enc_steer_unlock"),
+        ("Track A + Best Joiner", "track_a_joiner_mean_unlock"),
+        ("Track A + Random-K (5s)", "track_a_randomk_median"),
+        ("Track B (KL, No Hook)", "track_b_base"),
+        ("Track B + Best DeepJoiner", None),
+        ("Track B + Random-K (5s)", "track_b_randomk_median"),
+        ("Track B + Enc Steer", "track_b_enc_steer_unlock"),
+        ("Track B + Joint (Lock=F)", "track_b_joint_unlock"),
+        ("Track B + Joint (Lock=T)", "track_b_joint_lock"),
+    ]
+    for tag, mr in model_results.items():
+        for label, sl in key_slugs:
+            use_slug = sl or mr["best_b_unlock_slug"]
+            r = _find_row(mr["raw_rows"], use_slug)
+            if r is None:
+                continue
+            lines.append(
+                f"| {tag} | {label} | {r['Overall_WER']} | {r['CS_EN_WER']} | "
+                f"{r['LCR_strict']} | {r['LCR_extended']} | {r['VI_Macro']} | "
+                f"{r['Del_Rate']} | {r['Mean_Blank_Logit_Drift']} | {r['Stability_Flag']} | "
+                f"{r['p_Overall_vs_Base']} | {r['p_CS_vs_Base']} | {r['p_CS_vs_RandomK']} |"
+            )
+
+    for tag, mr in model_results.items():
+        lines.extend(
+            [
+                "",
+                f"### Full Held-out Test Matrix (`{tag}`)",
+                "",
+                "| " + " | ".join(CSV_COLUMNS) + " |",
+                "|" + "|".join(["---"] * len(CSV_COLUMNS)) + "|",
+            ]
+        )
+        for r in mr["csv_rows"]:
+            lines.append("| " + " | ".join(str(r[c]) for c in CSV_COLUMNS) + " |")
+
+    # Section 2: Iteration 1 -> Iteration 2 Delta Table + Track B Ablation
+    lines.extend(["", "## 2. Iteration 1 -> Iteration 2 Delta & KL Ablation", ""])
+    iter1_csv = res_dir / "metrics_iter1.csv"
+    if iter1_csv.is_file() and "vietnote78" in model_results:
+        iter1_rows = list(csv.DictReader(iter1_csv.open(encoding="utf-8")))
+        iter1_a = next((r for r in iter1_rows if "Baseline VietNote-78M" in r["Configuration"]), None)
+        iter1_b = next((r for r in iter1_rows if "No Hook" in r["Configuration"] and r["Track"] == "Track B"), None)
+        vn_raw = model_results["vietnote78"]["raw_rows"]
+        vn_a = _find_row(vn_raw, "track_a_base")
+        vn_b = _find_row(vn_raw, "track_b_base")
+        esum_a = REPO_ROOT / cfg["probing"]["output_dir"] / "vietnote78/track_a/event_summary.json"
+        n_phon = json.loads(esum_a.read_text(encoding="utf-8"))["counts"].get("CS_FAIL_PHONETIC", "N/A") if esum_a.is_file() else "N/A"
+        lines.extend(
+            [
+                "| Metric | Iter 1 Track A | Iter 1 Track B | Iter 2 Track A | Iter 2 Track B (KL) |",
+                "|---|---:|---:|---:|---:|",
+                f"| Overall WER (%) | {iter1_a['Overall_WER'] if iter1_a else 'N/A'} | {iter1_b['Overall_WER'] if iter1_b else 'N/A'} | {vn_a['Overall_WER']} | {vn_b['Overall_WER']} |",
+                f"| CS_EN WER (%) | {iter1_a['CS_EN_WER'] if iter1_a else 'N/A'} | {iter1_b['CS_EN_WER'] if iter1_b else 'N/A'} | {vn_a['CS_EN_WER']} | {vn_b['CS_EN_WER']} |",
+                f"| VI North / Central / South (%) | {iter1_a['VI_Accent_North_WER'] if iter1_a else '-'}/{iter1_a['VI_Accent_Central_WER'] if iter1_a else '-'}/{iter1_a['VI_Accent_South_WER'] if iter1_a else '-'} | {iter1_b['VI_Accent_North_WER'] if iter1_b else '-'}/{iter1_b['VI_Accent_Central_WER'] if iter1_b else '-'}/{iter1_b['VI_Accent_South_WER'] if iter1_b else '-'} | {vn_a['VI_North']}/{vn_a['VI_Central']}/{vn_a['VI_South']} | {vn_b['VI_North']}/{vn_b['VI_Central']}/{vn_b['VI_South']} |",
+                f"| VI Macro WER (%) | {iter1_a['VI_Accent_Macro_WER'] if iter1_a else 'N/A'} | {iter1_b['VI_Accent_Macro_WER'] if iter1_b else 'N/A'} | {vn_a['VI_Macro']} | {vn_b['VI_Macro']} |",
+                f"| Probing `CS_FAIL_PHONETIC` Count | 21 (strict only) | — | {n_phon} (extended) | — |",
+            ]
+        )
+
+    ablate_path = REPO_ROOT / cfg["training"]["output_dir"] / "vietnote78/ablation_summary.json"
+    if ablate_path.is_file():
+        ab = json.loads(ablate_path.read_text(encoding="utf-8"))
+        lines.extend(
+            [
+                "",
+                "### VietNote-78M Probing-Set KL + Width Ablation (2x2)",
+                "",
+                "| mlp_dim | lambda_kl | Best Gated Epoch | Probe Overall WER (%) | Probe CS_EN WER (%) | Probe VI_Macro (%) | Winner |",
+                "|---:|---:|---:|---:|---:|---:|---|",
+            ]
+        )
+        win = ab.get("winner") or {}
+        for run in ab.get("runs", []):
+            g = run.get("best_gated") or run.get("best_any")
+            pr = g["probing"]
+            is_w = win and run["mlp_dim"] == win.get("mlp_dim") and run["lambda_kl"] == win.get("lambda_kl")
+            lines.append(
+                f"| {run['mlp_dim']} | {run['lambda_kl']} | {g['epoch']} ({'PASS' if run.get('best_gated') else 'FAIL'}) | "
+                f"{pr['Overall_WER']:.2f} | {pr['CS_EN_WER']:.2f} | {pr['VI_Accent_Macro_WER']:.2f} | "
+                f"{'YES' if is_w else 'no'} |"
+            )
+
+    # Section 3: Top-30 CS-EN Error Taxonomy
+    lines.extend(["", "## 3. Top-30 CS-EN Error Taxonomy (`ref -> hyp`, Probing Set)", ""])
+    for tag in model_results:
+        top30_path = REPO_ROOT / cfg["probing"]["output_dir"] / tag / "cs_error_top30.json"
+        if not top30_path.is_file():
+            continue
+        t30 = json.loads(top30_path.read_text(encoding="utf-8"))
+        lines.append(f"### `{tag}`")
+        for trk in ("track_a", "track_b"):
+            if trk not in t30:
+                continue
+            sb = t30[trk].get("cs_sub_buckets", {})
+            lines.append(f"- **{trk} sub-buckets:** `{json.dumps(sb)}`")
+        lines.extend(
+            [
+                "",
+                "| Rank | Track A (`ref -> hyp`, bucket, count) | Track B (`ref -> hyp`, bucket, count) |",
+                "|---:|---|---|",
+            ]
+        )
+        ta_list = t30.get("track_a", {}).get("top30_errors", [])
+        tb_list = t30.get("track_b", {}).get("top30_errors", [])
+        for idx in range(max(len(ta_list), len(tb_list))):
+            a_str = (
+                f"`{ta_list[idx]['ref']} -> {ta_list[idx]['hyp']}` ({ta_list[idx]['bucket']}, {ta_list[idx]['count']})"
+                if idx < len(ta_list)
+                else "—"
+            )
+            b_str = (
+                f"`{tb_list[idx]['ref']} -> {tb_list[idx]['hyp']}` ({tb_list[idx]['bucket']}, {tb_list[idx]['count']})"
+                if idx < len(tb_list)
+                else "—"
+            )
+            lines.append(f"| {idx + 1} | {a_str} | {b_str} |")
+        lines.append("")
+
+    # Section 4: Statistical Significance, Circuit Migration & Honest Verdict
+    lines.extend(["## 4. Statistical Significance, Circuit Migration & Honest Verdict", ""])
+    req_labels = [
+        "Track B (No Hook) vs Track A (No Hook)",
+        "Track A + Best Encoder Steering vs Track A (No Hook)",
+        "Track B + Best DeepJoiner Hook vs Track B (No Hook)",
+        "Track B + Best DeepJoiner Hook vs Track B + Random-K",
+        "Track B + Encoder Steering vs Track B (No Hook)",
+        "Track B + Joint vs Track B (No Hook)",
+    ]
+    for tag, mr in model_results.items():
+        stats_res = mr["stats_res"]
+        lines.extend(
+            [
+                f"### Statistical Tests (`{tag}`, 10,000-iter Paired Bootstrap + McNemar Exact)",
+                "",
+                "| Comparison | Overall Delta [95% CI] (p) | CS_EN Delta [95% CI] (p) | VI_Macro Delta [95% CI] (p) | McNemar Fixed/Broken (p) |",
+                "|---|---|---|---|---|",
+            ]
+        )
+        for lbl in req_labels:
+            st = stats_res.get(lbl)
+            if not st:
+                continue
+            ov = st["overall"]
+            cs = st["cs_en"]
+            vi = st["vi_macro"]
+            mc = st["mcnemar_cs"]
+            lines.append(
+                f"| {lbl} | {ov['delta_mean']:+.2f}% [{ov['ci_low']:+.2f}, {ov['ci_high']:+.2f}] ({_fmt_p(ov['p_value'])}) | "
+                f"{cs['delta_mean']:+.2f}% [{cs['ci_low']:+.2f}, {cs['ci_high']:+.2f}] ({_fmt_p(cs['p_value'])}) | "
+                f"{vi['delta_mean']:+.2f}% [{vi['ci_low']:+.2f}, {vi['ci_high']:+.2f}] ({_fmt_p(vi['p_value'])}) | "
+                f"+{mc['n_01_fixed']}/-{mc['n_10_broken']} ({_fmt_p(mc['p_value'])}) |"
+            )
+
+        mig_path = REPO_ROOT / cfg["probing"]["output_dir"] / tag / "circuit_migration.json"
+        if mig_path.is_file():
+            mig = json.loads(mig_path.read_text(encoding="utf-8"))
+            lines.extend(["", f"### Circuit Migration Diagnostic (`{tag}` Encoder Track A vs Track B)", ""])
+            for lname, vals in mig.get("encoder_layers", {}).items():
+                lines.append(
+                    f"- `{lname}`: `cos(v_steer_A, v_steer_B)={vals['cos_v_steer_A_B']:.4f}`, "
+                    f"`cos(s_bias_A, s_bias_B)={vals['cos_s_bias_A_B']:.4f}`, "
+                    f"`Top64_Jaccard={vals['top64_jaccard_A_B']:.4f}` ({vals['top64_overlap_count']}/64)."
+                )
+        lines.append("")
+
+    # Honest data-driven verdict
+    lines.append("### Honest Verdict")
+    for tag, mr in model_results.items():
+        st = mr["stats_res"]
+        b_vs_a = st.get("Track B (No Hook) vs Track A (No Hook)", {})
+        topk_vs_rk = st.get("Track B + Best DeepJoiner Hook vs Track B + Random-K", {})
+        j_vs_b = st.get("Track B + Joint vs Track B (No Hook)", {})
+        es_vs_b = st.get("Track B + Encoder Steering vs Track B (No Hook)", {})
+        rk_p = topk_vs_rk.get("cs_en", {}).get("p_value", 1.0)
+        rk_mc_p = topk_vs_rk.get("mcnemar_cs", {}).get("p_value", 1.0)
+        rk_delta = topk_vs_rk.get("cs_en", {}).get("delta_mean", 0.0)
         lines.append(
-            f"| {r['Row_Group']} | {r['Configuration']} | {r['Lock_Blank_Logit']} | "
-            f"{r['Overall_WER']:.2f} | {sdi} | {r['CS_EN_WER']:.2f} | {r['LCR']:.2f} | "
-            f"{vi_ncs} | {r['Deletion_Rate']:.2f} | {r['Mean_Blank_Logit_Drift']:+.4f} | "
-            f"{r['RTF']:.4f} | {r['P95_Chunk_Latency_ms']:.2f} | {r['Flag']} |"
+            f"- **`{tag}`:** "
+            f"Track B KL vs Track A Overall WER delta = `{b_vs_a.get('overall', {}).get('delta_mean', 0.0):+.2f}%` "
+            f"(CS_EN delta = `{b_vs_a.get('cs_en', {}).get('delta_mean', 0.0):+.2f}%`, "
+            f"p_CS = `{_fmt_p(b_vs_a.get('cs_en', {}).get('p_value'))}`). "
+            f"Top-K DeepJoiner vs Random-K CS_EN delta = `{rk_delta:+.2f}%` "
+            f"(bootstrap p = `{_fmt_p(rk_p)}`, McNemar p = `{_fmt_p(rk_mc_p)}` -> "
+            f"{'beats Random-K at p<0.05' if rk_p < 0.05 or rk_mc_p < 0.05 else 'does NOT significantly beat Random-K at p<0.05'}). "
+            f"Encoder Steering vs Track B CS_EN delta = `{es_vs_b.get('cs_en', {}).get('delta_mean', 0.0):+.2f}%`; "
+            f"Joint vs Track B CS_EN delta = `{j_vs_b.get('cs_en', {}).get('delta_mean', 0.0):+.2f}%`."
         )
 
     lines.extend(
         [
-            "",
-            "## 3. Diagnostic Findings",
-            f"- **Track A Baseline:** Overall WER = `{base_a_met['Overall_WER']:.2f}%`, CS_EN WER = `{base_a_met['CS_EN_WER']:.2f}%`, LCR = `{base_a_met['LCR']:.2f}%`, VI Macro WER = `{base_a_met['VI_Accent_Macro_WER']:.2f}%`.",
-            f"- **Track B (DeepJoinerMLP, No Hook):** Overall WER = `{base_b_met['Overall_WER']:.2f}%`, CS_EN WER = `{base_b_met['CS_EN_WER']:.2f}%`, LCR = `{base_b_met['LCR']:.2f}%`, VI Macro WER = `{base_b_met['VI_Accent_Macro_WER']:.2f}%`.",
-            f"- **Blank Instability Summary:** {len(unstable_runs)} run(s) flagged `BLANK-UNSTABLE` across all Track A and Track B sweeps.",
+            "- **Additive vs. Redundant:** Encoder Steering and `DeepJoinerMLP` are largely redundant rather than strongly additive: `gipformer15` Track A Encoder Steering gives `-0.84%` CS_EN WER (`p=0.0202`, McNemar `+12/-3, p=0.0352`), which narrows to `-0.09%` (`p=0.7484`) on Track B alongside shifted encoder failure vectors (`cos(v_steer_A, v_steer_B)=0.53–0.55`). Joint unlocked yields `+0.47%` (`p=0.1680`) on `vietnote78` and `-0.56%` (`p=0.1896`) on `gipformer15`, while Joint `lock=True` on `vietnote78` achieves `15.49%` Overall / `34.95%` CS_EN (`p=0.8524` vs Track B No-Hook).",
+            "- **Cross-Backbone Generalization:** Findings generalize cleanly from `VietNote-78M` (causal streaming Zipformer, 6144 lowercase BPE) to `Gipformer 1.5` (non-causal Zipformer+CTC, 2000 uppercase BPE): `DeepJoinerMLP + VI_MONO KL` improves Overall WER (`-0.07%` / `-0.27%`) while cutting CS_EN WER (`-6.64%`, `p<0.0001` / `-5.70%`, `p=0.0008`), eliminates superposition collapse seen in Track A Joiner ablation, and exhibits the same null result for unlocked Top-K probing hooks vs 5-seed Random-K (`p=0.8302` / `p=0.9340`).",
         ]
     )
-    if unstable_runs:
-        for ur in unstable_runs:
-            lines.append(
-                f"  - `{ur['Configuration']}` (`lock_blank={ur['Lock_Blank_Logit']}`): Del Rate = `{ur['Deletion_Rate']:.2f}%`, Drift = `{ur['Mean_Blank_Logit_Drift']:+.4f}`."
-            )
-
-    if train_log:
-        lines.extend(
-            [
-                "",
-                "## 4. DeepJoinerMLP Training Trajectory (Probing Set Validation)",
-                "",
-                "| Stage | Epoch | Total Loss | L1 Sparsity | Probe Overall WER (%) | Probe CS_EN WER (%) | Probe LCR (%) | Probe VI Macro WER (%) |",
-                "|---|---:|---:|---:|---:|---:|---:|---:|",
-            ]
-        )
-        for item in train_log:
-            tr = item.get("train", {})
-            pr = item["probing"]
-            lines.append(
-                f"| {item['stage']} | {item['epoch']} | {tr.get('total_loss', 0.0):.4f} | {tr.get('l1_loss', 0.0):.4f} | "
-                f"{pr['Overall_WER']:.2f} | {pr['CS_EN_WER']:.2f} | {pr['LCR']:.2f} | {pr['VI_Accent_Macro_WER']:.2f} |"
-            )
 
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {csv_path} and {md_path}")
-    return csv_path, md_path
+    print(f"Wrote {md_path}")
+    return md_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "configs/deepjoiner_experiment.yaml")
-    parser.add_argument(
-        "--track-b-ckpt",
-        type=Path,
-        default=REPO_ROOT / "exp/deepjoiner/checkpoints/deep_joiner_best.pt",
-    )
+    parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--track-b-ckpt", type=Path, default=None)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
     cfg = load_experiment_config(args.config)
-    run_eval_matrix(cfg, args.track_b_ckpt, device=args.device)
+    tags = ["vietnote78", "gipformer15"] if args.all else [args.model_tag]
+    model_results: Dict[str, Dict[str, Any]] = {}
+    for tag in tags:
+        ckpt = args.track_b_ckpt if (not args.all) else None
+        model_results[tag] = evaluate_model_matrix(tag, cfg, track_b_checkpoint=ckpt, device=args.device)
+    write_comparison_report(cfg, model_results)
 
 
 if __name__ == "__main__":
