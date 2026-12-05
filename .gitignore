@@ -11,7 +11,10 @@ results/*
 !results/metrics_iter1.csv
 !results/comparison_report_iter1.md
 !results/*_metrics.csv
+!results/*_iter2.csv
+!results/*_iter2p5.csv
 !results/comparison_report_iter2.md
+!results/comparison_report_iter2p5.md
 reports/**/*.html
 *.onnx
 *.pt

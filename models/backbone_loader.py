@@ -57,7 +57,11 @@ def _ensure_icefall_imports(icefall_dir: Path) -> None:
         sys.path.insert(0, src_dir)
 
 
-def build_base_asr_model(audit_cfg: Dict[str, Any]):
+def build_base_asr_model(
+    audit_cfg: Dict[str, Any],
+    chunk_size: int = -1,
+    left_context_frames: int = -1,
+):
     """Instantiate Icefall AsrModel matching audited architecture (causal or non-causal, transducer + optional CTC)."""
     icefall_dir = resolve_repo_path(audit_cfg.get("icefall_dir", DEFAULT_ICEFALL_DIR))
     _ensure_icefall_imports(icefall_dir)
@@ -91,9 +95,9 @@ def build_base_asr_model(audit_cfg: Dict[str, Any]):
     if causal:
         cli_args += [
             "--chunk-size",
-            "-1",
+            str(int(chunk_size)),
             "--left-context-frames",
-            "-1",
+            str(int(left_context_frames)),
         ]
     args = parser.parse_args(cli_args)
     params.update(vars(args))
@@ -113,6 +117,8 @@ def load_backbone_model(
     modality_dropout: float = 0.0,
     warm_start_from_track_a: bool = False,
     native_joiner: bool = False,
+    chunk_size: int = -1,
+    left_context_frames: int = -1,
 ):
     """Load Track A or Track B AsrModel dynamically for any audited Zipformer2/Gipformer backbone."""
     audit_cfg = load_audit_config(audit_path=audit_path, model_tag=model_tag)
@@ -125,7 +131,9 @@ def load_backbone_model(
     eff_num_layers = int(num_layers if num_layers is not None else meta.get("num_layers", 2))
     eff_dropout = float(dropout if dropout is not None else meta.get("dropout", 0.15))
 
-    model = build_base_asr_model(audit_cfg)
+    model = build_base_asr_model(
+        audit_cfg, chunk_size=chunk_size, left_context_frames=left_context_frames
+    )
 
     enc_dim = int(audit_cfg["encoder_dim"])
     dec_dim = int(audit_cfg["decoder_dim"])

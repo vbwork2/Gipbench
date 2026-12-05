@@ -250,9 +250,11 @@ def run_align_events(
     cfg: Dict[str, Any],
     device: str = "cuda",
     max_blank_steps: int = 4,
+    run_tag: str = "",
 ) -> Path:
     m_entry = cfg["models"][model_tag]
     m_cfg = cfg["model"]
+    suffix = f"_{run_tag}" if run_tag else ""
     probing_path = REPO_ROOT / cfg["splits"]["output_dir"] / "probing.jsonl"
     probing_rows = load_split(probing_path)
 
@@ -260,7 +262,7 @@ def run_align_events(
     ckpt = checkpoint or (
         m_entry["checkpoint_path"]
         if track == "track_a"
-        else (REPO_ROOT / cfg["training"]["output_dir"] / model_tag / "checkpoints/deep_joiner_best.pt")
+        else (REPO_ROOT / cfg["training"]["output_dir"] / model_tag / f"checkpoints/deep_joiner{suffix}_best.pt")
     )
     model, sp, audit_cfg = load_backbone_model(
         model_tag=model_tag,
@@ -306,7 +308,8 @@ def run_align_events(
         )
 
     probe_root = REPO_ROOT / cfg["probing"]["output_dir"] / model_tag
-    out_dir = probe_root / track
+    track_dir_name = f"{track}{suffix}" if (suffix and track == "track_b") else track
+    out_dir = probe_root / track_dir_name
     out_dir.mkdir(parents=True, exist_ok=True)
     events_path = out_dir / "events.jsonl"
     events_path.write_text(
@@ -322,6 +325,7 @@ def run_align_events(
     summary = {
         "model_tag": model_tag,
         "track": track,
+        "run_tag": run_tag,
         "total_events": len(all_events),
         "counts": counts,
         "cs_sub_buckets": sub_counts,
@@ -331,8 +335,11 @@ def run_align_events(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    top30_path = probe_root / "cs_error_top30.json"
-    top30_data = json.loads(top30_path.read_text(encoding="utf-8")) if top30_path.is_file() else {}
+    top30_path = probe_root / (f"cs_error_top30{suffix}.json" if suffix else "cs_error_top30.json")
+    if not top30_path.is_file() and (probe_root / "cs_error_top30.json").is_file():
+        top30_data = json.loads((probe_root / "cs_error_top30.json").read_text(encoding="utf-8"))
+    else:
+        top30_data = json.loads(top30_path.read_text(encoding="utf-8")) if top30_path.is_file() else {}
     top30_data[track] = {
         "cs_sub_buckets": sub_counts,
         "top30_errors": [
@@ -355,11 +362,14 @@ def main() -> None:
     parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--track", choices=["track_a", "track_b"], required=True)
     parser.add_argument("--checkpoint", type=Path, default=None)
+    parser.add_argument("--run-tag", type=str, default="")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
     cfg = load_experiment_config(args.config)
-    run_align_events(args.model_tag, args.track, args.checkpoint, cfg, device=args.device)
+    run_align_events(
+        args.model_tag, args.track, args.checkpoint, cfg, device=args.device, run_tag=args.run_tag
+    )
 
 
 if __name__ == "__main__":

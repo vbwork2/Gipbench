@@ -139,7 +139,8 @@ def _compute_batch_losses(
     kl_temp: float,
     encoder_frozen: bool,
     cached_train_enc: Optional[Dict[str, Tuple[torch.Tensor, int]]] = None,
-) -> Tuple[torch.Tensor, Dict[str, float]]:
+    lambda_delta_vi: float = 0.0,
+) -> Tuple[torch.Tensor, Dict[str, Any]]:
     from icefall.utils import add_sos
 
     y = k2.RaggedTensor([item["tokens"] for item in batch])
@@ -190,7 +191,7 @@ def _compute_batch_losses(
                 ranges=ranges,
             )
 
-        logits_student, z0 = model.joiner.forward_with_base(am_pruned, lm_pruned, project_input=False)
+        logits_student, z0, delta = model.joiner.forward_with_base(am_pruned, lm_pruned, project_input=False)
         pruned_loss = k2.rnnt_loss_pruned(
             logits=logits_student.float(),
             symbols=y_padded,
@@ -200,25 +201,47 @@ def _compute_batch_losses(
             reduction="sum",
         )
 
-        # Zero-extra-VRAM exact Track A teacher logits on VI_MONO frames when output_linear is frozen
+        # Zero-extra-VRAM exact Track A teacher logits & masked residual Delta-L2 on VI_MONO frames
         vi_mask = torch.tensor(
             [item.get("stratum") == "S_VI_ACCENT" for item in batch],
             dtype=torch.bool,
             device=device,
         )
-        if lambda_kl > 0.0 and bool(vi_mask.any().item()):
+        cs_mask = ~vi_mask
+        t_max = logits_student.size(1)
+        valid_frame_mask = torch.arange(t_max, device=device)[None, :] < encoder_out_lens[:, None]
+        valid_mask_3d = valid_frame_mask.unsqueeze(-1).expand(-1, -1, logits_student.size(2)).float()
+
+        has_vi = bool(vi_mask.any().item())
+        has_cs = bool(cs_mask.any().item())
+        if lambda_kl > 0.0 and has_vi:
             with torch.no_grad():
                 logits_teacher = model.joiner.output_linear(z0.detach())
-            t_max = logits_student.size(1)
-            valid_frame_mask = torch.arange(t_max, device=device)[None, :] < encoder_out_lens[:, None]
             t_kd = float(kl_temp)
             log_p_s = F.log_softmax(logits_student[vi_mask].float() / t_kd, dim=-1)
             p_t = F.softmax(logits_teacher[vi_mask].float() / t_kd, dim=-1)
             kl_tok = (t_kd ** 2) * F.kl_div(log_p_s, p_t, reduction="none").sum(dim=-1)
-            v_mask = valid_frame_mask[vi_mask].unsqueeze(-1).expand_as(kl_tok).float()
-            loss_kl = (kl_tok * v_mask).sum() / (v_mask.sum() + 1e-6)
+            loss_kl = (kl_tok * valid_mask_3d[vi_mask]).sum() / (valid_mask_3d[vi_mask].sum() + 1e-6)
         else:
             loss_kl = logits_student.new_tensor(0.0)
+
+        if lambda_delta_vi > 0.0 and has_vi:
+            delta_sq = (delta[vi_mask].float() ** 2).sum(dim=-1)
+            loss_delta_vi = (delta_sq * valid_mask_3d[vi_mask]).sum() / (valid_mask_3d[vi_mask].sum() + 1e-6)
+        else:
+            loss_delta_vi = logits_student.new_tensor(0.0)
+
+        delta_l2 = delta.detach().float().norm(dim=-1)
+        vi_delta_norm = (
+            float(((delta_l2[vi_mask] * valid_mask_3d[vi_mask]).sum() / (valid_mask_3d[vi_mask].sum() + 1e-6)).item())
+            if has_vi
+            else None
+        )
+        cs_delta_norm = (
+            float(((delta_l2[cs_mask] * valid_mask_3d[cs_mask]).sum() / (valid_mask_3d[cs_mask].sum() + 1e-6)).item())
+            if has_cs
+            else None
+        )
     else:
         waves = [torch.from_numpy(load_audio_16k(REPO_ROOT / item["audio"])) for item in batch]
         x, x_lens = fbank(waves)
@@ -226,20 +249,26 @@ def _compute_batch_losses(
         x_lens = x_lens.to(device)
         simple_loss, pruned_loss, _, _, _ = model(x=x, x_lens=x_lens, y=y, prune_range=prune_range)
         loss_kl = pruned_loss.new_tensor(0.0)
+        loss_delta_vi = pruned_loss.new_tensor(0.0)
+        vi_delta_norm = None
+        cs_delta_norm = None
 
     num_tokens = float(sum(len(item["tokens"]) for item in batch))
     norm_denom = max(1.0, num_tokens)
 
     l1_loss = model.joiner.get_l1_sparsity_loss()
     rnnt_norm = (pruned_loss + simple_loss_scale * simple_loss) / norm_denom
-    total_loss = rnnt_norm + lambda_kl * loss_kl + lambda_l1 * l1_loss
+    total_loss = rnnt_norm + lambda_kl * loss_kl + lambda_delta_vi * loss_delta_vi + lambda_l1 * l1_loss
 
     stats = {
         "pruned_loss": float(pruned_loss.detach().item() / norm_denom),
         "simple_loss": float(simple_loss.detach().item() / norm_denom),
         "kl_loss": float(loss_kl.detach().item()),
+        "delta_vi_loss": float(loss_delta_vi.detach().item()),
         "l1_loss": float(l1_loss.detach().item()),
         "total_loss": float(total_loss.detach().item()),
+        "vi_delta_norm": vi_delta_norm,
+        "cs_delta_norm": cs_delta_norm,
     }
     return total_loss, stats
 
@@ -402,10 +431,13 @@ def run_epoch(
     kl_temp: float,
     encoder_frozen: bool,
     cached_train_enc: Optional[Dict[str, Tuple[torch.Tensor, int]]] = None,
+    lambda_delta_vi: float = 0.0,
 ) -> Dict[str, float]:
     optimizer.zero_grad(set_to_none=True)
-    agg = {"pruned_loss": 0.0, "simple_loss": 0.0, "kl_loss": 0.0, "l1_loss": 0.0, "total_loss": 0.0}
+    agg = {"pruned_loss": 0.0, "simple_loss": 0.0, "kl_loss": 0.0, "delta_vi_loss": 0.0, "l1_loss": 0.0, "total_loss": 0.0}
     steps = 0
+    vi_norms: List[float] = []
+    cs_norms: List[float] = []
 
     for idx, batch in enumerate(batches):
         loss, stats = _compute_batch_losses(
@@ -420,12 +452,17 @@ def run_epoch(
             kl_temp=kl_temp,
             encoder_frozen=encoder_frozen,
             cached_train_enc=cached_train_enc,
+            lambda_delta_vi=lambda_delta_vi,
         )
         scaled = loss / float(grad_accum)
         scaled.backward()
 
         for k in agg:
-            agg[k] += stats[k]
+            agg[k] += float(stats[k])
+        if stats["vi_delta_norm"] is not None:
+            vi_norms.append(float(stats["vi_delta_norm"]))
+        if stats["cs_delta_norm"] is not None:
+            cs_norms.append(float(stats["cs_delta_norm"]))
         steps += 1
 
         if (idx + 1) % grad_accum == 0 or (idx + 1) == len(batches):
@@ -435,7 +472,13 @@ def run_epoch(
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
 
-    return {k: round(v / max(1, steps), 5) for k, v in agg.items()}
+    out = {k: round(v / max(1, steps), 5) for k, v in agg.items()}
+    mean_vi = float(np.mean(vi_norms)) if vi_norms else 0.0
+    mean_cs = float(np.mean(cs_norms)) if cs_norms else 0.0
+    out["mean_delta_norm_vi"] = round(mean_vi, 5)
+    out["mean_delta_norm_cs"] = round(mean_cs, 5)
+    out["delta_norm_ratio_vi_over_cs"] = round(mean_vi / max(1e-6, mean_cs), 4) if mean_cs > 0 else 0.0
+    return out
 
 
 def save_checkpoint(model, path: Path, meta: Dict[str, Any]) -> None:
@@ -463,6 +506,8 @@ def train_single_config(
     best_ckpt_path: Path,
     stage1_ckpt_path: Path,
     train_log_path: Optional[Path] = None,
+    lambda_delta_vi: float = 0.0,
+    max_vi_reg_override: Optional[float] = None,
 ) -> Dict[str, Any]:
     seed = int(cfg["seed"])
     random.seed(seed)
@@ -472,7 +517,11 @@ def train_single_config(
 
     m_cfg = cfg["model"]
     t_cfg = cfg["training"]
-    max_vi_reg = float(t_cfg.get("probing_vi_max_regression_pct", 0.30))
+    max_vi_reg = float(
+        max_vi_reg_override
+        if max_vi_reg_override is not None
+        else t_cfg.get("probing_vi_max_regression_pct", 0.30)
+    )
     freeze_out = bool(t_cfg.get("freeze_output_linear_stage1", True))
     lambda_l1 = float(t_cfg["lambda_l1"])
     simple_scale = float(t_cfg["simple_loss_scale"])
@@ -502,6 +551,7 @@ def train_single_config(
         "num_layers": num_layers,
         "dropout": dropout,
         "lambda_kl": lambda_kl,
+        "lambda_delta_vi": lambda_delta_vi,
         "kl_temp": kl_temp,
         "epoch": 0,
         "stage": "warm_start",
@@ -546,6 +596,7 @@ def train_single_config(
             kl_temp=kl_temp,
             encoder_frozen=True,
             cached_train_enc=cached_train_enc,
+            lambda_delta_vi=lambda_delta_vi,
         )
         probe_metrics = evaluate_probing_set(
             model, fbank, probing_rows, sp, audit_cfg, device, cached_encoders=cached_probing_enc
@@ -560,6 +611,7 @@ def train_single_config(
             "num_layers": num_layers,
             "dropout": dropout,
             "lambda_kl": lambda_kl,
+            "lambda_delta_vi": lambda_delta_vi,
             "kl_temp": kl_temp,
             "stage": "stage1",
             "epoch": ep,
@@ -573,8 +625,9 @@ def train_single_config(
         history.append(entry)
         gate_str = "PASS" if passed_gate else f"FAIL(+{vi_delta:.2f}%)"
         print(
-            f"[{model_tag} dim={mlp_dim} kl={lambda_kl} Ep {ep}/{stage1_epochs}] {dt:.1f}s | "
-            f"loss={train_stats['total_loss']:.4f} kl={train_stats['kl_loss']:.4f} | "
+            f"[{model_tag} dim={mlp_dim} kl={lambda_kl} dvi={lambda_delta_vi} Ep {ep}/{stage1_epochs}] {dt:.1f}s | "
+            f"loss={train_stats['total_loss']:.4f} kl={train_stats['kl_loss']:.4f} "
+            f"d_vi={train_stats['mean_delta_norm_vi']:.3f} d_cs={train_stats['mean_delta_norm_cs']:.3f} | "
             f"Probe WER={probe_metrics['Overall_WER']:.2f}% CS_EN={probe_metrics['CS_EN_WER']:.2f}% "
             f"LCR_ext={probe_metrics['LCR_extended']:.2f}% VI_Macro={probe_metrics['VI_Accent_Macro_WER']:.2f}% "
             f"[{gate_str}]"
@@ -667,6 +720,7 @@ def train_single_config(
     return {
         "mlp_dim": mlp_dim,
         "lambda_kl": lambda_kl,
+        "lambda_delta_vi": lambda_delta_vi,
         "best_gated": best_gated_entry,
         "best_any": best_any_entry,
         "checkpoint": str(best_ckpt_path.relative_to(REPO_ROOT).as_posix()),
@@ -680,6 +734,11 @@ def main() -> None:
     parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--mlp-dim", type=int, default=None)
     parser.add_argument("--lambda-kl", type=float, default=None)
+    parser.add_argument("--lambda-delta-vi", type=float, default=0.0)
+    parser.add_argument("--sweep-delta-vi", action="store_true")
+    parser.add_argument("--max-vi-reg", type=float, default=None)
+    parser.add_argument("--output-ckpt-name", type=str, default="deep_joiner_best.pt")
+    parser.add_argument("--log-suffix", type=str, default="")
     parser.add_argument("--kl-temp", type=float, default=None)
     parser.add_argument("--dropout", type=float, default=None)
     parser.add_argument("--stage1-epochs", type=int, default=None)
@@ -806,6 +865,78 @@ def main() -> None:
         summary_path = out_dir / "ablation_summary.json"
         summary_path.write_text(json.dumps(summary_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"[{args.model_tag}] Ablation complete -> {summary_path} | Winner={json.dumps(winner_summary)}")
+    elif args.sweep_delta_vi:
+        delta_grid = [0.05, 0.2, 0.5]
+        sweep_runs = []
+        best_winner = None
+        best_winner_score = None
+        eff_max_vi = float(args.max_vi_reg if args.max_vi_reg is not None else t_cfg.get("probing_vi_max_regression_pct", 0.30))
+
+        for dvi in delta_grid:
+            tag_slug = f"delta_vi_{str(dvi).replace('.', 'p')}{args.log_suffix}"
+            res = train_single_config(
+                model_tag=args.model_tag,
+                cfg=cfg,
+                device=dev,
+                mlp_dim=mlp_dim,
+                num_layers=num_layers,
+                dropout=dropout,
+                lambda_kl=lambda_kl,
+                kl_temp=kl_temp,
+                stage1_epochs=s1_epochs,
+                stage2_epochs=0,
+                train_rows=train_rows,
+                probing_rows=probing_rows,
+                cached_train_enc=cached_train_enc,
+                cached_probing_enc=cached_probing_enc,
+                baseline_probe=baseline_probe,
+                best_ckpt_path=ckpt_dir / f"{tag_slug}_best.pt",
+                stage1_ckpt_path=ckpt_dir / f"{tag_slug}_last.pt",
+                train_log_path=out_dir / f"train_log_{tag_slug}.json",
+                lambda_delta_vi=float(dvi),
+                max_vi_reg_override=eff_max_vi,
+            )
+            sweep_runs.append(
+                {
+                    "lambda_delta_vi": float(dvi),
+                    "checkpoint": res["checkpoint"],
+                    "best_gated": res["best_gated"],
+                    "best_any": res["best_any"],
+                }
+            )
+            gated = res["best_gated"]
+            if gated is not None:
+                sc = float(gated["selection_score"])
+                if best_winner_score is None or sc < best_winner_score:
+                    best_winner_score = sc
+                    best_winner = res
+
+        best_path = ckpt_dir / args.output_ckpt_name
+        if best_winner is not None:
+            shutil.copy2(str(REPO_ROOT / best_winner["checkpoint"]), str(best_path))
+            (out_dir / f"train_log{args.log_suffix}.json").write_text(
+                json.dumps(best_winner["history"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+            winner_summary = {
+                "mlp_dim": best_winner["mlp_dim"],
+                "lambda_kl": best_winner["lambda_kl"],
+                "lambda_delta_vi": best_winner["lambda_delta_vi"],
+                "best_gated": best_winner["best_gated"],
+            }
+        else:
+            winner_summary = None
+            print(f"[{args.model_tag}] WARNING: No delta_vi run satisfied VI_Macro <= +{eff_max_vi}% gate!")
+
+        summary_payload = {
+            "model_tag": args.model_tag,
+            "max_vi_reg": eff_max_vi,
+            "baseline_probing": baseline_probe,
+            "runs": sweep_runs,
+            "winner": winner_summary,
+        }
+        summary_path = out_dir / "delta_vi_sweep_summary.json"
+        summary_path.write_text(json.dumps(summary_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"[{args.model_tag}] Delta-VI sweep complete -> {summary_path} | Winner={json.dumps(winner_summary)}")
     else:
         res = train_single_config(
             model_tag=args.model_tag,
@@ -823,9 +954,11 @@ def main() -> None:
             cached_train_enc=cached_train_enc,
             cached_probing_enc=cached_probing_enc,
             baseline_probe=baseline_probe,
-            best_ckpt_path=ckpt_dir / "deep_joiner_best.pt",
-            stage1_ckpt_path=ckpt_dir / "deep_joiner_stage1.pt",
-            train_log_path=out_dir / "train_log.json",
+            best_ckpt_path=ckpt_dir / args.output_ckpt_name,
+            stage1_ckpt_path=ckpt_dir / f"deep_joiner_stage1{args.log_suffix}.pt",
+            train_log_path=out_dir / f"train_log{args.log_suffix}.json",
+            lambda_delta_vi=float(args.lambda_delta_vi),
+            max_vi_reg_override=args.max_vi_reg,
         )
         print(
             f"[{args.model_tag}] Training complete. Best gated: {json.dumps(res['best_gated'])}; "

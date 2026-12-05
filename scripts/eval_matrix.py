@@ -44,6 +44,7 @@ CSV_COLUMNS = [
     "RTF",
     "P95_Chunk_ms",
     "Stability_Flag",
+    "RandomK_Lock_Flag",
     "p_Overall_vs_Base",
     "p_CS_vs_Base",
     "p_CS_vs_RandomK",
@@ -254,11 +255,13 @@ def evaluate_model_matrix(
     cfg: Dict[str, Any],
     track_b_checkpoint: Optional[Path] = None,
     device: str = "cuda",
+    run_tag: str = "",
 ) -> Dict[str, Any]:
     t_cfg = cfg["training"]
     p_cfg = cfg["probing"]
     e_cfg = cfg["evaluation"]
     s_cfg = cfg.get("stats", {})
+    suffix = f"_{run_tag}" if run_tag else ""
     instability_delta = float(p_cfg["deletion_instability_delta_pct"])
     chunk_frames = int(e_cfg["chunk_frames"])
     seeds = [int(s) for s in p_cfg.get("random_k_seeds", [42, 43, 44, 45, 46])]
@@ -267,18 +270,22 @@ def evaluate_model_matrix(
 
     probe_root = REPO_ROOT / p_cfg["output_dir"] / model_tag
     exp_root = REPO_ROOT / t_cfg["output_dir"] / model_tag
-    utt_dir = exp_root / "eval_utts"
+    utt_dir = exp_root / f"eval_utts{suffix}"
     utt_dir.mkdir(parents=True, exist_ok=True)
     if track_b_checkpoint is None:
-        track_b_checkpoint = exp_root / "checkpoints/deep_joiner_best.pt"
+        track_b_checkpoint = exp_root / f"checkpoints/deep_joiner{suffix}_best.pt"
 
     test_rows = load_split(REPO_ROOT / cfg["splits"]["output_dir"] / "test.jsonl")
     latency_rows = _select_latency_subset(test_rows, per_stratum=8)
-    cal_payload = json.loads((probe_root / "calibrated_configs.json").read_text(encoding="utf-8"))
+    cal_payload = json.loads((probe_root / f"calibrated_configs{suffix}.json").read_text(encoding="utf-8"))
     cal = cal_payload["configs"]
+    win_lock = bool(cal_payload.get("best_lock_blank_logit", False))
 
     scores_a = torch.load(str(probe_root / "track_a/neuron_scores.pt"), map_location="cpu", weights_only=False)
-    scores_b = torch.load(str(probe_root / "track_b/neuron_scores.pt"), map_location="cpu", weights_only=False)
+    track_b_dir = f"track_b{suffix}" if suffix else "track_b"
+    scores_b = torch.load(
+        str(probe_root / f"{track_b_dir}/neuron_scores.pt"), map_location="cpu", weights_only=False
+    )
 
     dev = torch.device(device if (device != "cuda" or torch.cuda.is_available()) else "cpu")
     fbank = get_fbank_extractor(dev)
@@ -295,6 +302,7 @@ def evaluate_model_matrix(
         base_del: Optional[float],
         is_summary_std: bool = False,
         std_map: Optional[Dict[str, float]] = None,
+        rk_lock_flag: str = "—",
     ) -> Dict[str, Any]:
         unstable = base_del is not None and (met["Del_Rate"] - base_del) > instability_delta
         flag = "BLANK-UNSTABLE" if unstable else "STABLE"
@@ -323,6 +331,7 @@ def evaluate_model_matrix(
             "RTF": f"{float(met['RTF']):.4f}",
             "P95_Chunk_ms": f"{float(met['P95_Chunk_Latency_ms']):.2f}",
             "Stability_Flag": flag,
+            "RandomK_Lock_Flag": rk_lock_flag,
             "p_Overall_vs_Base": "—",
             "p_CS_vs_Base": "—",
             "p_CS_vs_RandomK": "—",
@@ -459,7 +468,7 @@ def evaluate_model_matrix(
         _make_row(
             f"{slug_m}_unlock",
             f"Row 6: Track B + DeepJoinerMLP ({m_title}{tag_win}: {_entry_desc(entry)}, lock=False)",
-            met, "track_b_base", "track_b_randomk_median", base_b_del,
+            met, "track_b_base", "track_b_randomk_unlock_median", base_b_del, rk_lock_flag="False",
         )
 
     if best_b_unlock_slug is None:
@@ -472,11 +481,11 @@ def evaluate_model_matrix(
         _make_row(
             "track_b_best_joiner_unlock",
             f"Row 6: Track B + Best DeepJoinerMLP ({_entry_desc(best_j_entry)}, lock=False)",
-            met, "track_b_base", "track_b_randomk_median", base_b_del,
+            met, "track_b_base", "track_b_randomk_unlock_median", base_b_del, rk_lock_flag="False",
         )
         best_b_unlock_slug = "track_b_best_joiner_unlock"
 
-    # Locked run for Track B Best DeepJoinerMLP (and Best Top-K if different)
+    # Locked run for Track B Best DeepJoinerMLP
     specs_lock = build_specs_from_entry(best_j_entry, scores_b, lock_blank_logit=True, blank_id=blank_id)
     met_lock = evaluate_test_row(
         model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, specs_lock, cache_b, wav_cache,
@@ -485,39 +494,47 @@ def evaluate_model_matrix(
     _make_row(
         "track_b_best_joiner_lock",
         f"Row 6: Track B + Best DeepJoinerMLP ({_entry_desc(best_j_entry)}, lock=True)",
-        met_lock, "track_b_base", "track_b_randomk_median", base_b_del,
+        met_lock, "track_b_base", "track_b_randomk_lock_median", base_b_del, rk_lock_flag="True",
     )
 
-    # Row 7: Track B + Random-K DeepJoinerMLP (5 seeds mean +/- std) matched to best Top-K config
+    # Row 7: Track B + Matched-Lock Random-K DeepJoinerMLP (5 seeds mean +/- std for both False & True)
     rk_b_k = int(best_topk_entry.get("k") or 64)
-    rk_b_runs: List[Tuple[float, int, Dict[str, Any], Path]] = []
-    for sd in seeds:
-        e_rk = {
-            "module_name": best_topk_entry["module_name"],
-            "mode": "random_ablation",
-            "base_mode": best_topk_entry["mode"],
-            "k": rk_b_k,
-            "alpha": float(best_topk_entry.get("alpha", 1.0)),
-            "gate_threshold": best_topk_entry.get("gate_threshold"),
-            "random_seed": sd,
-        }
-        sp_rk = build_spec_from_config(e_rk, scores_b, lock_blank_logit=False, blank_id=blank_id, seed=sd)
-        sd_path = utt_dir / f"track_b_randomk_seed{sd}.jsonl"
-        m_rk = evaluate_test_row(
-            model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, sp_rk, cache_b, wav_cache,
-            chunk_frames, utt_out_path=sd_path,
-        )
-        rk_b_runs.append((m_rk["CS_EN_WER"], sd, m_rk, sd_path))
-    rk_b_runs.sort(key=lambda x: x[0])
-    med_b_path = utt_dir / "track_b_randomk_median.jsonl"
-    med_b_path.write_text(rk_b_runs[len(rk_b_runs) // 2][3].read_text(encoding="utf-8"), encoding="utf-8")
-    rk_b_mets = [x[2] for x in rk_b_runs]
-    rk_b_mean = {k: float(np.mean([m[k] for m in rk_b_mets])) for k in rk_b_mets[0]}
-    rk_b_std = {k: float(np.std([m[k] for m in rk_b_mets], ddof=1)) for k in rk_b_mets[0]}
+    rk_b_summaries: Dict[bool, Tuple[Dict[str, float], Dict[str, float], str]] = {}
+    for rk_lb in (False, True):
+        rk_ltag = "lock" if rk_lb else "unlock"
+        rk_b_runs: List[Tuple[float, int, Dict[str, Any], Path]] = []
+        for sd in seeds:
+            e_rk = {
+                "module_name": best_topk_entry["module_name"],
+                "mode": "random_ablation",
+                "base_mode": best_topk_entry["mode"],
+                "k": rk_b_k,
+                "alpha": float(best_topk_entry.get("alpha", 1.0)),
+                "gate_threshold": best_topk_entry.get("gate_threshold"),
+                "random_seed": sd,
+            }
+            sp_rk = build_spec_from_config(e_rk, scores_b, lock_blank_logit=rk_lb, blank_id=blank_id, seed=sd)
+            sd_path = utt_dir / f"track_b_randomk_{rk_ltag}_seed{sd}.jsonl"
+            m_rk = evaluate_test_row(
+                model_b, fbank, test_rows, latency_rows, sp, audit_cfg, dev, sp_rk, cache_b, wav_cache,
+                chunk_frames, utt_out_path=sd_path,
+            )
+            rk_b_runs.append((m_rk["CS_EN_WER"], sd, m_rk, sd_path))
+        rk_b_runs.sort(key=lambda x: x[0])
+        med_b_path = utt_dir / f"track_b_randomk_{rk_ltag}_median.jsonl"
+        med_b_path.write_text(rk_b_runs[len(rk_b_runs) // 2][3].read_text(encoding="utf-8"), encoding="utf-8")
+        rk_b_mets = [x[2] for x in rk_b_runs]
+        rk_b_mean = {k: float(np.mean([m[k] for m in rk_b_mets])) for k in rk_b_mets[0]}
+        rk_b_std = {k: float(np.std([m[k] for m in rk_b_mets], ddof=1)) for k in rk_b_mets[0]}
+        rk_b_summaries[rk_lb] = (rk_b_mean, rk_b_std, f"track_b_randomk_{rk_ltag}_median")
+
+    # Emit matched-lock Row 7 matching win_lock (plus opposite lock if informative, primary Row 7 matches win_lock)
+    win_rk_mean, win_rk_std, win_rk_slug = rk_b_summaries[win_lock]
     _make_row(
-        "track_b_randomk_median",
-        f"Row 7: Track B + Random-K DeepJoinerMLP (5 seeds, K={rk_b_k}, {best_topk_entry['mode']})",
-        rk_b_mean, "track_b_base", None, base_b_del, is_summary_std=True, std_map=rk_b_std,
+        win_rk_slug,
+        f"Row 7: Track B + Random-K DeepJoinerMLP (5 seeds, K={rk_b_k}, {best_topk_entry['mode']}, lock={win_lock})",
+        win_rk_mean, "track_b_base", None, base_b_del, is_summary_std=True, std_map=win_rk_std,
+        rk_lock_flag=str(win_lock),
     )
 
     # Row 8: Track B + Encoder Steering Only (unlocked & locked)
@@ -532,7 +549,7 @@ def evaluate_model_matrix(
         _make_row(
             slug,
             f"Row 8: Track B + Encoder Steering ({_entry_desc(entry)}, lock={lock_b})",
-            met, "track_b_base", "track_b_randomk_median", base_b_del,
+            met, "track_b_base", f"track_b_randomk_{ltag}_median", base_b_del, rk_lock_flag=str(lock_b),
         )
 
     # Row 9: Track B + Joint (Encoder Steering + DeepJoinerMLP Hook) (unlocked & locked)
@@ -547,26 +564,27 @@ def evaluate_model_matrix(
         _make_row(
             slug,
             f"Row 9: Track B + Joint (Encoder + DeepJoiner, lock={lock_b})",
-            met, "track_b_base", "track_b_randomk_median", base_b_del,
+            met, "track_b_base", f"track_b_randomk_{ltag}_median", base_b_del, rk_lock_flag=str(lock_b),
         )
 
     del model_b, cache_b
     if dev.type == "cuda":
         torch.cuda.empty_cache()
 
-    # Build paired comparisons list (mandatory 6 + row-level CSV p-values)
-    best_topk_slug = None
+    # Build paired comparisons list (mandatory 6 + matched-lock + row-level CSV p-values)
+    best_topk_unlock_slug = None
     for slug_m, _, entry in b_mode_entries:
         if entry == best_topk_entry:
-            best_topk_slug = f"{slug_m}_unlock"
+            best_topk_unlock_slug = f"{slug_m}_unlock"
             break
-    best_topk_slug = best_topk_slug or best_b_unlock_slug
+    best_topk_unlock_slug = best_topk_unlock_slug or best_b_unlock_slug
+    win_best_slug = "track_b_best_joiner_lock" if win_lock else best_b_unlock_slug
 
     comparisons: List[Tuple[str, str, str]] = [
         ("Track B (No Hook) vs Track A (No Hook)", "track_a_base", "track_b_base"),
         ("Track A + Best Encoder Steering vs Track A (No Hook)", "track_a_base", "track_a_enc_steer_unlock"),
-        ("Track B + Best DeepJoiner Hook vs Track B (No Hook)", "track_b_base", best_b_unlock_slug),
-        ("Track B + Best DeepJoiner Hook vs Track B + Random-K", "track_b_randomk_median", best_topk_slug),
+        ("Track B + Best DeepJoiner Hook vs Track B (No Hook)", "track_b_base", win_best_slug),
+        ("Track B + Best DeepJoiner Hook vs Track B + Random-K", win_rk_slug, win_best_slug),
         ("Track B + Encoder Steering vs Track B (No Hook)", "track_b_base", "track_b_enc_steer_unlock"),
         ("Track B + Joint vs Track B (No Hook)", "track_b_base", "track_b_joint_unlock"),
     ]
@@ -582,7 +600,7 @@ def evaluate_model_matrix(
             comparisons.append((f"{sl}_vs_{rk}", rk, sl))
             seen_pairs.add((rk, sl))
 
-    stats_path = exp_root / "stats_results.json"
+    stats_path = exp_root / f"stats_results{suffix}.json"
     stats_res = run_model_stats(utt_dir, stats_path, comparisons, n_boot=n_boot, seed=boot_seed)
     pair_lookup: Dict[Tuple[str, str], Dict[str, Any]] = {
         (v["base_slug"], v["cand_slug"]): v for v in stats_res.values()
@@ -604,7 +622,7 @@ def evaluate_model_matrix(
 
     res_dir = REPO_ROOT / e_cfg["results_dir"]
     res_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = res_dir / f"{model_tag}_metrics.csv"
+    csv_path = res_dir / f"{model_tag}_metrics{suffix}.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=CSV_COLUMNS)
         writer.writeheader()
@@ -620,7 +638,7 @@ def evaluate_model_matrix(
         "stats_res": stats_res,
         "calibrated": cal_payload,
         "best_b_unlock_slug": best_b_unlock_slug,
-        "best_topk_slug": best_topk_slug,
+        "best_topk_slug": best_topk_unlock_slug,
     }
 
 
@@ -856,6 +874,7 @@ def main() -> None:
     parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--track-b-ckpt", type=Path, default=None)
+    parser.add_argument("--run-tag", type=str, default="")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
@@ -864,8 +883,11 @@ def main() -> None:
     model_results: Dict[str, Dict[str, Any]] = {}
     for tag in tags:
         ckpt = args.track_b_ckpt if (not args.all) else None
-        model_results[tag] = evaluate_model_matrix(tag, cfg, track_b_checkpoint=ckpt, device=args.device)
-    write_comparison_report(cfg, model_results)
+        model_results[tag] = evaluate_model_matrix(
+            tag, cfg, track_b_checkpoint=ckpt, device=args.device, run_tag=args.run_tag
+        )
+    if not args.run_tag:
+        write_comparison_report(cfg, model_results)
 
 
 if __name__ == "__main__":

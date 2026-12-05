@@ -123,10 +123,12 @@ class DeepJoinerMLP(nn.Module):
         nn.init.zeros_(self.out_proj.weight)
         nn.init.zeros_(self.out_proj.bias)
         self.res_scale = nn.Parameter(torch.tensor(float(init_res_scale)))
+        self.last_delta: Optional[torch.Tensor] = None
 
     def train(self, mode: bool = True) -> "DeepJoinerMLP":
         super().train(mode)
         if not mode:
+            self.last_delta = None
             for block in self.mlp_blocks:
                 block._last_l1 = None
         return self
@@ -137,7 +139,7 @@ class DeepJoinerMLP(nn.Module):
         decoder_out: torch.Tensor,
         project_input: bool = True,
     ):
-        """Return (logits, z0) so Stage 1 KL distillation reuses z0 at zero extra Encoder cost."""
+        """Return (logits, z0, delta) so Stage 1 KL and Delta-L2 reuse z0/delta at zero extra Encoder cost."""
         assert encoder_out.ndim == decoder_out.ndim, (
             encoder_out.shape,
             decoder_out.shape,
@@ -166,8 +168,10 @@ class DeepJoinerMLP(nn.Module):
         for block in self.mlp_blocks:
             h = block(h)
 
-        z_out = z0 + self.res_scale * self.out_proj(h)
-        return self.output_linear(z_out), z0
+        delta = self.res_scale * self.out_proj(h)
+        self.last_delta = delta
+        z_out = z0 + delta
+        return self.output_linear(z_out), z0, delta
 
     def forward(
         self,
@@ -175,7 +179,7 @@ class DeepJoinerMLP(nn.Module):
         decoder_out: torch.Tensor,
         project_input: bool = True,
     ) -> torch.Tensor:
-        logits, _ = self.forward_with_base(encoder_out, decoder_out, project_input=project_input)
+        logits, _, _ = self.forward_with_base(encoder_out, decoder_out, project_input=project_input)
         return logits
 
     def get_l1_sparsity_loss(self) -> torch.Tensor:

@@ -77,7 +77,7 @@ def _module_dim(model: torch.nn.Module, mod_name: str, audit_cfg: Dict[str, Any]
     return int(audit_cfg["joiner_dim"])
 
 
-def _compute_circuit_migration(probe_root: Path, payload_b: Dict[str, Any]) -> Optional[Path]:
+def _compute_circuit_migration(probe_root: Path, payload_b: Dict[str, Any], suffix: str = "") -> Optional[Path]:
     scores_a_path = probe_root / "track_a/neuron_scores.pt"
     if not scores_a_path.is_file():
         return None
@@ -104,7 +104,7 @@ def _compute_circuit_migration(probe_root: Path, payload_b: Dict[str, Any]) -> O
             "top64_overlap_count": int(len(top64_a & top64_b)),
         }
 
-    out_path = probe_root / "circuit_migration.json"
+    out_path = probe_root / f"circuit_migration{suffix}.json"
     out_path.write_text(json.dumps(migration, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return out_path
 
@@ -115,17 +115,20 @@ def score_neurons(
     checkpoint: Optional[Path],
     cfg: Dict[str, Any],
     device: str = "cuda",
+    run_tag: str = "",
 ) -> Path:
     t_cfg = cfg["training"]
     p_cfg = cfg["probing"]
+    suffix = f"_{run_tag}" if run_tag else ""
     probe_root = REPO_ROOT / p_cfg["output_dir"] / model_tag
-    out_dir = probe_root / track
+    track_dir_name = f"{track}{suffix}" if (suffix and track == "track_b") else track
+    out_dir = probe_root / track_dir_name
     events_path = out_dir / "events.jsonl"
     if not events_path.is_file():
         raise FileNotFoundError(f"Run align_events.py first; missing {events_path}")
 
     if checkpoint is None and track == "track_b":
-        checkpoint = REPO_ROOT / t_cfg["output_dir"] / model_tag / "checkpoints/deep_joiner_best.pt"
+        checkpoint = REPO_ROOT / t_cfg["output_dir"] / model_tag / f"checkpoints/deep_joiner{suffix}_best.pt"
 
     events = [
         json.loads(line)
@@ -457,7 +460,7 @@ def score_neurons(
     print(f"[{model_tag}/{track}] Saved neuron scores -> {pt_path}")
 
     if track == "track_b":
-        mig_path = _compute_circuit_migration(probe_root, layer_payload)
+        mig_path = _compute_circuit_migration(probe_root, layer_payload, suffix=suffix)
         if mig_path is not None:
             print(f"[{model_tag}/{track}] Saved circuit migration -> {mig_path}")
 
@@ -470,11 +473,12 @@ def main() -> None:
     parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--track", choices=["track_a", "track_b"], required=True)
     parser.add_argument("--checkpoint", type=Path, default=None)
+    parser.add_argument("--run-tag", type=str, default="")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
 
     cfg = load_experiment_config(args.config)
-    score_neurons(args.model_tag, args.track, args.checkpoint, cfg, device=args.device)
+    score_neurons(args.model_tag, args.track, args.checkpoint, cfg, device=args.device, run_tag=args.run_tag)
 
 
 if __name__ == "__main__":

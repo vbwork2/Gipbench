@@ -1,0 +1,4 @@
+Model,Track_Config,Chunk_Size_Frames,Chunk_Ms,Left_Context_Frames,Overall_WER,Sub_Rate,Del_Rate,Ins_Rate,CS_EN_WER,LCR_strict,LCR_extended,VI_North,VI_Central,VI_South,VI_Macro,Mean_Blank_Logit_Drift,RTF,P95_Chunk_ms,Stability_Flag,p_Overall_vs_TrackA_Stream,p_CS_vs_TrackA_Stream
+vietnote78,vietnote78 Track A Baseline (Streaming chunk=16),16,320,128,17.75,9.55,5.25,2.95,43.08,5.33,9.44,8.91,14.55,9.10,10.85,+0.0000,0.0205,11.05,STABLE,—,—
+vietnote78,"vietnote78 Track B Iter 2.5 (Streaming chunk=16, No Hook)",16,320,128,18.27,9.34,6.26,2.68,41.03,5.14,8.88,9.17,15.49,10.63,11.77,+0.0000,0.0325,15.02,STABLE,0.0490,0.0518
+vietnote78,"vietnote78 Track B Iter 2.5 + Best DeepJoiner Hook (steering, K=64, lock=False, Streaming chunk=16)",16,320,128,18.22,9.35,6.11,2.76,40.84,5.23,8.97,9.17,15.39,10.53,11.70,-0.0448,0.0383,19.09,STABLE,0.0804,0.0310

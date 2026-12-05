@@ -308,13 +308,17 @@ def calibrate_on_probing_set(
     cfg: Dict[str, Any],
     track_b_checkpoint: Optional[Path] = None,
     device: str = "cuda",
+    run_tag: str = "",
 ) -> Path:
     """Select all K, alpha, gate_threshold, and multi-site joint configs strictly on Probing Set."""
     t_cfg = cfg["training"]
     p_cfg = cfg["probing"]
+    suffix = f"_{run_tag}" if run_tag else ""
     probe_root = REPO_ROOT / p_cfg["output_dir"] / model_tag
     if track_b_checkpoint is None:
-        track_b_checkpoint = REPO_ROOT / t_cfg["output_dir"] / model_tag / "checkpoints/deep_joiner_best.pt"
+        track_b_checkpoint = (
+            REPO_ROOT / t_cfg["output_dir"] / model_tag / f"checkpoints/deep_joiner{suffix}_best.pt"
+        )
 
     probing_rows = load_split(REPO_ROOT / cfg["splits"]["output_dir"] / "probing.jsonl")
     dev = torch.device(device if (device != "cuda" or torch.cuda.is_available()) else "cpu")
@@ -323,6 +327,7 @@ def calibrate_on_probing_set(
 
     calibrated: Dict[str, Any] = {
         "model_tag": model_tag,
+        "run_tag": run_tag,
         "probing_baselines": {},
         "configs": {},
         "sweep_logs": {},
@@ -333,12 +338,18 @@ def calibrate_on_probing_set(
         best_obj = float("inf")
         best_met = None
         logs = []
-        for entry in candidates:
+        for ci, entry in enumerate(candidates):
+            t_c = time.perf_counter()
             specs = build_specs_from_entry(entry, scores, lock_blank_logit=False, blank_id=int(audit_cfg["blank_id"]))
             met = evaluate_with_intervention(
                 model, fbank, probing_rows, sp, audit_cfg, dev, specs, cache, wav_cache, measure_drift=False
             )
             obj = _calibration_objective(met, baseline)
+            print(
+                f"  -> [{tag} {ci+1}/{len(candidates)}] {time.perf_counter()-t_c:.1f}s | "
+                f"obj={obj:.2f} CS={met['CS_EN_WER']:.2f}% WER={met['Overall_WER']:.2f}%",
+                flush=True,
+            )
             logs.append({"entry": entry, "obj": round(obj, 3), "metrics": met})
             if obj < best_obj:
                 best_obj = obj
@@ -352,66 +363,86 @@ def calibrate_on_probing_set(
         )
         return best_entry, best_obj
 
-    # Track A Calibration
-    model_a, sp, audit_cfg = load_backbone_model(model_tag=model_tag, track="track_a", device=dev)
-    fbank = get_fbank_extractor(dev)
-    blank_id = int(audit_cfg["blank_id"])
-    scores_a = torch.load(str(probe_root / "track_a/neuron_scores.pt"), map_location="cpu", weights_only=False)
-    cache_a: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
     wav_cache: Dict[str, np.ndarray] = {}
-    base_a = evaluate_with_intervention(
-        model_a, fbank, probing_rows, sp, audit_cfg, dev, None, cache_a, wav_cache, measure_drift=False
-    )
-    calibrated["probing_baselines"]["track_a"] = base_a
-    print(f"[{model_tag}] Calibrate Track A Baseline:", json.dumps(base_a))
+    base_cal_path = probe_root / "calibrated_configs.json"
+    if suffix and base_cal_path.is_file():
+        prev_cal = json.loads(base_cal_path.read_text(encoding="utf-8"))
+        calibrated["probing_baselines"]["track_a"] = prev_cal["probing_baselines"]["track_a"]
+        for k in ("track_a_encoder_mean", "track_a_encoder_steer", "track_a_joiner_mean", "track_a_joiner_steer"):
+            calibrated["configs"][k] = prev_cal["configs"][k]
+            if k in prev_cal.get("sweep_logs", {}):
+                calibrated["sweep_logs"][k] = prev_cal["sweep_logs"][k]
+        print(f"[{model_tag}] Reused Track A Probing calibration from {base_cal_path}")
+        model_b, sp, audit_cfg = load_backbone_model(
+            model_tag=model_tag,
+            track="track_b",
+            checkpoint=track_b_checkpoint,
+            device=dev,
+        )
+        fbank = get_fbank_extractor(dev)
+    else:
+        # Track A Calibration
+        model_a, sp, audit_cfg = load_backbone_model(model_tag=model_tag, track="track_a", device=dev)
+        fbank = get_fbank_extractor(dev)
+        scores_a = torch.load(str(probe_root / "track_a/neuron_scores.pt"), map_location="cpu", weights_only=False)
+        cache_a: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
+        base_a = evaluate_with_intervention(
+            model_a, fbank, probing_rows, sp, audit_cfg, dev, None, cache_a, wav_cache, measure_drift=False
+        )
+        calibrated["probing_baselines"]["track_a"] = base_a
+        print(f"[{model_tag}] Calibrate Track A Baseline:", json.dumps(base_a))
 
-    best_enc_a = _pick_best_layer(scores_a, "encoder.")
-    joiner_a = "joiner.hook_base_tanh"
+        best_enc_a = _pick_best_layer(scores_a, "encoder.")
+        joiner_a = "joiner.hook_base_tanh"
 
-    calibrated["configs"]["track_a_encoder_mean"], _ = _sweep(
-        model_a,
-        cache_a,
-        scores_a,
-        [{"track": "track_a", "module_name": best_enc_a, "mode": "mean_ablation", "k": k} for k in (4, 16, 64)],
-        base_a,
-        "track_a_encoder_mean",
-    )
-    calibrated["configs"]["track_a_encoder_steer"], _ = _sweep(
-        model_a,
-        cache_a,
-        scores_a,
-        [{"track": "track_a", "module_name": best_enc_a, "mode": "steering", "k": None, "alpha": a} for a in alphas],
-        base_a,
-        "track_a_encoder_steer",
-    )
-    calibrated["configs"]["track_a_joiner_mean"], _ = _sweep(
-        model_a,
-        cache_a,
-        scores_a,
-        [{"track": "track_a", "module_name": joiner_a, "mode": "mean_ablation", "k": k} for k in k_values],
-        base_a,
-        "track_a_joiner_mean",
-    )
-    calibrated["configs"]["track_a_joiner_steer"], _ = _sweep(
-        model_a,
-        cache_a,
-        scores_a,
-        [{"track": "track_a", "module_name": joiner_a, "mode": "steering", "k": None, "alpha": a} for a in alphas],
-        base_a,
-        "track_a_joiner_steer",
-    )
-    del model_a, cache_a
-    if dev.type == "cuda":
-        torch.cuda.empty_cache()
+        calibrated["configs"]["track_a_encoder_mean"], _ = _sweep(
+            model_a,
+            cache_a,
+            scores_a,
+            [{"track": "track_a", "module_name": best_enc_a, "mode": "mean_ablation", "k": k} for k in (4, 16, 64)],
+            base_a,
+            "track_a_encoder_mean",
+        )
+        calibrated["configs"]["track_a_encoder_steer"], _ = _sweep(
+            model_a,
+            cache_a,
+            scores_a,
+            [{"track": "track_a", "module_name": best_enc_a, "mode": "steering", "k": None, "alpha": a} for a in alphas],
+            base_a,
+            "track_a_encoder_steer",
+        )
+        calibrated["configs"]["track_a_joiner_mean"], _ = _sweep(
+            model_a,
+            cache_a,
+            scores_a,
+            [{"track": "track_a", "module_name": joiner_a, "mode": "mean_ablation", "k": k} for k in k_values],
+            base_a,
+            "track_a_joiner_mean",
+        )
+        calibrated["configs"]["track_a_joiner_steer"], _ = _sweep(
+            model_a,
+            cache_a,
+            scores_a,
+            [{"track": "track_a", "module_name": joiner_a, "mode": "steering", "k": None, "alpha": a} for a in alphas],
+            base_a,
+            "track_a_joiner_steer",
+        )
+        del model_a, cache_a
+        if dev.type == "cuda":
+            torch.cuda.empty_cache()
 
-    # Track B Calibration
-    model_b, sp, audit_cfg = load_backbone_model(
-        model_tag=model_tag,
-        track="track_b",
-        checkpoint=track_b_checkpoint,
-        device=dev,
+        # Track B Calibration
+        model_b, sp, audit_cfg = load_backbone_model(
+            model_tag=model_tag,
+            track="track_b",
+            checkpoint=track_b_checkpoint,
+            device=dev,
+        )
+
+    track_b_scores_dir = f"track_b{suffix}" if suffix else "track_b"
+    scores_b = torch.load(
+        str(probe_root / f"{track_b_scores_dir}/neuron_scores.pt"), map_location="cpu", weights_only=False
     )
-    scores_b = torch.load(str(probe_root / "track_b/neuron_scores.pt"), map_location="cpu", weights_only=False)
     cache_b: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
     base_b = evaluate_with_intervention(
         model_b, fbank, probing_rows, sp, audit_cfg, dev, None, cache_b, wav_cache, measure_drift=False
@@ -600,7 +631,27 @@ def calibrate_on_probing_set(
         f"VI={best_joint_met['VI_Accent_Macro_WER']:.2f}%"
     )
 
-    out_path = probe_root / "calibrated_configs.json"
+    # Calibrate lock_blank_logit in (False, True) strictly on Probing Set for best DeepJoinerMLP config
+    lock_results = []
+    for lb in (False, True):
+        sp_lb = build_specs_from_entry(
+            calibrated["configs"]["track_b_best_joiner"],
+            scores_b,
+            lock_blank_logit=lb,
+            blank_id=int(audit_cfg["blank_id"]),
+        )
+        met_lb = evaluate_with_intervention(
+            model_b, fbank, probing_rows, sp, audit_cfg, dev, sp_lb, cache_b, wav_cache, measure_drift=False
+        )
+        lock_results.append((_calibration_objective(met_lb, base_b), lb, met_lb))
+    lock_results.sort(key=lambda x: x[0])
+    calibrated["best_lock_blank_logit"] = bool(lock_results[0][1])
+    calibrated["sweep_logs"]["track_b_best_lock"] = [
+        {"lock_blank_logit": lb, "obj": round(o, 3), "metrics": m} for o, lb, m in lock_results
+    ]
+    print(f"[{model_tag}] Calibrated best_lock_blank_logit={calibrated['best_lock_blank_logit']} on Probing Set")
+
+    out_path = probe_root / f"calibrated_configs{suffix}.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(calibrated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"[{model_tag}] Saved calibrated configs -> {out_path}")
@@ -613,6 +664,7 @@ def main() -> None:
     parser.add_argument("--model-tag", choices=["vietnote78", "gipformer15"], default="vietnote78")
     parser.add_argument("--calibrate", action="store_true")
     parser.add_argument("--track-b-ckpt", type=Path, default=None)
+    parser.add_argument("--run-tag", type=str, default="")
     parser.add_argument("--track", choices=["track_a", "track_b"], default="track_b")
     parser.add_argument("--split", choices=["probing", "test"], default="probing")
     parser.add_argument("--module", default="joiner.mlp_blocks.1.hook_act")
@@ -631,7 +683,9 @@ def main() -> None:
 
     cfg = load_experiment_config(args.config)
     if args.calibrate:
-        calibrate_on_probing_set(args.model_tag, cfg, args.track_b_ckpt, device=args.device)
+        calibrate_on_probing_set(
+            args.model_tag, cfg, args.track_b_ckpt, device=args.device, run_tag=args.run_tag
+        )
         return
 
     p_cfg = cfg["probing"]
