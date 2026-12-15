@@ -1,0 +1,15 @@
+# Cohere Transcribe 2.0 (2B, Apache 2.0). Yêu cầu Python >= 3.11 và transformers main (cohere_asr_v2).
+# Tuỳ chọn cho ablation code-switching: đặt decode.language: null (tự nhận ngôn ngữ); decode.transcript_mode: clean.
+system: cohere_transcribe_2_0
+engine: cohere_transcribe
+model:
+  id: CohereLabs/cohere-transcribe-2.0
+  revision: 48365bd792a8542f8a833ee468c261106a9dc80d
+inference_mode: open_vocab
+decode:
+  device: auto
+  dtype: auto
+  language: vi
+  transcript_mode: verbatim
+  num_beams: 1
+batch: 4

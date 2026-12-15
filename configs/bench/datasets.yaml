@@ -15,6 +15,10 @@ models:
                 license: MIT, training_data_disclosed: false}
   viegem: {hf_id: 5CD-AI/VieGem-ASR, revision: 95eae70b21fb0ef640e3ac4ea8cfa2380872ed20,
            license: "CC-BY-NC-SA-4.0 (+ Gemma Terms of Use)", training_data_disclosed: true}
+  cohere_transcribe_2: {hf_id: CohereLabs/cohere-transcribe-2.0, revision: 48365bd792a8542f8a833ee468c261106a9dc80d,
+                        license: Apache-2.0, training_data_disclosed: false}
+  cohere_transcribe_2_nano: {hf_id: CohereLabs/cohere-transcribe-2.0-nano, revision: 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8,
+                             license: Apache-2.0, training_data_disclosed: false}
 
 datasets:
   vivos:

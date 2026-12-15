@@ -3,16 +3,20 @@
 
   python tests/infer/test_adapters.py
 """
+import contextlib
 import json
 import sys
 import tempfile
+import wave
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 from gipbench.bench.transcribe import guard, subsample
 from gipbench.infer.adapters import build_adapter
 from gipbench.infer.adapters.base import ASRAdapter, AdapterInfo, run_manifest, split_long
+from gipbench.infer.adapters.cohere_transcribe import CohereTranscribeAdapter
 from gipbench.infer.adapters.sherpa_transducer import SherpaTransducerAdapter
 
 FAIL = []
@@ -79,9 +83,99 @@ def test_streaming_tail(work_dir):
           result == "flushed" and adapter.rec.calls == [(16000, 1600, True), (16000, 300, True), (16000, 10560, False)])
 
 
+def _write_wav(path: Path, n_samples: int, sr: int = 16000):
+    with wave.open(str(path), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(b"\x00\x00" * n_samples)
+
+
+def test_cohere_transcribe(work_dir: Path):
+    repo_root = Path(__file__).resolve().parents[2]
+    for name in ("cohere_transcribe_2_0.yaml", "cohere_transcribe_2_0_nano.yaml"):
+        cfg = yaml.safe_load((repo_root / "configs" / "bench" / "asr_models" / name).read_text(encoding="utf-8"))
+        ad = build_adapter(cfg, work_dir)
+        check(f"build_adapter({name})", isinstance(ad, CohereTranscribeAdapter)
+              and ad.info.engine == "cohere_transcribe"
+              and ad.info.sample_rate == 16000
+              and ad.info.max_chunk_sec is None
+              and ad.info.inference_mode == "open_vocab")
+
+    base_cfg = {"system": "cohere_test", "engine": "cohere_transcribe",
+                "model": {"id": "CohereLabs/cohere-transcribe-2.0-nano"}, "inference_mode": "open_vocab"}
+    for bad_dec, label in [({"language": "xx"}, "cohere: language lạ bị chặn"),
+                           ({"transcript_mode": "raw"}, "cohere: transcript_mode lạ bị chặn"),
+                           ({"dtype": "int4"}, "cohere: dtype lạ bị chặn"),
+                           ({"num_beams": 0}, "cohere: num_beams < 1 bị chặn")]:
+        try:
+            CohereTranscribeAdapter({**base_cfg, "decode": bad_dec})
+            check(label, False)
+        except ValueError:
+            check(label, True)
+
+    w0, w1, w2 = work_dir / "c0.wav", work_dir / "c1_empty.wav", work_dir / "c2.wav"
+    _write_wav(w0, 1600)
+    _write_wav(w1, 0)
+    _write_wav(w2, 3200)
+
+    class BatchFeat(dict):
+        def to(self, device, dtype=None):
+            self.moved = (device, dtype)
+            return self
+
+    class MockProcessor:
+        def __init__(self):
+            self.req_calls = []
+            self.dec_calls = []
+
+        def apply_transcription_request(self, wavs, language=None, transcript_mode="verbatim"):
+            self.req_calls.append((len(wavs), language, transcript_mode))
+            return BatchFeat({"input_features": "F", "attention_mask": "M",
+                              "audio_chunk_index": [(i, None) for i in range(len(wavs))]})
+
+        def decode(self, outputs, **kwargs):
+            self.dec_calls.append((outputs, kwargs))
+            return [" xin chào ", "test "]
+
+    class MockModel:
+        def __init__(self):
+            self.gen_calls = []
+
+        def generate(self, **kwargs):
+            assert "audio_chunk_index" not in kwargs, "audio_chunk_index must be popped before model.generate"
+            self.gen_calls.append(kwargs)
+            return "OUT"
+
+    class MockTorch:
+        @staticmethod
+        def inference_mode():
+            return contextlib.nullcontext()
+
+    ad = CohereTranscribeAdapter({**base_cfg, "decode": {"language": None, "transcript_mode": "clean", "num_beams": 2}})
+    ad.processor = MockProcessor()
+    ad.model = MockModel()
+    ad.torch = MockTorch()
+    ad.device = "cpu"
+    ad.torch_dtype = "fp32"
+
+    hyps = ad.transcribe_batch([str(w0), str(w1), str(w2)])
+    check("cohere: giữ nguyên thứ tự và trả '' cho wav rỗng",
+          hyps == ["xin chào", "", "test"]
+          and ad.processor.req_calls == [(2, None, "clean")]
+          and ad.model.gen_calls[0].get("num_beams") == 2
+          and ad.processor.dec_calls[0][1].get("audio_chunk_index") == [(0, None), (1, None)],
+          hyps)
+
+    only_empty = ad.transcribe_batch([str(w1)])
+    check("cohere: batch toàn wav rỗng không gọi model",
+          only_empty == [""] and len(ad.processor.req_calls) == 1 and len(ad.model.gen_calls) == 1)
+
+
 def main():
     d = Path(tempfile.mkdtemp())
     test_streaming_tail(d)
+    test_cohere_transcribe(d)
     meta = run_manifest(Fake(), rows(7), d / "r1", batch=3)
     hy = [json.loads(l) for l in open(d / "r1" / "hyps.jsonl", encoding="utf-8")]
     check("một hyp mỗi id, đúng thứ tự manifest", [h["id"] for h in hy] == [f"u{i}" for i in range(7)])

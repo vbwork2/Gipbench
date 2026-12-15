@@ -1,0 +1,15 @@
+# Cohere Transcribe 2.0 Nano (450M, Apache 2.0). Yêu cầu Python >= 3.11 và transformers main (cohere_asr_v2).
+# Tuỳ chọn cho ablation code-switching: đặt decode.language: null (tự nhận ngôn ngữ); decode.transcript_mode: clean.
+system: cohere_transcribe_2_0_nano
+engine: cohere_transcribe
+model:
+  id: CohereLabs/cohere-transcribe-2.0-nano
+  revision: 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8
+inference_mode: open_vocab
+decode:
+  device: auto
+  dtype: auto
+  language: vi
+  transcript_mode: verbatim
+  num_beams: 1
+batch: 8
