@@ -1,0 +1,96 @@
+{
+  "offline_e0_iter2p5": {
+    "Central_0": {
+      "wer": 17.54,
+      "ref_words": 1425,
+      "num_utts": 39
+    },
+    "Central_1": {
+      "wer": 14.39,
+      "ref_words": 681,
+      "num_utts": 20
+    },
+    "Central_2": {
+      "wer": 15.18,
+      "ref_words": 685,
+      "num_utts": 21
+    },
+    "North_0": {
+      "wer": 13.87,
+      "ref_words": 1291,
+      "num_utts": 44
+    },
+    "North_1": {
+      "wer": 14.85,
+      "ref_words": 1636,
+      "num_utts": 67
+    },
+    "North_2": {
+      "wer": 27.89,
+      "ref_words": 649,
+      "num_utts": 58
+    },
+    "South_0": {
+      "wer": 25.84,
+      "ref_words": 329,
+      "num_utts": 13
+    },
+    "South_1": {
+      "wer": 14.03,
+      "ref_words": 1426,
+      "num_utts": 42
+    },
+    "South_2": {
+      "wer": 8.07,
+      "ref_words": 694,
+      "num_utts": 16
+    }
+  },
+  "streaming_e0_iter2p5": {
+    "Central_0": {
+      "wer": 20.0,
+      "ref_words": 1425,
+      "num_utts": 39
+    },
+    "Central_1": {
+      "wer": 17.77,
+      "ref_words": 681,
+      "num_utts": 20
+    },
+    "Central_2": {
+      "wer": 18.1,
+      "ref_words": 685,
+      "num_utts": 21
+    },
+    "North_0": {
+      "wer": 16.58,
+      "ref_words": 1291,
+      "num_utts": 44
+    },
+    "North_1": {
+      "wer": 17.79,
+      "ref_words": 1636,
+      "num_utts": 67
+    },
+    "North_2": {
+      "wer": 30.2,
+      "ref_words": 649,
+      "num_utts": 58
+    },
+    "South_0": {
+      "wer": 31.0,
+      "ref_words": 329,
+      "num_utts": 13
+    },
+    "South_1": {
+      "wer": 14.66,
+      "ref_words": 1426,
+      "num_utts": 42
+    },
+    "South_2": {
+      "wer": 9.94,
+      "ref_words": 694,
+      "num_utts": 16
+    }
+  }
+}

@@ -65,8 +65,12 @@ def test_m1_step0_identity_parity() -> None:
     ).to(dev)
     mlws.eval()
 
+    g = mlws.gate()
+    assert abs(float(g.item())) < 1e-3, f"Expected |tanh(beta)| < 1e-3 at Step 0, got {g.item()}"
     w = mlws.weights()
-    assert float(w[-1].item()) > 0.997, f"Expected w_last > 0.997, got {w.tolist()}"
+    assert torch.allclose(w, torch.full((3,), 1.0 / 3.0, device=dev), atol=1e-5), (
+        f"Expected uniform stack weights [1/3, 1/3, 1/3], got {w.tolist()}"
+    )
 
     wav = load_audio_16k(_sample_wav_path())
     fbank = get_fbank_extractor(dev)
@@ -86,20 +90,60 @@ def test_m1_step0_identity_parity() -> None:
         max_logit_diff = float((logits_e1 - logits_e0).abs().max().item())
         assert max_logit_diff < 1e-3, f"Step-0 logit drift {max_logit_diff} >= 1e-3"
 
-    # Verify backward gradient flow into mlws.alpha and projections.
+    # Verify backward gradient flow into mlws.beta, mlws.alpha, and all projections.
     mlws.train()
     tapped_det = [t.detach().requires_grad_(False) for t in tapped]
     h_fused_train = mlws(tapped_det)
     loss = (h_fused_train ** 2).mean()
     loss.backward()
+    assert mlws.beta.grad is not None and float(mlws.beta.grad.abs().item()) > 0.0
     assert mlws.alpha.grad is not None and float(mlws.alpha.grad.abs().sum().item()) > 0.0
     proj_grad = sum(
         float(p.grad.abs().sum().item())
-        for mod in mlws.projections[:-1]
+        for mod in mlws.projections
         for p in mod.parameters()
         if p.grad is not None
     )
     assert proj_grad > 0.0, "Expected non-zero gradients into MLWS projections"
+
+
+def test_m1_residual_gate_optimization_sanity() -> None:
+    """Confirm 5 AdamW steps (weight_decay=0.0) move |tanh(beta)| > 1e-3 purely from task loss."""
+    dev = _device()
+    torch.manual_seed(17)
+    layer_dims = [384, 512, 384, 512]
+    mlws = MultiLayerWeightedSum(layer_dims=layer_dims, out_dim=512, init_beta=1e-5).to(dev)
+    mlws.train()
+
+    b_sz, t_len = 2, 16
+    h0 = torch.randn(b_sz, t_len, 384, device=dev)
+    h1 = torch.randn(b_sz, t_len, 512, device=dev)
+    h2 = torch.randn(b_sz, t_len, 384, device=dev)
+    h_last = torch.randn(b_sz, t_len, 512, device=dev)
+    signal = torch.cat([h0[..., :256], h2[..., :256]], dim=-1)
+    target = h_last + 0.5 * signal
+    tapped = [h0, h1, h2, h_last]
+
+    proj_params = [p for n, p in mlws.named_parameters() if n not in ("beta", "alpha")]
+    opt = torch.optim.AdamW(
+        [
+            {"params": proj_params, "lr": 5e-4, "weight_decay": 0.0},
+            {"params": [mlws.beta, mlws.alpha], "lr": 1e-3, "weight_decay": 0.0},
+        ]
+    )
+
+    losses: List[float] = []
+    for _ in range(5):
+        opt.zero_grad()
+        pred = mlws(tapped)
+        loss = torch.nn.functional.mse_loss(pred, target)
+        loss.backward()
+        losses.append(float(loss.item()))
+        opt.step()
+
+    assert losses[-1] < losses[0], f"Expected task loss to drop: {losses}"
+    gate_mag = abs(float(mlws.gate().detach().item()))
+    assert gate_mag > 1e-3, f"Expected |tanh(beta)| > 1e-3 after 5 steps, got {gate_mag}"
 
 
 def test_m1_streaming_no_future_leakage() -> None:
@@ -120,8 +164,7 @@ def test_m1_streaming_no_future_leakage() -> None:
     mlws = MultiLayerWeightedSum(
         layer_dims=layer_dims,
         out_dim=int(audit_cfg["encoder_dim"]),
-        init_other_logit=0.0,
-        init_last_logit=0.0,  # Equal weights so all tapped layers are exercised!
+        init_beta=0.5,  # Strong residual gate so all tapped layers are exercised!
     ).to(dev)
     mlws.eval()
 

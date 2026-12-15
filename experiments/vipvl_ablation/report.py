@@ -360,7 +360,8 @@ def build_ablation_report(
                             traj.append(
                                 {
                                     "epoch": ep_entry["epoch"],
-                                    "weights": diag["weights"],
+                                    "mlws_gate": diag.get("mlws_gate"),
+                                    "weights": diag.get("mlws_stack_weights", diag.get("weights", [])),
                                     "effective_layers": diag["effective_layers"],
                                 }
                             )
@@ -423,17 +424,28 @@ def build_ablation_report(
             f"| {b['model_tag']} | {b['run_id']} | {b['mode']} | {d_ov} | {p_ov} | {d_vi} | {p_vi} | {d_cs} | {p_cs} |"
         )
 
-    md_lines.extend(["", "## 3. Learned `MLWS` Layer Weight Trajectories ($w = \\text{softmax}(\\alpha)$)", ""])
+    md_lines.extend(["", "## 3. Learned `MLWS` Gate & Stack Weight Trajectories ($g = \\tanh(\\beta),\\ w = \\text{softmax}(\\alpha)$)", ""])
     if mlws_trajectories:
         for tr in mlws_trajectories:
             md_lines.append(f"### `{tr['model_tag']} / {tr['run_id']} (seed={tr['seed']})`")
             md_lines.append("")
-            md_lines.append("| Epoch | Stack-2 (384d) | Stack-3 (512d) | Stack-4 (384d) | Final `enc_out` (512d) | Effective Layers |")
-            md_lines.append("|---:|---:|---:|---:|---:|---:|")
-            for step in tr["trajectory"]:
-                ws = step["weights"]
-                w_cells = " | ".join(f"{w:.4f}" for w in ws)
-                md_lines.append(f"| {step['epoch']} | {w_cells} | {step['effective_layers']:.2f} |")
+            has_gate = any(step.get("mlws_gate") is not None for step in tr["trajectory"])
+            if has_gate:
+                md_lines.append("| Epoch | Gate tanh(β) | Stack-2 (384d) | Stack-3 (512d) | Stack-4 (384d) | Effective Stacks |")
+                md_lines.append("|---:|---:|---:|---:|---:|---:|")
+                for step in tr["trajectory"]:
+                    g_val = step.get("mlws_gate")
+                    g_cell = f"{float(g_val):+.4f}" if g_val is not None else "—"
+                    ws = step["weights"]
+                    w_cells = " | ".join(f"{w:.4f}" for w in ws)
+                    md_lines.append(f"| {step['epoch']} | {g_cell} | {w_cells} | {step['effective_layers']:.2f} |")
+            else:
+                md_lines.append("| Epoch | Stack-2 (384d) | Stack-3 (512d) | Stack-4 (384d) | Final `enc_out` (512d) | Effective Layers |")
+                md_lines.append("|---:|---:|---:|---:|---:|---:|")
+                for step in tr["trajectory"]:
+                    ws = step["weights"]
+                    w_cells = " | ".join(f"{w:.4f}" for w in ws)
+                    md_lines.append(f"| {step['epoch']} | {w_cells} | {step['effective_layers']:.2f} |")
             md_lines.append("")
     else:
         md_lines.append("_No MLWS runs found._\n")

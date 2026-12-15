@@ -28,3 +28,10 @@ artifacts/
 /reports/phase2_bug_vs_gap.json
 
 .env
+external/
+!results/vi_asr_bench_report.md
+!results/vi_asr_bench_summary.csv
+outputs/*.tar
+outputs/vipvl_ablation_smoke/
+outputs/vipvl_ablation/embeddings/*.parquet
+outputs/vipvl_ablation/clusters/*.npz

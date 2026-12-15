@@ -5,8 +5,10 @@ and hidden dim 256 != 512. Therefore Option B is used:
 - Tap stacks (2, 3, 4) of Zipformer2 (dims 384, 512, 384), all sharing the exact 50 Hz rate,
   downsampled to 40 ms (25 Hz) using the frozen pairwise `downsample_output.bias.softmax(0)`
   weights (strictly pair-local, zero chunk-boundary leakage for chunk_size=16).
-- Plus the final `encoder_out` (dim 512) with exact identity projection (no extra LayerNorm).
-- Warm-started with alpha = [-5.5, -5.5, -5.5, +5.5] so w_last > 0.997 and max(|h_fused - h_last|) < 1e-3.
+- Decoupled Residual-Gated MLWS over final `encoder_out` (dim 512):
+  `h_fused = h_last + tanh(beta) * sum_{k in {2,3,4}} softmax(alpha)_k * proj_k(LN_k(h_k))`
+- Warm-started with `beta = 1e-5` (gives `max(|logits_E1 - logits_E0|) < 1e-3` despite the joiner's ~60x logit amplification while keeping non-zero gradients well above AdamW `eps=1e-8` from Step 0)
+  and `alpha = [0.0, 0.0, 0.0]` (maximum softmax entropy over stacks 2, 3, 4).
 
 NOTE: Never imports ViP-VL / ChunkFormer offline dependencies.
 """
@@ -241,14 +243,14 @@ def extract_multilayer_streaming_utterance(
 
 
 class MultiLayerWeightedSum(nn.Module):
-    """Softmax-weighted fusion of K aligned encoder representations with exact identity warm-start."""
+    """Decoupled Residual-Gated MLWS over tapped stacks (2, 3, 4) on top of final encoder_out."""
 
     def __init__(
         self,
         layer_dims: Sequence[int],
         out_dim: int = 512,
-        init_other_logit: float = -6.5,
-        init_last_logit: float = 6.5,
+        init_beta: float = 1e-5,
+        proj_init_std: float = 0.02,
         option: str = "B",
     ) -> None:
         super().__init__()
@@ -260,21 +262,24 @@ class MultiLayerWeightedSum(nn.Module):
         self.layer_dims = [int(d) for d in layer_dims]
         self.out_dim = int(out_dim)
         self.num_layers = len(self.layer_dims)
+        self.num_tap_layers = self.num_layers - 1
         self.option = str(option)
 
-        # Lightweight LayerNorm + Linear ONLY for non-final layers; exact Identity for final layer.
+        # Lightweight LayerNorm + Linear projections only for tapped intermediate stacks.
         projs: List[nn.Module] = []
         for dim_k in self.layer_dims[:-1]:
             ln = nn.LayerNorm(dim_k)
             lin = nn.Linear(dim_k, self.out_dim)
-            nn.init.normal_(lin.weight, mean=0.0, std=0.01)
+            nn.init.normal_(lin.weight, mean=0.0, std=float(proj_init_std))
             nn.init.zeros_(lin.bias)
             projs.append(nn.Sequential(ln, lin))
-        projs.append(nn.Identity())
         self.projections = nn.ModuleList(projs)
 
-        init_alpha = [float(init_other_logit)] * (self.num_layers - 1) + [float(init_last_logit)]
-        self.alpha = nn.Parameter(torch.tensor(init_alpha, dtype=torch.float32))
+        self.beta = nn.Parameter(torch.tensor(float(init_beta), dtype=torch.float32))
+        self.alpha = nn.Parameter(torch.zeros(self.num_tap_layers, dtype=torch.float32))
+
+    def gate(self) -> torch.Tensor:
+        return torch.tanh(self.beta)
 
     def weights(self) -> torch.Tensor:
         return torch.softmax(self.alpha, dim=0)
@@ -282,27 +287,33 @@ class MultiLayerWeightedSum(nn.Module):
     def forward(self, tapped_layers: Sequence[torch.Tensor]) -> torch.Tensor:
         if len(tapped_layers) != self.num_layers:
             raise ValueError(f"Expected {self.num_layers} layers, got {len(tapped_layers)}")
-        w = torch.softmax(self.alpha.to(device=tapped_layers[-1].device, dtype=torch.float32), dim=0)
         h_last = tapped_layers[-1]
-        # Algebraically identical to sum_k w_k * proj_k(h_k), preserving exact identity as w_last -> 1.
-        delta_sum = torch.zeros_like(h_last, dtype=torch.float32)
-        for k in range(self.num_layers - 1):
+        g = torch.tanh(self.beta.to(device=h_last.device, dtype=torch.float32))
+        w = torch.softmax(self.alpha.to(device=h_last.device, dtype=torch.float32), dim=0)
+        mixed = torch.zeros_like(h_last, dtype=torch.float32)
+        for k in range(self.num_tap_layers):
             proj_k = self.projections[k](tapped_layers[k].to(dtype=h_last.dtype))
-            delta_sum = delta_sum + w[k] * (proj_k.float() - h_last.float())
-        return (h_last.float() + delta_sum).to(dtype=h_last.dtype)
+            mixed = mixed + w[k] * proj_k.float()
+        return (h_last.float() + g * mixed).to(dtype=h_last.dtype)
 
     def l2_regularization(self) -> torch.Tensor:
-        """Small L2 decay on non-final alpha deviation from warm-start / projection scale."""
-        return (self.alpha[:-1] ** 2).mean()
+        """No artificial L2 regularization on beta/alpha; movement is 100% task-loss driven."""
+        return self.beta.new_tensor(0.0)
 
     @torch.no_grad()
     def diagnostics(self) -> Dict[str, Any]:
+        g = float(self.gate().detach().cpu().item())
+        b = float(self.beta.detach().cpu().item())
         w = self.weights().detach().cpu()
         a = self.alpha.detach().cpu()
         w_clamped = w.clamp(min=1e-12)
         entropy = float(-(w_clamped * w_clamped.log()).sum().item())
+        stack_weights = [round(float(x), 6) for x in w.tolist()]
         return {
-            "weights": [round(float(x), 6) for x in w.tolist()],
+            "mlws_gate": round(g, 6),
+            "beta": round(b, 6),
+            "mlws_stack_weights": stack_weights,
+            "weights": stack_weights,
             "alpha": [round(float(x), 4) for x in a.tolist()],
             "entropy": round(entropy, 5),
             "effective_layers": round(float(math.exp(entropy)), 4),

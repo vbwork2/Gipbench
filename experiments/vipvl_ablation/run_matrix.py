@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -39,6 +40,52 @@ CELL_DEFS: Dict[str, Dict[str, Any]] = {
 }
 
 
+LIGHTWEIGHT_SEED_FILES: Tuple[str, ...] = (
+    "eval_metrics.json",
+    "train_log.json",
+    "test_utts_offline.jsonl",
+    "test_utts_streaming.jsonl",
+)
+
+
+def _sync_seed_dir(src_seed_dir: Path, dst_seed_dir: Path, overwrite: bool = True) -> None:
+    dst_seed_dir.mkdir(parents=True, exist_ok=True)
+    for fname in LIGHTWEIGHT_SEED_FILES:
+        src = src_seed_dir / fname
+        dst = dst_seed_dir / fname
+        if src.is_file() and (overwrite or not dst.is_file()):
+            shutil.copy2(src, dst)
+
+
+def _sync_lightweight_runs(src_root: Path, dst_root: Path, overwrite: bool = False) -> None:
+    """Copy lightweight per-seed JSON/JSONL outputs (no .pt checkpoints) and top-level reports."""
+    src_runs = src_root / "runs"
+    if src_runs.is_dir():
+        for fname in LIGHTWEIGHT_SEED_FILES:
+            for src in src_runs.rglob(fname):
+                rel = src.relative_to(src_root)
+                dst = dst_root / rel
+                if overwrite or not dst.is_file():
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+    for rep_name in ("ablation_report.md", "ablation_summary.csv"):
+        src_rep = src_root / rep_name
+        dst_rep = dst_root / rep_name
+        if src_rep.is_file() and (overwrite or not dst_rep.is_file()):
+            dst_rep.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_rep, dst_rep)
+
+
+def _sync_reports(output_root: Path, sync_dir: Optional[Path]) -> None:
+    if sync_dir is None:
+        return
+    sync_dir.mkdir(parents=True, exist_ok=True)
+    for rep_name in ("ablation_report.md", "ablation_summary.csv"):
+        src_rep = output_root / rep_name
+        if src_rep.is_file():
+            shutil.copy2(src_rep, sync_dir / rep_name)
+
+
 def _run_cell_seeds(
     model_tag: str,
     cells: List[str],
@@ -50,7 +97,37 @@ def _run_cell_seeds(
     max_train_utts: Optional[int] = None,
     max_probe_utts: Optional[int] = None,
     max_test_utts: Optional[int] = None,
+    clusters_dir: Optional[Path] = None,
+    resume: bool = False,
+    sync_dir: Optional[Path] = None,
 ) -> Dict[str, List[Dict[str, Any]]]:
+    c_dir = clusters_dir or (output_root / "clusters")
+    cluster_train_path = c_dir / "cluster_assignments_train.json"
+
+    if sync_dir is not None and (sync_dir / "runs").is_dir():
+        _sync_lightweight_runs(sync_dir, output_root, overwrite=False)
+
+    if resume:
+        pending_cells = [
+            run_id
+            for run_id in cells
+            if any(
+                not (output_root / "runs" / model_tag / run_id / f"seed_{seed}" / "eval_metrics.json").is_file()
+                for seed in seeds
+            )
+        ]
+        if not pending_cells:
+            results: Dict[str, List[Dict[str, Any]]] = {}
+            for run_id in cells:
+                results[run_id] = []
+                for seed in seeds:
+                    eval_path = output_root / "runs" / model_tag / run_id / f"seed_{seed}" / "eval_metrics.json"
+                    print(f"[resume] Skipping completed {model_tag}/{run_id}/seed_{seed} -> {eval_path}")
+                    results[run_id].append(json.loads(eval_path.read_text(encoding="utf-8")))
+            return results
+    else:
+        pending_cells = list(cells)
+
     split_paths = ensure_disjoint_splits(cfg, force_rebuild=False)
     base_model, sp, audit_cfg = load_backbone_model(model_tag=model_tag, track="track_a", device=device)
     set_batch_count(base_model, 100000.0)
@@ -67,8 +144,8 @@ def _run_cell_seeds(
         cs_p = [r for r in probing_rows if r.get("stratum") != "S_VI_ACCENT"][: max(1, max_probe_utts - len(vi_p))]
         probing_rows = vi_p + cs_p
 
-    need_single = any(not CELL_DEFS[c]["use_mlws"] for c in cells)
-    need_mlws = any(CELL_DEFS[c]["use_mlws"] for c in cells)
+    need_single = any(not CELL_DEFS[c]["use_mlws"] for c in pending_cells)
+    need_mlws = any(CELL_DEFS[c]["use_mlws"] for c in pending_cells)
 
     cache_tr_single = (
         precompute_encoder_cache(base_model, fbank, train_rows, device, use_mlws=False) if need_single else None
@@ -95,13 +172,18 @@ def _run_cell_seeds(
     if device.type == "cuda":
         torch.cuda.empty_cache()
 
-    results: Dict[str, List[Dict[str, Any]]] = {}
+    results = {}
     for run_id in cells:
         spec = CELL_DEFS[run_id]
         c_tr = cache_tr_mlws if spec["use_mlws"] else cache_tr_single
         c_pr = cache_pr_mlws if spec["use_mlws"] else cache_pr_single
         results[run_id] = []
         for seed in seeds:
+            eval_path = output_root / "runs" / model_tag / run_id / f"seed_{seed}" / "eval_metrics.json"
+            if resume and eval_path.is_file():
+                print(f"[resume] Skipping completed {model_tag}/{run_id}/seed_{seed} -> {eval_path}")
+                results[run_id].append(json.loads(eval_path.read_text(encoding="utf-8")))
+                continue
             tr_res = train_ablation_run(
                 model_tag=model_tag,
                 run_id=run_id,
@@ -111,7 +193,7 @@ def _run_cell_seeds(
                 output_root=output_root,
                 use_mlws=spec["use_mlws"],
                 use_dialect_sampling=spec["use_dialect_sampling"],
-                cluster_assignments_path=output_root / "clusters/cluster_assignments_train.json",
+                cluster_assignments_path=cluster_train_path,
                 use_rf_mask=spec["use_rf_mask"],
                 rf_mask_naive_400ms=spec["rf_mask_naive_400ms"],
                 max_epochs=max_epochs,
@@ -128,6 +210,12 @@ def _run_cell_seeds(
                 out_dir=Path(tr_res["run_dir"]),
                 max_test_utts=max_test_utts,
             )
+            if sync_dir is not None:
+                _sync_seed_dir(
+                    Path(tr_res["run_dir"]),
+                    sync_dir / "runs" / model_tag / run_id / f"seed_{seed}",
+                    overwrite=True,
+                )
             results[run_id].append(ev_res)
     return results
 
@@ -135,11 +223,15 @@ def _run_cell_seeds(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=REPO_ROOT / "configs/deepjoiner_experiment.yaml")
-    parser.add_argument("--mode", choices=["audit", "smoke", "full"], default="smoke")
+    parser.add_argument("--mode", choices=["audit", "smoke", "screen", "full"], default="smoke")
     parser.add_argument("--output-root", type=Path, default=REPO_ROOT / "outputs/vipvl_ablation")
+    parser.add_argument("--clusters-dir", type=Path, default=None)
+    parser.add_argument("--sync-dir", type=Path, default=None)
+    parser.add_argument("--resume", action="store_true", default=False)
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 123, 2026])
     parser.add_argument("--max-epochs", type=int, default=8)
     parser.add_argument("--run-gipformer15", action="store_true", default=True)
+    parser.add_argument("--no-gipformer15", action="store_true", default=False)
     parser.add_argument("--device", type=str, default="cuda")
     args = parser.parse_args()
 
@@ -153,6 +245,7 @@ def main() -> None:
 
     cfg = load_experiment_config(args.config)
     dev = torch.device(args.device if (args.device != "cuda" or torch.cuda.is_available()) else "cpu")
+    cluster_test_path = (args.clusters_dir or (args.output_root / "clusters")) / "cluster_assignments_test.json"
 
     if args.mode == "smoke":
         _run_cell_seeds(
@@ -163,8 +256,30 @@ def main() -> None:
             device=dev,
             output_root=args.output_root,
             max_epochs=min(2, args.max_epochs),
+            clusters_dir=args.clusters_dir,
+            resume=args.resume,
+            sync_dir=args.sync_dir,
         )
-        build_ablation_report(output_root=args.output_root)
+        build_ablation_report(output_root=args.output_root, cluster_assignments_path=cluster_test_path)
+        _sync_reports(args.output_root, args.sync_dir)
+        return
+
+    if args.mode == "screen":
+        screen_cells = ["E0_baseline", "E1_mlws", "E2_dialect_sample", "E3_rf_mask", "E3b_naive_400ms", "E4_full_bundle"]
+        _run_cell_seeds(
+            model_tag="vietnote78",
+            cells=screen_cells,
+            seeds=args.seeds,
+            cfg=cfg,
+            device=dev,
+            output_root=args.output_root,
+            max_epochs=args.max_epochs,
+            clusters_dir=args.clusters_dir,
+            resume=args.resume,
+            sync_dir=args.sync_dir,
+        )
+        build_ablation_report(output_root=args.output_root, cluster_assignments_path=cluster_test_path)
+        _sync_reports(args.output_root, args.sync_dir)
         return
 
     # Full 3-seed ablation matrix on vietnote78
@@ -177,6 +292,9 @@ def main() -> None:
         device=dev,
         output_root=args.output_root,
         max_epochs=args.max_epochs,
+        clusters_dir=args.clusters_dir,
+        resume=args.resume,
+        sync_dir=args.sync_dir,
     )
 
     # Conditional leave-one-out if E4_full_bundle underperforms any single-factor cell (E1, E2, E3)
@@ -198,10 +316,13 @@ def main() -> None:
             device=dev,
             output_root=args.output_root,
             max_epochs=args.max_epochs,
+            clusters_dir=args.clusters_dir,
+            resume=args.resume,
+            sync_dir=args.sync_dir,
         )
 
     # Cross-backbone validation on gipformer15: E0_baseline + top-2 winning cells
-    if args.run_gipformer15:
+    if args.run_gipformer15 and not args.no_gipformer15:
         candidates = ["E1_mlws", "E2_dialect_sample", "E3_rf_mask", "E4_full_bundle"]
         top2 = sorted(candidates, key=_mean_score)[:2]
         _run_cell_seeds(
@@ -212,9 +333,13 @@ def main() -> None:
             device=dev,
             output_root=args.output_root,
             max_epochs=args.max_epochs,
+            clusters_dir=args.clusters_dir,
+            resume=args.resume,
+            sync_dir=args.sync_dir,
         )
 
-    build_ablation_report(output_root=args.output_root)
+    build_ablation_report(output_root=args.output_root, cluster_assignments_path=cluster_test_path)
+    _sync_reports(args.output_root, args.sync_dir)
 
 
 if __name__ == "__main__":

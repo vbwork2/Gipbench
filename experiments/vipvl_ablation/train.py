@@ -169,7 +169,7 @@ def compute_ablation_batch_losses(
     rf_mask: Optional[StructuredTimeBlockMask] = None,
     pre_rf_mask: Optional[PreSubsamplingRFMask] = None,
     tap_stacks: Sequence[int] = DEFAULT_TAP_STACKS,
-    mlws_alpha_l2: float = 1e-4,
+    mlws_alpha_l2: float = 0.0,
 ) -> Tuple[torch.Tensor, Dict[str, Any]]:
     from icefall.utils import add_sos
 
@@ -403,8 +403,8 @@ def _configure_stage1_optimizer(
     weight_decay: float,
     freeze_output_linear: bool = True,
     mlws: Optional[MultiLayerWeightedSum] = None,
-    mlws_alpha_lr_scale: float = 10.0,
-    mlws_alpha_wd: float = 1e-2,
+    mlws_gate_lr_scale: float = 2.0,
+    mlws_alpha_lr_scale: float = 2.0,
     rf_mask: Optional[StructuredTimeBlockMask] = None,
 ) -> torch.optim.AdamW:
     for p in model.parameters():
@@ -433,11 +433,14 @@ def _configure_stage1_optimizer(
         )
     if mlws is not None:
         mlws.train()
-        proj_params = [p for n, p in mlws.named_parameters() if not n.startswith("alpha")]
+        proj_params = [p for n, p in mlws.named_parameters() if n not in ("beta", "alpha")]
         if proj_params:
             param_groups.append({"params": proj_params, "lr": lr, "weight_decay": weight_decay})
         param_groups.append(
-            {"params": [mlws.alpha], "lr": lr * mlws_alpha_lr_scale, "weight_decay": mlws_alpha_wd}
+            {"params": [mlws.beta], "lr": lr * mlws_gate_lr_scale, "weight_decay": 0.0}
+        )
+        param_groups.append(
+            {"params": [mlws.alpha], "lr": lr * mlws_alpha_lr_scale, "weight_decay": 0.0}
         )
     if rf_mask is not None:
         rf_mask.train()
@@ -529,9 +532,9 @@ def train_ablation_run(
     output_root: Path,
     use_mlws: bool = False,
     tap_stacks: Sequence[int] = DEFAULT_TAP_STACKS,
-    mlws_alpha_lr_scale: float = 10.0,
-    mlws_alpha_wd: float = 1e-2,
-    mlws_alpha_l2: float = 1e-4,
+    mlws_gate_lr_scale: float = 2.0,
+    mlws_alpha_lr_scale: float = 2.0,
+    mlws_alpha_l2: float = 0.0,
     use_dialect_sampling: bool = False,
     cluster_assignments_path: Optional[Path] = None,
     dialect_gamma: float = 0.5,
@@ -664,6 +667,8 @@ def train_ablation_run(
         "seed": seed,
         "use_mlws": bool(use_mlws),
         "tap_stacks": list(tap_stacks),
+        "mlws_gate_lr_scale": float(mlws_gate_lr_scale),
+        "mlws_alpha_lr_scale": float(mlws_alpha_lr_scale),
         "use_dialect_sampling": bool(use_dialect_sampling),
         "dialect_gamma": float(dialect_gamma),
         "use_rf_mask": bool(use_rf_mask),
@@ -710,8 +715,8 @@ def train_ablation_run(
         weight_decay=weight_decay,
         freeze_output_linear=freeze_out,
         mlws=mlws,
+        mlws_gate_lr_scale=mlws_gate_lr_scale,
         mlws_alpha_lr_scale=mlws_alpha_lr_scale,
-        mlws_alpha_wd=mlws_alpha_wd,
         rf_mask=rf_mask,
     )
     trainable_params = [p for p in model.parameters() if p.requires_grad]
@@ -807,7 +812,11 @@ def train_ablation_run(
         }
         history.append(entry)
         gate_str = "PASS" if passed_gate else f"FAIL(+{vi_delta:.2f}%)"
-        mlws_str = f" w={mlws_diag['weights']}" if mlws_diag is not None else ""
+        mlws_str = (
+            f" gate={mlws_diag['mlws_gate']:+.4f} w={mlws_diag['mlws_stack_weights']}"
+            if mlws_diag is not None
+            else ""
+        )
         print(
             f"[{model_tag} {run_id} seed={seed} Ep {ep}/{max_epochs}] {dt:.1f}s | "
             f"loss={train_stats['total_loss']:.4f} | "
@@ -843,9 +852,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     # Method 1 (MLWS)
     parser.add_argument("--use-mlws", action="store_true", default=False)
     parser.add_argument("--mlws-tap-stacks", type=str, default="2,3,4")
-    parser.add_argument("--mlws-alpha-lr-scale", type=float, default=10.0)
-    parser.add_argument("--mlws-alpha-wd", type=float, default=1e-2)
-    parser.add_argument("--mlws-alpha-l2", type=float, default=1e-4)
+    parser.add_argument("--mlws-gate-lr-scale", type=float, default=2.0)
+    parser.add_argument("--mlws-alpha-lr-scale", type=float, default=2.0)
+    parser.add_argument("--mlws-alpha-l2", type=float, default=0.0)
 
     # Method 2 (Dialect-stratified sampling)
     parser.add_argument("--use-dialect-sampling", action="store_true", default=False)
@@ -894,8 +903,8 @@ def main() -> None:
         output_root=args.output_root,
         use_mlws=args.use_mlws,
         tap_stacks=tap_stacks,
+        mlws_gate_lr_scale=args.mlws_gate_lr_scale,
         mlws_alpha_lr_scale=args.mlws_alpha_lr_scale,
-        mlws_alpha_wd=args.mlws_alpha_wd,
         mlws_alpha_l2=args.mlws_alpha_l2,
         use_dialect_sampling=args.use_dialect_sampling,
         cluster_assignments_path=args.cluster_assignments,

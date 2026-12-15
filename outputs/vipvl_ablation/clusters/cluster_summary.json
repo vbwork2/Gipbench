@@ -1,0 +1,96 @@
+{
+  "mode": "per_region",
+  "pca_dim": 64,
+  "num_clusters": 9,
+  "cluster_names": [
+    "North_0",
+    "North_1",
+    "North_2",
+    "Central_0",
+    "Central_1",
+    "Central_2",
+    "South_0",
+    "South_1",
+    "South_2"
+  ],
+  "train_fit_utts": 640,
+  "train_ids_sha256": "df264b4b1b3d8d9fe0534d71aeefd2b78c46184afbaecb795fdc27e9edb05a47",
+  "anti_leakage_verified": true,
+  "splits": {
+    "train": {
+      "num_utts": 1140,
+      "all_counts": {
+        "North_0": 202,
+        "North_1": 179,
+        "North_2": 153,
+        "Central_0": 133,
+        "Central_1": 102,
+        "Central_2": 84,
+        "South_0": 60,
+        "South_1": 151,
+        "South_2": 76
+      },
+      "vi_mono_counts": {
+        "North_0": 77,
+        "North_1": 124,
+        "North_2": 38,
+        "Central_0": 73,
+        "Central_1": 67,
+        "Central_2": 78,
+        "South_0": 25,
+        "South_1": 108,
+        "South_2": 50
+      }
+    },
+    "probing": {
+      "num_utts": 270,
+      "all_counts": {
+        "North_0": 50,
+        "North_1": 42,
+        "North_2": 16,
+        "Central_0": 33,
+        "Central_1": 68,
+        "Central_2": 13,
+        "South_0": 5,
+        "South_1": 24,
+        "South_2": 19
+      },
+      "vi_mono_counts": {
+        "North_0": 11,
+        "North_1": 15,
+        "North_2": 4,
+        "Central_0": 9,
+        "Central_1": 9,
+        "Central_2": 12,
+        "South_0": 5,
+        "South_1": 12,
+        "South_2": 13
+      }
+    },
+    "test": {
+      "num_utts": 320,
+      "all_counts": {
+        "North_0": 44,
+        "North_1": 67,
+        "North_2": 58,
+        "Central_0": 39,
+        "Central_1": 20,
+        "Central_2": 21,
+        "South_0": 13,
+        "South_1": 42,
+        "South_2": 16
+      },
+      "vi_mono_counts": {
+        "North_0": 17,
+        "North_1": 19,
+        "North_2": 4,
+        "Central_0": 18,
+        "Central_1": 14,
+        "Central_2": 8,
+        "South_0": 2,
+        "South_1": 26,
+        "South_2": 12
+      }
+    }
+  }
+}

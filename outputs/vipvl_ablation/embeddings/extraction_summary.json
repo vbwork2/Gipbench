@@ -1,0 +1,23 @@
+{
+  "repo_id": "khanhld/vip-vl-base-vie",
+  "layers": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "splits": {
+    "train": {
+      "num_utts": 1140,
+      "parquet": "outputs/vipvl_ablation/embeddings/train.parquet"
+    },
+    "probing": {
+      "num_utts": 270,
+      "parquet": "outputs/vipvl_ablation/embeddings/probing.parquet"
+    },
+    "test": {
+      "num_utts": 320,
+      "parquet": "outputs/vipvl_ablation/embeddings/test.parquet"
+    }
+  }
+}

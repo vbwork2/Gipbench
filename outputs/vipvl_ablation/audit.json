@@ -1,0 +1,197 @@
+{
+  "python": "3.11.18",
+  "torch": "2.15.0+cu132",
+  "cuda_available": true,
+  "backbones": {
+    "vietnote78": {
+      "model_tag": "vietnote78",
+      "causal": true,
+      "total_params": 77686775,
+      "encoder_out_dim": 512,
+      "decoder_dim": 512,
+      "joiner_dim": 512,
+      "vocab_size": 6144,
+      "output_downsampling_factor": 2,
+      "effective_subsampling_factor": 4,
+      "frame_shift_ms": 40,
+      "stacks": [
+        {
+          "stack_idx": 0,
+          "module_type": "Zipformer2Encoder",
+          "downsampling_factor": 1,
+          "encoder_dim": 192,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        },
+        {
+          "stack_idx": 1,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 2,
+          "encoder_dim": 256,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        },
+        {
+          "stack_idx": 2,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 4,
+          "encoder_dim": 384,
+          "num_layers": 3,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 3,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 8,
+          "encoder_dim": 512,
+          "num_layers": 4,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 4,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 4,
+          "encoder_dim": 384,
+          "num_layers": 3,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 5,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 2,
+          "encoder_dim": 256,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        }
+      ],
+      "final_stack_blocks": 2,
+      "recommended_mlws_option": "B",
+      "streaming": {
+        "supported": true,
+        "num_encoder_state_tensors": 96,
+        "embed_state_shape": [
+          1,
+          128,
+          3,
+          19
+        ]
+      }
+    },
+    "gipformer15": {
+      "model_tag": "gipformer15",
+      "causal": false,
+      "total_params": 69651511,
+      "encoder_out_dim": 512,
+      "decoder_dim": 512,
+      "joiner_dim": 512,
+      "vocab_size": 2000,
+      "output_downsampling_factor": 2,
+      "effective_subsampling_factor": 4,
+      "frame_shift_ms": 40,
+      "stacks": [
+        {
+          "stack_idx": 0,
+          "module_type": "Zipformer2Encoder",
+          "downsampling_factor": 1,
+          "encoder_dim": 192,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        },
+        {
+          "stack_idx": 1,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 2,
+          "encoder_dim": 256,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        },
+        {
+          "stack_idx": 2,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 4,
+          "encoder_dim": 384,
+          "num_layers": 3,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 3,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 8,
+          "encoder_dim": 512,
+          "num_layers": 4,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 4,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 4,
+          "encoder_dim": 384,
+          "num_layers": 3,
+          "cnn_kernel": 15
+        },
+        {
+          "stack_idx": 5,
+          "module_type": "DownsampledZipformer2Encoder",
+          "downsampling_factor": 2,
+          "encoder_dim": 256,
+          "num_layers": 2,
+          "cnn_kernel": 31
+        }
+      ],
+      "final_stack_blocks": 2,
+      "recommended_mlws_option": "B",
+      "streaming": {
+        "supported": false
+      }
+    }
+  },
+  "splits": {
+    "splits_dir": "exp/deepjoiner/splits",
+    "counts": {
+      "train": 1140,
+      "probing": 270,
+      "test": 320
+    },
+    "overlaps": {
+      "train_probing": 0,
+      "train_test": 0,
+      "probing_test": 0
+    },
+    "summary": {
+      "counts": {
+        "train": 1140,
+        "probing": 270,
+        "test": 320
+      },
+      "train_vi_replay_ratio": 0.5614,
+      "strata": {
+        "train": {
+          "S_VI_ACCENT": 640,
+          "S_EN_VI_ACCENT": 200,
+          "S_CS_MIX": 300
+        },
+        "probing": {
+          "S_VI_ACCENT": 90,
+          "S_EN_VI_ACCENT": 80,
+          "S_CS_MIX": 100
+        },
+        "test": {
+          "S_VI_ACCENT": 120,
+          "S_EN_VI_ACCENT": 80,
+          "S_CS_MIX": 120
+        }
+      },
+      "speaker_overlap_checks": {
+        "train_probing": 0,
+        "train_test": 0,
+        "probing_test": 0
+      }
+    }
+  },
+  "vipvl_local_cache": {
+    "cached": true,
+    "config": "/home/goose/.cache/huggingface/hub/models--khanhld--vip-vl-base-vie/snapshots/4b259337d96450d57403acdee82572c587151e22/config.yaml",
+    "global_cmvn": "/home/goose/.cache/huggingface/hub/models--khanhld--vip-vl-base-vie/snapshots/4b259337d96450d57403acdee82572c587151e22/global_cmvn",
+    "pytorch_model": "/home/goose/.cache/huggingface/hub/models--khanhld--vip-vl-base-vie/snapshots/4b259337d96450d57403acdee82572c587151e22/pytorch_model.pt"
+  }
+}

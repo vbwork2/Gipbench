@@ -1,0 +1,6842 @@
+{
+  "e0_vimd_valid_11_0294.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0238.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0277.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0276.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0247.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0261.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0233.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0249.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_21_0240.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0257.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0215.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0257.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0270.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0239.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0238.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0246.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0260.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0233.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0257.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0249.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0229.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0296.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0228.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0249.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0263.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0267.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0244.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0266.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0295.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0282.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0263.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0217.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_22_0227.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0269.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0286.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0259.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_35_0229.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0297.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0264.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0260.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_21_0242.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_22_0233.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0258.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0202.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0278.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0268.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0246.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0280.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0284.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_12_0261.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0267.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0244.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_12_0238.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0264.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0267.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0221.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_12_0239.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0272.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0246.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0250.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0294.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_35_0228.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0259.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0233.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0281.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0265.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0253.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0293.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0280.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0229.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0277.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0270.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0253.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0292.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0254.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0292.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0269.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0250.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0246.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0234.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0227.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0236.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0280.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0214.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0237.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0262.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0288.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_21_0243.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0260.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0296.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0289.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0291.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0248.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0219.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0298.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0232.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_35_0237.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0242.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_88_0208.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0269.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_15_0275.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0243.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0243.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0281.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0257.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0272.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0268.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0245.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_22_0232.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0257.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0242.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0244.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0261.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0230.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0254.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_12_0272.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_88_0227.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0275.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0246.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0256.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0239.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0245.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0244.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0262.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0237.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0320.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0265.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0251.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0266.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0239.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0247.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0254.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0268.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_21_0256.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0232.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0250.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0318.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0256.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0251.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0230.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0275.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0235.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0222.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0218.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_21_0254.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0244.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0226.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0242.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0288.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0222.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0242.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0273.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_15_0256.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0243.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0245.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0249.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0274.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0254.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_99_0223.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0250.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0264.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0287.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0224.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0242.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_12_0271.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0272.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_34_0238.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0255.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0207.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_22_0219.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0289.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0268.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0238.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0263.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0236.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0241.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0256.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0241.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0265.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0257.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_35_0234.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_15_0260.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0234.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0264.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0221.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0221.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0245.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0249.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0232.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0270.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0279.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0248.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0247.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_15_0265.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_30_0236.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_18_0258.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0262.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0271.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0295.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0265.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0242.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_28_0240.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0267.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0237.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0271.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0240.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0240.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_17_0286.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_89_0210.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0241.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0271.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0270.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0253.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_37_0294.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_47_0231.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0262.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0292.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0253.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0267.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0289.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0237.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0262.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0261.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0260.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0283.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0306.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0266.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0270.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0265.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0288.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0291.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0276.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0272.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0247.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0251.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0260.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0273.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0275.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0261.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0236.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0290.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0271.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0259.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0281.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0288.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0280.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0270.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0263.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0293.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0249.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0215.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_47_0249.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0269.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0258.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0255.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0287.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0303.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0253.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0228.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0220.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0281.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0263.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0282.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0305.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0198.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0278.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0277.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0267.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0247.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_47_0250.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0315.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0243.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0260.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0282.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0273.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0283.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0272.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0302.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0225.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0268.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0221.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0289.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0260.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0253.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0288.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0267.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0243.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0270.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0248.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0317.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0268.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0181.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0266.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0268.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0283.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0295.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0323.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0277.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0264.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0304.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0258.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0180.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0266.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0289.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0262.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0258.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0259.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0276.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0256.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0259.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0251.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0308.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0264.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0265.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0261.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0287.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0260.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0267.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0182.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0223.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0255.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0267.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0271.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0260.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0264.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0298.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0246.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0258.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0285.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0257.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0266.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0285.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0260.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0233.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0256.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0275.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0274.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0280.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0259.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0254.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0213.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0229.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0256.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0244.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0264.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0294.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0245.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0257.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0260.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0176.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0284.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0304.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0293.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0263.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0257.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0286.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0248.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0249.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0257.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0254.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0262.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0305.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0268.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0240.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0285.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0264.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0265.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0274.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0255.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0267.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0239.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_49_0227.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0259.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0287.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0296.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0267.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0188.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0273.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0192.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0250.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0266.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0301.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0311.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0242.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_79_0243.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0245.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_78_0257.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0263.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0232.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0254.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0239.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0257.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0322.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0264.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0249.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_36_0183.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0197.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0190.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0284.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0269.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_74_0261.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_81_0285.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0211.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_82_0220.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0297.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0258.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0290.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0264.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_37_0316.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_73_0251.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_86_0300.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0189.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0278.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_47_0256.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_38_0272.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_48_0258.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_76_0291.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0252.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0251.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_77_0265.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0259.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_92_0196.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0287.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_43_0232.wav": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_75_0255.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_85_0259.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_63_0261.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0240.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0271.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0248.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0232.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0273.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0242.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0245.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_68_0245.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0267.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0227.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0257.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0198.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0277.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0235.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0277.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0217.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0276.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0259.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0255.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0225.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0255.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0228.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0247.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0262.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0247.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0241.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0275.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0257.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0259.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0224.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0245.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0243.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0250.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0204.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0220.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0232.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0267.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0241.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0233.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0239.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0256.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0284.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0221.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0259.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0265.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0257.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0237.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0240.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0260.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0235.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0286.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0253.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0267.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0277.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0240.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0267.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0264.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0264.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0270.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0221.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_65_0215.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0252.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0238.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0227.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0256.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0265.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0271.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0235.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0256.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0246.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0272.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0254.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0250.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0275.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0285.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0224.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0261.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0250.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0270.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0249.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0224.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0249.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0279.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0247.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0260.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0282.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0243.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0268.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_68_0244.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0258.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_93_0268.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0229.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0230.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0247.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0242.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0251.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0265.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0259.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0269.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0239.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0272.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_68_0228.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0253.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0228.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0278.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0272.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0227.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_65_0233.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0234.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0242.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0235.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0239.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0274.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0232.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0254.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0260.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0227.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0279.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0238.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0251.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0262.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0275.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0259.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0245.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0238.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0223.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0243.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0271.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0252.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0269.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0274.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0255.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0253.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0244.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_93_0256.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_65_0160.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_62_0273.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0269.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_64_0255.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0263.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0222.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0240.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_65_0219.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0226.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0250.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0258.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0230.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0223.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0253.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0243.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0282.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_63_0245.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0258.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_83_0226.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0255.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_94_0236.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0233.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0252.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0203.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0280.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0219.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_67_0232.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_69_0258.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0234.wav": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_66_0242.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0249.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0290.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_84_0237.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_59_0285.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_72_0285.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0263.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0284.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0239.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_70_0223.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0269.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0234.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0238.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_60_0218.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_71_0220.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_95_0266.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_61_0275.wav": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_68_0227.wav": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "South"
+  },
+  "e0_vimd_valid_20_0262.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_36_0267.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_98_0231.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_15_0268.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0258.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_92_0269.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_11_0274.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_25_0255.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_98_0230.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0248.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_75_0263.wav": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_17_0279.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_22_0252.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0249.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_14_0261.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0284.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_97_0230.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_19_0256.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_74_0231.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "e0_vimd_valid_35_0221.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_26_0269.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0250.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_27_0247.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_23_0285.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0297.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_24_0230.wav": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0255.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_90_0212.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_11_0306.wav": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_20_0264.wav": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_VI_ACCENT",
+    "region": "North"
+  },
+  "e0_vimd_valid_81_0255.wav": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_VI_ACCENT",
+    "region": "Central"
+  },
+  "vmc_Med_CS-330-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2954-5": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-347-2": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2287-7": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-209-13": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3535-1": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2087-1": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-5192_1-28": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2157-19": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-211_1-13": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2237_1-20": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-774-14": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4078_2-35": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-56-5": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1634-3": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-562-17": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4267-9": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1824-15": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3311_2-14": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2240-5": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-348-1": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1945-10": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-296-5": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-5-2": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1253-15": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1460-11": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3933-2": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2467-11": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-894-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1956-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3245-13": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3352-4": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2020-6": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2085-1": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-133_2-29": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-948-6": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2550-3": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2143-5": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-348-2": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-148-4": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1274_1-8": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1011-20": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2021-11": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4907-7": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4053-7": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3087-2": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3044-1": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4605_1-1": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-5192_1-1": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1459_2-3": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4344-16": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2020-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-895-8": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2758-9": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3104-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3488_2-2": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-249-4": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2242-4": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-133_2-58": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2312_2-8": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2928-6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1870-8": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3400_1-6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4038-23": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-902-5": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4256_3-12": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-234-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1127-1": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2645-4": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2312_2-1": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3431_1-5": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1751-1": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2272-4": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-133_1-52": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-318-20": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1629-16": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-374-6": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-446_2-23": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2228-3": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1158-3": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-188-6": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4095-9": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2796-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1342-11": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-533-1": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2497-4": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-91-1": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4038-22": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4540-3": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1243-4": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2616-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1015-11": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4171-19": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-308-2": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2006-15": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2661-19": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3501-5": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4499-13": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1673-10": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1824-19": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-20_2-1": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3016-1": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4187-3": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2517-6": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1928-11": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-325_1-2": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4170-22": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-577-3": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2740-8": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2086-14": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4190-7": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1493-4": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4743-2": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2237_1-19": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2758-10": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-352-29": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4360_2-12": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4253-11": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2848-9": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1823-11": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4789-35": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4038-3": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4903-1": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3726_3-15": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-957-5": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4888-17": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2952-4": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1117-14": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3546-3": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4344-3": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1345-5": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3502-5": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1439-9": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1733-4": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1359-10": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-116-6": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4888-7": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3748-19": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2053-5": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3591-7": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3455-7": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4397-12": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-2799-10": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1142-1": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-3842_2-9": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-4971-1": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-1196-2": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-5065-11": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-615-16": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vmc_Med_CS-439-9": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0002508": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0051922": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0032930": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016684": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0048693": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011549": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0005359": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023878": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050181": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0056030": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0053479": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023479": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0031817": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0010282": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0024653": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0058294": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0040630": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0035909": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0002550": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0000563": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0051089": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0048969": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0059526": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050676": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0055881": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0042174": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011573": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0032962": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0003130": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0041732": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0052725": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0028345": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0032922": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023822": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0014913": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0041887": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0054131": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0046121": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023825": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0033366": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0004279": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0043563": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0015666": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011098": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0007792": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0002565": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0015894": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0036452": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0037765": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0015905": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0009855": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0051941": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0013568": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050131": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0038018": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011950": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0037366": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016064": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0039822": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0036536": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050052": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0012045": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023088": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0035926": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0055393": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0035634": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0006125": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016691": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0002652": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023094": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0028306": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050216": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0040691": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0049073": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0055376": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0007258": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0031640": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0058521": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0058770": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0006091": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0057145": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016094": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0027327": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0059844": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0046927": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0004263": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0002842": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0058816": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0020294": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0049678": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0008004": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0041943": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0053764": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0004712": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0051223": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0005094": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0041792": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016645": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0013506": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0023087": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0045362": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016819": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0039677": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0015866": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0020280": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0005330": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0050114": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0015863": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0028452": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0053634": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0040527": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0053990": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0031468": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0008937": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0006872": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0048037": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016420": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0020091": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0009849": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0046152": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0057470": {
+    "cluster_id": 5,
+    "cluster_name": "Central_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0007509": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0013604": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0024769": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0016355": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0009853": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0005448": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0022768": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0055473": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0022783": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0058686": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0059859": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0036087": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0029719": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0009521": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0006142": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0041802": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0000945": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011097": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0030660": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0052644": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0007379": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0034577": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0035378": {
+    "cluster_id": 8,
+    "cluster_name": "South_2",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0039853": {
+    "cluster_id": 3,
+    "cluster_name": "Central_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0003267": {
+    "cluster_id": 7,
+    "cluster_name": "South_1",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011507": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0007913": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0057922": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "vss_0011754": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_CS_MIX",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8f4b173a0b07": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_440db0e3abba": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_b66551c8f827": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_48b29f02350d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8c8016641ea6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_89ce6314df5c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_a65cd8477f70": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_ac13fd6a7a4f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e0b5222c202d": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_1e184b6690cb": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_61f2085ede11": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_a5109c97c47a": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_c5190ff47d26": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_8e84fcfec1d2": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6e6f6f29f982": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_b31cf91078dd": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_109d52a8e245": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_c38b83467c3d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_b813b59aedbd": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_6868f57b980f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_ebbf6a45b9dc": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8c2547783092": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_114bdb48fdc0": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_57f459d82d68": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d97dc4961c13": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_1e0bdc9b309f": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_b67dfa6a566f": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_00d6e8813230": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_5c49a380ba10": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_45f6f1cc514d": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_100df6f6c5ae": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_a864def5b450": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_83ca5997f7aa": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2c0d98fe8d3c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_a904d50cbe65": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e98beb18f98d": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_394e47a40137": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_411751214db5": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_2a17e80a97a7": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_53cb82be9634": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_77a0a1bda63f": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2f690dc94ffa": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_9028738ffaaa": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_2b3352b225fd": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_99032f568a57": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f212a966b159": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_9248b993b808": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0c5a9e0273c7": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_1c164c5b7c3d": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_ef84c91d8dbf": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_721b8b0fd165": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_7285e3240a19": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_15c89d615d7d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_7b2eef763494": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_7e6a6fc06fea": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0bc92643645d": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_cce07eaed495": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_4749acd68aab": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_83c57b831f9b": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e14697c78dc8": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e8f44bfc8904": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_e25b4999fe68": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f4ed8a0f0ad9": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_09938fcfb22f": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_80cb3d6857ac": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6e707034be7d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f4a74073c464": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_974824ef0c0a": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_b7156697d8f9": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6b1457c4aba0": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_82124eef69dd": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_abc2665fc481": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0e206c5430aa": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_e6c55859eb75": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_cce987e0841c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_375d0069c0f4": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_26615dd7a337": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2b54f8cefeb2": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6ae41d006d80": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_54cac47f99bf": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_89286be04a47": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_ad67b55c007e": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_a562051987a4": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_abac2b3cb400": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2fe7e3d2bf11": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_29c40ff71320": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_f42945a96d64": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_aa01b3ae74a2": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_61af2524f1a7": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_5ed1f832c78b": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0b9f6378c5a6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8746909657fc": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e1c91268a7e0": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_516fb0d62e81": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_dbc0b2913ac2": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_5c4db1beba70": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_3c52b6137ea9": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2ab523f56149": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_05e89e06e655": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_33ebc5c78059": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_c53db58d2778": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_e2f60bba8258": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_aba1ffa1a6df": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_9206edabfa41": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_a5a454213eb4": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d9b803291896": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_90216502def6": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_e6c73831aaca": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d08d788c70a4": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_5db8656acc8b": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_246e62d1503b": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_1a8a93e4858f": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_691b90fd96e5": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_db2a694f24d6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_3500b11b9283": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_a2b2754d6e93": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_df8ef62a85e6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_f2297abc87e9": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_dffe2b023cda": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0f5613a6bef9": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_de6a2a3ac600": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_10fe6f530cdf": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d7457b1172f4": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8b6be84e1645": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d2dd4eda0347": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_c2e63797443c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_b2440ab5ccd4": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_dafca2ba977d": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_88a0602521d4": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f7141a0b5f8d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_694447617fa5": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_fa4851335063": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_011a75a6d98f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_9037389cf1fc": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_ef13bf4f3afe": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d2a237088b87": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_437150140336": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_025ead08263b": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_90d6af4a4071": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_1a793b9ba82b": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f4e8cee957e9": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_3642d347cf7d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_bbda9eb6bf6e": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_2ed9e1c0fae1": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_5270e4705bcc": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_0f53dab40702": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_f1f79ddedd09": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_a5cc2b022f29": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_03ce58d4aa8d": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0aa4f8f30124": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_bad98ac8830f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_30575bfbe299": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_f1bd43663254": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_70a7f34ef314": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_762ec168cddd": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_48e744c483b9": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_100882b583b6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_8c40f801e518": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_2b5da90b2a0a": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_99f717f570a1": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_128bbd0d9dea": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_3cd559c83cf7": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_f6c0574907e5": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_4d2e9f66e08c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_7800472d6181": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_24ab9d80cdb3": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_b2b772891791": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_3b4cfbbbf7f6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_65681a1df6a6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_4298127043b5": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_e8ecfc5c926f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_3c02ddecc5bf": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_090f6f1e83bd": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_d1e36c151b15": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6e2faa4a736a": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_fdc287a7ffe3": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_048997cd5ba7": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_b1aedf1fc779": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_702a1c4532e0": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_2b0f720123a1": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_71ed70fcdffc": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_104214d73cf3": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6a5dd5c2cd9f": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_b5c6bc2613e9": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_4e063bfea4c1": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_99804ad40d3d": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_0628f5d56be6": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_1207c4b70a51": {
+    "cluster_id": 4,
+    "cluster_name": "Central_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_ae9b1e43db44": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_cc33fbf71828": {
+    "cluster_id": 1,
+    "cluster_name": "North_1",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_4bdfca7cc86f": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_dd7611ff56e5": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_49cc96a0866c": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_1a5b475eb4cd": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_d5fbe354bb15": {
+    "cluster_id": 6,
+    "cluster_name": "South_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_6f0323e8d0be": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_89a27aac99e6": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_29bab3fcdbf2": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_PNV_scripted_591892301a3d": {
+    "cluster_id": 0,
+    "cluster_name": "North_0",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  },
+  "l2arctic_vi_HQTV_scripted_df31b1b20755": {
+    "cluster_id": 2,
+    "cluster_name": "North_2",
+    "stratum": "S_EN_VI_ACCENT",
+    "region": "unk"
+  }
+}
